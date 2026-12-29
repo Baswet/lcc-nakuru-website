@@ -101,6 +101,13 @@
     "cheque": "Deliverance Ministry Team",
     "note": ""
   },
+  "giving_child_of_destiny": {
+    "purpose": "The only approved payment channels for Child of Destiny (KCB payment notice, 29 December 2026). Never mix with general giving or We-Care.",
+    "mpesa_paybill": "522533",
+    "mpesa_account": "8041076",
+    "kcb_app": "*522#",
+    "vooma_app": "*844#"
+  },
   "leadership": [
     {
       "name": "Rev. Elijah Mwangi",

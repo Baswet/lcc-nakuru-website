@@ -47,6 +47,8 @@ for n, p in pages.items():
 for n in SUPPORT:
     got = re.findall(r'<dd><b>(\d+)</b>', pages[n].text) if n in pages else []
     if got != ["247247", "868989"] or pages[n].text.count('data-cp="247247"') != 1 or pages[n].text.count('data-cp="868989"') != 1: bad.append(f"{n}: payment numbers are {got}")
+cod = pages["child-of-destiny.html"].text
+if re.findall(r"<dd><b>([^<]+)</b>", cod) != ["522533", "8041076", "*522#", "*844#"] or re.search(r"247247|722722|868989|882784|[Cc]heque|Tithes", cod): bad.append("child-of-destiny.html: payment details are not the approved ones")
 if len(pages) < 50: bad.append(f"only {len(pages)} pages")
 json.loads((ROOT / "data/content.json").read_text(encoding="utf-8"))
 print(f"{len(pages)} pages checked, {len(bad)} problems"); print("\n".join(bad[:60])); sys.exit(bool(bad))
