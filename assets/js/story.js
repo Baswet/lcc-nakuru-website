@@ -108,7 +108,7 @@
   /* Past events: year, category, and a short first page */
   var pe = $('[data-pe]');
   if (pe) {
-    var ye = all('.pe-y', pe), yb = all('.pe-years button', pe), cb = all('.pe-cats button', pe), pn = $('.pe-n', pe), pm = $('.pe-more', pe), list = $('.pe-list', pe), y = ye[0].getAttribute('data-year'), c = '', open1 = false, LIM = 9;
+    var ye = all('.pe-y', pe), yb = all('.pe-years button', pe), cb = all('.pe-cats button', pe), pn = $('.pe-n', pe), pm = $('.pe-more', pe), list = $('.pe-list', pe), y = ye[0].getAttribute('data-year'), c = '', open1 = false, LIM = matchMedia('(max-width:760px)').matches ? 5 : 9;
     var ev1 = all('.pe-e', pe).map(function (el) { return { el: el, y: el.closest('.pe-y').getAttribute('data-year'), c: el.getAttribute('data-cat') }; });
     all('[hidden]', pe).forEach(function (x) { if (x !== pm) x.hidden = false; });
     var num = function (yy, cc) { return ev1.filter(function (v) { return (!yy || v.y === yy) && (!cc || v.c === cc); }).length; };

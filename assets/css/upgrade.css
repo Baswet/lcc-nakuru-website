@@ -146,3 +146,5 @@
 @media(min-width:431px) and (max-width:760px){.oy-reh p{max-width:18.5em}}
 @media(prefers-reduced-motion:reduce){.up *,.up *::before{animation:none!important;transition:none!important}}
 @media print{.cx-give,.bx-ask{break-inside:avoid}}
+/* the year on a phone: date beside the title, the way a wall calendar reads */
+@media(max-width:760px){.yr li{display:grid;grid-template-columns:calc(112*var(--u)) 1fr;column-gap:12px;padding:10px 0 11px}.yr li p{grid-column:2}.yr li p:empty{display:none}.yr time b{display:block;margin:0;font-size:calc(28*var(--u))}.yr .at{padding:13px 0 15px}.yr .at time b{font-size:calc(43*var(--u))}.yr h3{font-size:calc(20*var(--u));margin:0 0 2px}.yr .at h3{font-size:calc(26*var(--u))}}

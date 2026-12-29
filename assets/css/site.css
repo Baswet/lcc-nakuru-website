@@ -2421,3 +2421,10 @@ input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px !imp
 .pre-foot-cta .btn{min-height:max(32px,33.1px + 1.02vw);padding:max(6.2px,5.2px + .5vw) max(10.8px,8.6px + 1.02vw)}
 }
 /* FLUID:END */
+/* phones: service times read at full size; the row of yearly gatherings becomes a strip to swipe */
+@media(max-width:760px){.sv-photo .sv-in{display:block}.sv-photo .lead{font-size:16px!important;line-height:1.5;max-width:30ch}.sv-photo h1{font-size:15vw!important}.sv-photo .sv-sun{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.sv-photo .sv-sun>div{padding:12px 0;display:block}.sv-photo .sv-sun small{font-size:14px}.sv-photo .sv-sun b{font-size:32px;display:block;margin:4px 0}.sv-photo .sv-sun span{font-size:15px}
+.yr-cards{display:flex!important;overflow-x:auto;gap:16px!important;margin-inline:-20px;padding:0 20px 14px;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none}.yr-cards .card{flex:0 0 66%;scroll-snap-align:start}.yr-cards .card,.yr-cards .card p{font-size:16px!important;line-height:1.5}.yr-cards h3{font-size:22px!important}}
+/* event pages on a phone: the film first across the screen, then the story */
+@media(max-width:760px){.ed-hero{padding-top:0!important}.ed-hero .ed-in{display:flex!important;flex-direction:column;gap:26px;align-items:stretch}.ed-hero figure.video{order:-1;margin:0 -20px;border-radius:0}.ed-hero figure.video .frame{border-radius:0;aspect-ratio:16/9}.ed-hero figcaption{padding:12px 20px 0}.ed-hero h1{font-size:12.5vw!important;line-height:1}.ed-hero :is(.lead,dd,figcaption b){font-size:18px!important;line-height:1.45}.ed-hero :is(dt,figcaption small,.eyebrow,.ed-back){font-size:15px!important}.ed-hero dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.ed-hero~.sec .videos{grid-template-columns:1fr!important;gap:26px!important}.ed-hero~.sec .videos figcaption b{font-size:18px}.ed-hero~.sec .videos figcaption small{font-size:15px}}
+@media(max-width:760px){.sec .prose,.sec .prose p,.sec .prose li{font-size:16px;line-height:1.6}.st.ng .ng-i span:not(.sr-only){font-size:15px}}

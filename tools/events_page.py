@@ -214,7 +214,7 @@ def render(C, UPCOMING, CONF, ev_slug):
  <ol class="rp-big">{big}</ol>
  <div class="rp-bar" aria-hidden="true">{bar}{hrs}</div>
  <ul class="rp-rest">{rest}</ul>
- <p class="rp-foot">These gatherings are separate from the special events above. Those without a time have no new date published yet. Kariba Road, Freehold, Nakuru. <a href="tel:{e(ph["phone_intl"])}">{e(ph["phone"])}</a>, <a href="services.html#week">the midweek meetings</a>.</p>
+ <p class="rp-foot">These gatherings are separate from the special events above. Kariba Road, Freehold, Nakuru. <a href="tel:{e(ph["phone_intl"])}">{e(ph["phone"])}</a>, <a href="services.html#week">the midweek meetings</a>.</p>
 </section>"""
 
     # G. final invitation -------------------------------------------------

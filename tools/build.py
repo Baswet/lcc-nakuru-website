@@ -549,7 +549,7 @@ f"""
 </div></section>
 {church_parts.week(C)}
 <section class="sec"><div class="wrap"><div class="sec-head"><div><h2>Through the year</h2></div></div>
- <div class="cards">{''.join(f'<div class="card"><span class="kind">{e(x["day"])}</span><h3>{e(x["name"])}</h3><p class="mt0"><b>{e(x["time"])}</b></p><p class="muted">{e(x["detail"])}</p>' + (f'<p><a href="{e(x["watch"])}" rel="noopener" target="_blank">Watch a recent one<span class="sr-only">: {e(x["name"])} (opens YouTube)</span></a></p>' if x.get("watch") else '') + '</div>' for x in C['services']['items'] if x not in SUNDAY)}</div>
+ <div class="yr-cards cards">{''.join(f'<div class="card"><span class="kind">{e(x["day"])}</span><h3>{e(x["name"])}</h3><p class="mt0"><b>{e(x["time"])}</b></p><p class="muted">{e(x["detail"])}</p>' + (f'<p><a href="{e(x["watch"])}" rel="noopener" target="_blank">Watch a recent one<span class="sr-only">: {e(x["name"])} (opens YouTube)</span></a></p>' if x.get("watch") else '') + '</div>' for x in C['services']['items'] if x not in SUNDAY)}</div>
  <p class="muted mt4">{e(_svc_note)}</p>
 </div></section>
 """, current="services.html")
