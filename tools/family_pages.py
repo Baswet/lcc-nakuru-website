@@ -6,6 +6,7 @@ Shapes are drawn here in code; no illustration stands for a real child or a real
 """
 import html
 from departments_page import img, field, GO
+import youth_film
 
 e = lambda s: html.escape(str(s), quote=True)
 R, N, B, T, G, C_, W = "#EE283B", "#060555", "#3A4BB0", "#AEBBF2", "#FFC94D", "#FFE9BF", "#FFFFFF"
@@ -151,11 +152,13 @@ def youth(C):
 <section class="ya-hero" aria-labelledby="h">{crumbs("Youth Ablaze")}{flame()}<h1 id="h"><span>Youth</span> <span>Ablaze</span></h1></section>
 <section class="ya-when" id="sunday" aria-labelledby="w"><p class="ya-wk">Every Sunday</p><h2 id="w"><span>1:00</span> <i>pm to</i> <span>2:30</span> <i>pm</i></h2><div><p><b>Youth Ablaze is a Sunday service of Life Celebration Centre,</b> after the First and Second Services.</p><p>LCC Youth Chapel, along Kariba Road, Nakuru. <a href="visit.html">Plan your visit</a></p></div></section>
 <section class="ya-say"><p class="ya-motto"><span>Faith.</span> <span>Fire.</span> <span>Impact.</span></p><div><p class="dq-lead">You do not have to wait until you are older for God to use you.</p><p>Youth Ablaze is the youth ministry of LCC. We gather every Sunday to worship, open the Bible, ask the hard questions and turn up for one another, so that young people grow in Christ and take their place in the church.</p><p class="sv-act"><a class="btn btn-clay" href="#ask">Come and join us</a><a class="sv-go" href="#dynamites">Meet The Dynamites {GO}</a></p></div></section>
+{youth_film.film()}
 <section class="ya-dyn" id="dynamites" aria-labelledby="y" data-in>{burst()}<div class="ya-dt"><p class="ya-kin">Inside Youth Ablaze</p><h2 id="y"><span>The</span> <span>Dynamites</span></h2></div><p class="ya-age"><b>{e(dy["for"])}</b><span>years old</span></p>
  <div class="ya-dv"><p class="dq-lead">First job, first rent, first real heartbreak, first time leading anything. Your twenties are loud. Walk through them with people who pray.</p><blockquote><p>“{e(dy["verse"])}”</p><cite>{e(dy["ref"])}, KJV</cite></blockquote></div></section>
 <section class="ya-grow" aria-labelledby="t"><figure data-in><img src="{SIX}youth-circle-960.webp" srcset="{SIX}youth-circle-480.webp 480w, {SIX}youth-circle-960.webp 960w" sizes="(max-width:760px) 100vw, 46vw" width="960" height="576" alt="Young people sit in a circle on the grass while a leader teaches" loading="lazy" decoding="async"></figure>
  <div><h2 id="t">Grow with us</h2><dl><div><dt>Worship</dt><dd>Sing, pray and give God your whole heart.</dd></div><div><dt>The Word</dt><dd>Open the Bible and let it answer real life.</dd></div><div><dt>Fellowship</dt><dd>Find friends who are walking the same road.</dd></div><div><dt>Discipleship</dt><dd>Follow Jesus closely, and help someone else begin.</dd></div><div><dt>Take part</dt><dd>Bring your gift and serve in the life of the church.</dd></div></dl></div></section>
-<section class="ya-see" aria-label="Photographs"><figure class="a">{img("g-deck", "A young man at a music deck throws his arms wide and smiles", "(max-width:760px) 92vw, 60vw", pos="60% 30%")}</figure><figure class="b">{img("g-team", "Young adults clap and sing on a roadside during an outreach", "(max-width:760px) 70vw, 42vw", pos="60% 40%")}</figure><p>Dance on the grass. Sing on the roadside. Same fire.</p></section>
+{youth_film.life(img)}
+{youth_film.discover()}
 <section class="ya-ask" id="ask" aria-labelledby="a"><div><h2 id="a">Bring a friend. Or come and find one.</h2><p>Tell us a little about you, and someone from Youth Ablaze will be in touch.</p><p>If you are under 18, please ask a parent or guardian to fill this in with you.</p><p><a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a></p></div>{ask_form(["youth-ablaze", "dynamites"], "a", "Count me in", ("self", "parent", "serve", "other"), msg="What would you like us to know?")}</section>
 </div>"""
 

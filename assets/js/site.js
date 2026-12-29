@@ -23,6 +23,28 @@
     f.focus();
   });
 
+  /* Youth Ablaze film: start at a chapter, or move there while it plays */
+  d.addEventListener('click', function (ev) {
+    var c = ev.target.closest('[data-cue]');
+    if (!c) return;
+    var s = c.closest('section'), t = +c.getAttribute('data-cue'), p = s.querySelector('button.play[data-yt]'), f = s.querySelector('iframe');
+    if (p) { p.setAttribute('data-start', t); p.click(); } else if (f) { f.src = f.src.replace(/&start=\d+|$/, '&start=' + t); }
+    [].forEach.call(s.querySelectorAll('[data-cue]'), function (x) { if (x === c) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    s.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  /* A short silent film: fetched and played only while it is on screen, and it can be stopped */
+  [].forEach.call(d.querySelectorAll('video[data-silent]'), function (v) {
+    var b = v.parentNode.querySelector('button'), held = matchMedia('(prefers-reduced-motion:reduce)').matches, seen = false;
+    var set = function () {
+      if (seen && !held) { if (!v.src) v.src = v.getAttribute('data-silent'); var r = v.play(); if (r && r.catch) r.catch(function () {}); } else v.pause();
+      if (b) { b.textContent = held ? 'Play' : 'Pause'; b.setAttribute('aria-label', (held ? 'Play' : 'Pause') + ' the silent film'); }
+    };
+    if (b) { b.removeAttribute('aria-pressed'); b.addEventListener('click', function () { held = !held; seen = true; set(); }); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; set(); }, { rootMargin: '80px' }).observe(v);
+    set();
+  });
+
   /* Sermon library filter + search */
   var lib = d.getElementById('library');
   function bindFilters() {

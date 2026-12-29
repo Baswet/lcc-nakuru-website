@@ -18,6 +18,7 @@ import found_pages  # values, history, four components, milestones, emblem verse
 import studio_pages  # emblem-led sections: home, about, ministries, visit
 import departments_page  # departments.html and the nine department pages
 import outreach_pages  # community outreach, care, store, child of destiny, thursday class, home churches
+import youth_film
 import conference_page, destiny_page, truth_page, support, wecare_page  # we-care.html
 import church_parts  # history, leadership structure, the week, numbers
 import events_page  # the seven sections of events.html
@@ -377,6 +378,7 @@ f"""
  </div>
 </div>
 {sunday_band()}
+{youth_film.film(True)}
 
 <section class="begin" aria-labelledby="begin-h">
  <div class="wrap">
