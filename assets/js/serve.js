@@ -9,6 +9,16 @@
     secs.forEach(function (s) { io.observe(s); });
   }
 
+  /* Momentum: a line of words chooses which table is lit, or which photograph is shown */
+  all('[data-pick]').forEach(function (s) {
+    var b = all('ul button', s);
+    b.forEach(function (x, i) {
+      var on = function () { s.setAttribute('data-on', i); b.forEach(function (y, j) { y.setAttribute('aria-pressed', String(i === j)); }); };
+      x.addEventListener('click', on); x.addEventListener('focus', on);
+      x.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') on(); });
+    });
+  });
+
   /* prayer: an announced night leaves the list once it has ended, and joins the nights already held */
   function sweep() {
     var now = Date.now();

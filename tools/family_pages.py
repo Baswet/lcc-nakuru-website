@@ -6,6 +6,7 @@ Shapes are drawn here in code; no illustration stands for a real child or a real
 """
 import html
 from departments_page import img, field, GO
+import momentum_page
 import youth_film
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -163,25 +164,7 @@ def youth(C):
 </div>"""
 
 
-# ---------------------------------------------------------------- Momentum: three paces, one long arc
-def arcs():
-    a = "".join(f'<path d="M{-60 + i * 52} 900A{1040 - i * 52} {820 - i * 44} 0 0 1 {980 + i * 8} {60 + i * 46}" style="--i:{i}"/>' for i in range(11))
-    return f'<svg class="mo-arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke="#24338A" stroke-width="2.5" stroke-opacity=".28">{a}</g><path d="M1440 900V330A570 570 0 0 0 870 900z" fill="#24338A"/><path d="M1440 900V520A380 380 0 0 0 1060 900z" fill="#060555"/><path d="M1440 900V710A190 190 0 0 0 1250 900z" fill="#CC1B2D"/></svg>'
-
-
-def momentum(C):
-    CT, m = C["contact"], next(x for x in C["groups"] if x["id"] == "momentum")
-    return f"""<div class="sv sv-mo">
-<section class="mo-hero" aria-labelledby="h">{crumbs("Momentum")}{arcs()}<div class="mo-t"><h1 id="h">Momentum</h1><p class="dq-lead">A community for adults aged 31 and above who are not married.</p><p class="sv-act"><a class="btn btn-clay" href="#ask">Ask about Momentum</a></p></div></section>
-<section class="mo-word" aria-labelledby="v" data-in><h2 id="v" class="sr-only">Isaiah 40:31</h2><svg viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 612C480 604 960 520 1440 330"/></svg>
- <p class="w">They that wait upon the Lord shall renew their strength;</p><p class="a">they shall <b>mount up</b> with wings as eagles;</p><p class="b">they shall <b>run,</b> and not be weary;</p><p class="c">and they shall <b>walk,</b> and not faint.</p><cite>Isaiah 40:31, KJV</cite></section>
-<section class="mo-now"><h2>Your life is not a <em>waiting room.</em></h2><div><p class="dq-lead">There is work to do well, people to love, a God to know, and a church that needs what you carry.</p><p>Momentum gives that its own space in the LCC family: friendship with people at the same stage, Scripture for the life you are living now, and prayer for whatever comes next.</p></div></section>
-<section class="mo-three" aria-label="What Momentum is for"><div><h3>Grow</h3><p>Open the Bible with adults who bring real questions to it.</p></div><div><h3>Belong</h3><p>Be known by name, and missed when you are away.</p></div><div><h3>Give</h3><p>Put your experience to work in the church and beyond it.</p></div></section>
-<section class="mo-ask" id="ask" aria-labelledby="a"><div><h2 id="a">Start a conversation</h2><p>Ask when Momentum next meets, or simply say hello. You do not need to explain your story to belong here.</p><p><a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a></p></div>{ask_form(["momentum"], "a", "Send my message", ("self", "serve", "other"), msg="Your message")}</section>
-</div>"""
-
-
 def pages(C):
     return [("kingdom-kids.html", "Kingdom Kids", "Kingdom Kids at LCC Nakuru: Mappers, Kingdom Kids, Grade 7–9 and Sprinters. Find your child’s group and ask a question before you come.", kids(C)),
             ("youth-ablaze.html", "Youth Ablaze", "Youth Ablaze, the youth service of LCC Nakuru: every Sunday, 1:00 pm to 2:30 pm. Worship, Bible teaching and fellowship for young people. Faith. Fire. Impact.", youth(C)),
-            ("momentum.html", "Momentum", "Momentum at LCC Nakuru: a community for adults aged 31 and above who are not married. Isaiah 40:31.", momentum(C))]
+            ("momentum.html", "Momentum", "Momentum at LCC Nakuru: friendship, Scripture and prayer for adults aged 31 and above who are not married. There is a seat for you.", momentum_page.page(C, crumbs, ask_form))]
