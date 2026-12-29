@@ -1,4 +1,4 @@
-/* Kings Crest Academy: a parent's question fills the ticket. */
+/* King’s Crest Academy: a parent's question fills the ticket. */
 (function () {
   var d = document, m = d.getElementById('q-msg'), B = [].slice.call(d.querySelectorAll('[data-kc]')), last = '';
   if (!m || !B.length) return;

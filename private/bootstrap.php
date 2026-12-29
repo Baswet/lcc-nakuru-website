@@ -133,7 +133,7 @@ function lcc_forms(): array {
             'title' => 'Question', 'group' => 'about',
             'thanks' => 'We have your question. Someone from the church will be in touch.',
             'fields' => [
-                'about' => ['About', 20, true, ['mappers' => 'Mappers', 'kingdom-kids' => 'Kingdom Kids', 'grade-7-9' => 'Grade 7-9', 'sprinters' => 'Sprinters', 'youth-ablaze' => 'Youth Ablaze', 'dynamites' => 'The Dynamites', 'momentum' => 'Momentum', 'academy' => 'Kings Crest Academy', 'rites' => 'Rites of Passage', 'books' => 'Books and publications', 'truth-tv' => 'Truth TV']],
+                'about' => ['About', 20, true, ['mappers' => 'Mappers', 'kingdom-kids' => 'Kingdom Kids', 'grade-7-9' => 'Grade 7-9', 'sprinters' => 'Sprinters', 'youth-ablaze' => 'Youth Ablaze', 'dynamites' => 'The Dynamites', 'momentum' => 'Momentum', 'academy' => 'King’s Crest Academy', 'rites' => 'Rites of Passage', 'books' => 'Books and publications', 'truth-tv' => 'Truth TV']],
                 'who' => ['Asking as', 10, true, ['parent' => 'Parent or guardian', 'self' => 'For themselves', 'serve' => 'Would like to serve', 'other' => 'Something else']],
                 'name' => $name, 'phone' => $phone, 'email' => $email,
                 'message' => ['Message', 800, true, null],

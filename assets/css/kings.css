@@ -1,4 +1,4 @@
-/* Kings Crest Academy. Colours come from the school itself: bus yellow, uniform navy, window grey, chalk. */
+/* King’s Crest Academy. Colours come from the school itself: bus yellow, uniform navy, window grey, chalk. */
 .kc{--y:#FFC800;--n:#0B1240;--g:#23252E;--c:#F7F5EE;--s:#CFE3F5;--k:clamp(20px,3.9vw,72px);color:var(--n);background:var(--c);overflow:clip}
 .kc-x{font-family:"Archivo Expanded","Arial Black",sans-serif!important;font-weight:900!important;font-stretch:125%;letter-spacing:-.035em!important;text-wrap:balance}
 .kc :is(h1,h2,h3){color:inherit;margin:0}.kc p{margin:0}

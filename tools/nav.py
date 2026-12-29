@@ -31,7 +31,7 @@ PANELS = {
         ("home-churches.html", "Home Churches", "A few people, one living room, an open Bible.", "serve/o-embrace-800", "50% 40%"),
         ("community-outreach.html", "Community Outreach", "Four ways the church leaves the building.", "serve/d-welcome-800", "40% 40%"),
         ("we-care.html", "We-Care", "Church members standing with each other in hard seasons.", "serve/w-table-800", "50% 50%"),
-        ("kings-crest-academy.html", "Kings Crest Academy", "Our school, part of the ministry God has entrusted to us.", "kings/bus-855", "40% 50%"),
+        ("kings-crest-academy.html", "King’s Crest Academy", "Our school, part of the ministry God has entrusted to us.", "kings/bus-855", "40% 50%"),
         ("truth-tv.html", "Truth TV", "Gospel programmes made in Nakuru, to watch any time.", "serve/g-crew-600", "50% 25%"),
         ("rites-of-passage.html", "Rites of Passage", "Walking with boys as they grow into men of faith.", "serve/o-hands-700", "50% 50%"),
         ("books-and-publications.html", "Books &amp; Publications", "Eight books by Rev. Elijah Mwangi, and how to get them.", "books/discipleship-manual-760", "50% 45%"),

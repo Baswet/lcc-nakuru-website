@@ -15,7 +15,7 @@ SIX = "assets/img/six/"
 
 # value -> label. The same list is checked again on the server (private/bootstrap.php, form "ask").
 ABOUT = {"mappers": "Mappers", "kingdom-kids": "Kingdom Kids", "grade-7-9": "Grade 7–9", "sprinters": "Sprinters", "youth-ablaze": "Youth Ablaze", "dynamites": "The Dynamites",
-         "momentum": "Momentum", "academy": "Kings Crest Academy", "rites": "Rites of Passage", "books": "Books and publications", "truth-tv": "Truth TV"}
+         "momentum": "Momentum", "academy": "King’s Crest Academy", "rites": "Rites of Passage", "books": "Books and publications", "truth-tv": "Truth TV"}
 WHO = {"parent": "I am a parent or guardian", "self": "I am asking for myself", "serve": "I would like to serve", "other": "Something else"}
 
 
