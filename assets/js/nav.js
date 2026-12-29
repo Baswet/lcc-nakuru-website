@@ -23,6 +23,13 @@
     if (was && was !== a) was.classList.remove('at');
     a.classList.add('at'); show(a.getAttribute('data-pic'), a.getAttribute('data-pos'));
   };
+  /* the panel is as big as its own list, and hangs from the middle of its item, never past the edge of the window */
+  var fit = function (li) {
+    var l = li.querySelector('.nv-l'), i = li.getBoundingClientRect(), h = head.getBoundingClientRect(), pic = parseFloat(getComputedStyle(nv).getPropertyValue('--pic')) || 148;
+    var w = Math.max(l.offsetWidth + pic + 52, 330), t = Math.max(l.offsetHeight + 36, 156), max = d.documentElement.clientWidth - w - 16;
+    nv.style.setProperty('--sw', w + 'px'); nv.style.setProperty('--sh', t + 'px');
+    nv.style.setProperty('--sx', Math.max(16, Math.min(i.left + i.width / 2 - w / 2, max)) - h.left + 'px');
+  };
   var key = function (li) { return li.querySelector('.nv-b'); };
 
   var shut = function (focus) {
@@ -41,7 +48,7 @@
     now = li; nv.setAttribute('data-shape', li.getAttribute('data-shape'));
     li.classList.add('open'); key(li).setAttribute('aria-expanded', 'true');
     at(li.querySelector('.nv-l a[aria-current][data-pic]') || li.querySelector('.nv-l a[data-pic]'));
-    if (wide.matches) { nv.classList.add('on'); scrim.classList.add('on'); d.body.classList.add('nv-open'); }
+    if (wide.matches) { fit(li); nv.classList.add('on'); scrim.classList.add('on'); d.body.classList.add('nv-open'); }
     else { nv.classList.add('deep'); li.querySelector('.nv-p').scrollTop = 0; setTimeout(function () { if (now === li) li.querySelector('.nv-back').focus({ preventScroll: true }); }, 60); }
   };
 

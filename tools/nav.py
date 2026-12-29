@@ -61,5 +61,5 @@ def build(slug, current, watch, phone_intl, phone, email):
                 f'<p class="nv-h" aria-hidden="true">{name}</p><ul class="nv-l n{len(links)}">{lis}</ul></div></li>')
     return (f'<div class="nv-stage" aria-hidden="true"><i class="nv-ring"></i><div class="nv-win"></div></div>'
             f'<ul class="nv-t">{out}</ul>'
-            f'<p class="nv-dock"><a class="nv-watch" href="{watch}">Watch online</a><a class="nv-visit" href="visit.html"{here("visit.html")}>Plan your visit</a></p>'
+            f'<p class="nv-dock"><a class="nv-watch" href="{watch}">Watch Live</a><a class="nv-visit" href="visit.html"{here("visit.html")}>Plan your visit</a></p>'
             f'<p class="nv-foot"><a href="tel:{phone_intl}">{phone}</a><a href="mailto:{email}">{email}</a></p>')
