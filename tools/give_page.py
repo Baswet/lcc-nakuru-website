@@ -4,7 +4,7 @@ Styles: tools/give.src.css, compiled into assets/css/give.css. Behaviour: assets
 M-Pesa: numbers appear only when giving.verified is true in data/content.json (assets/js/site.js draws the same panel when the office
 confirms them in the admin area; keep numbers() and that function alike). Until then the public page sends people to the office.
 The number, account and cheque name come from page 2 of the church's information brochure; approved for publication on 29 December 2026.
-Never keep a number in this code. 247247 is never for general giving: it is We-Care welfare, on its own pages.
+Never keep a number in this code. The second PayBill, 247247 with account 722722, was added to this section by church instruction on 29 December 2026. With account 868989 the same PayBill is We-Care welfare, on its own pages.
 Child of Destiny carries no payment or cheque details at all (church instruction, 29 December 2026, evening): destiny() is an introduction and a link.
 222111 belongs to a 2025 event.
 `python tools/give_page.py` writes research/give-page/preview-mpesa.html, a private look at the finished panel with worded placeholders.
@@ -40,8 +40,8 @@ def ico(k):
 
 def numbers(rows):
     """rows: (kind, number, account)"""
-    li = "".join(f'<dl><div class="n"><dt>{e(k)} number</dt><dd>{e(n)}</dd><button type="button" data-gcopy="{e(n)}">Copy number</button></div>'
-                 f'<div><dt>Account</dt><dd>{e(a)}</dd><button type="button" data-gcopy="{e(a)}">Copy account</button></div></dl>' for k, n, a in rows)
+    li = "".join(f'<dl><div class="n"><dt>{e(k)} number</dt><dd>{e(n)}</dd><button type="button" data-gcopy="{e(n)}">Copy number<span class="sr-only"> {e(n)}</span></button></div>'
+                 f'<div><dt>{"Account number" if a.isdigit() else "Account"}</dt><dd>{e(a)}</dd><button type="button" data-gcopy="{e(a)}">{"Copy account number" if a.isdigit() else "Copy account"}</button></div></dl>' for k, n, a in rows)
     return (f'<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos">{li}</div>'
             '<ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the PayBill number, then type the account exactly as it is written here.</li><li><span>Enter the amount. Check the name <span class="nw">M-Pesa</span> shows before you confirm.</span></li></ol>'
             '<p class="gp-wel">For welfare giving, please use the <a class="nw" href="we-care.html">We-Care</a> details.</p><p class="gp-said" role="status"></p></div>')
@@ -56,7 +56,10 @@ def cheque(C):
 def mpesa(C):
     g, CT = C["giving"], C["contact"]
     if g.get("verified") and g.get("mpesa_paybill"):
-        return numbers([("M-Pesa PayBill", g["mpesa_paybill"], g["mpesa_account"])])
+        rows = [("M-Pesa PayBill", g["mpesa_paybill"], g["mpesa_account"])]
+        if g.get("second_paybill"):
+            rows.append(("M-Pesa PayBill", g["second_paybill"], g["second_account"]))
+        return numbers(rows)
     return (f'<div class="gp-mp" data-cms="giving"><h3>Ask the office for the official number.</h3><p>Call before you send anything. The church office will tell you the number and the account to use.</p>'
             f'<p class="gp-tel"><a href="tel:{e(CT["phone"].replace(" ", ""))}">{e(CT["phone"])}</a></p>'
             f'<p><a class="gp-b" href="tel:{e(CT["phone"].replace(" ", ""))}">Call for the M-Pesa number</a></p></div>')
