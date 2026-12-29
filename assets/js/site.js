@@ -45,45 +45,6 @@
     set();
   });
 
-  /* Sermon library filter + search */
-  var lib = d.getElementById('library');
-  function bindFilters() {
-    if (!lib) return;
-    var chips = d.querySelectorAll('.chip[data-filter]'), q = d.getElementById('q'), cat = 'all';
-    var more = d.getElementById('more'), LIMIT = 12, expanded = !more;
-    var apply = function () {
-      var term = (q && q.value || '').trim().toLowerCase(), n = 0;
-      var cap = !expanded && cat === 'all' && !term;
-      [].forEach.call(lib.querySelectorAll('.video'), function (v) {
-        var ok = (cat === 'all' || v.getAttribute('data-cat') === cat) && (!term || v.getAttribute('data-title').indexOf(term) > -1);
-        if (ok) n++;
-        v.hidden = !ok || (cap && n > LIMIT);
-      });
-      if (more) { more.hidden = !(cap && n > LIMIT); more.textContent = 'Show all ' + n + ' videos'; }
-      var em = d.getElementById('empty'); if (em) em.hidden = n > 0;
-      var c = d.getElementById('count'); if (c) c.textContent = cap && n > LIMIT ? 'Showing ' + LIMIT + ' of ' + n + ' videos' : n + (n === 1 ? ' video' : ' videos');
-    };
-    [].forEach.call(chips, function (c) {
-      c.addEventListener('click', function () {
-        cat = c.getAttribute('data-filter');
-        [].forEach.call(chips, function (x) { x.setAttribute('aria-pressed', String(x === c)); });
-        apply();
-      });
-    });
-    if (q) q.addEventListener('input', apply);
-    if (more) more.addEventListener('click', function () { expanded = true; apply(); var v = lib.querySelectorAll('.video')[LIMIT]; if (v) { var b = v.querySelector('button'); if (b) b.focus(); } });
-    apply();
-  }
-  bindFilters();
-
-  /* Sermon collections (REF-021): a tile picks the matching library filter */
-  d.addEventListener('click', function (ev) {
-    var t = ev.target.closest && ev.target.closest('[data-pick]');
-    if (!t) return;
-    var chip = d.querySelector('.chip[data-filter="' + t.getAttribute('data-pick') + '"]');
-    if (chip) chip.click();
-  });
-
   /* Reveal on scroll */
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
@@ -353,13 +314,6 @@
   /* Events: an announced night leaves the list by itself once it has ended. */
   [].forEach.call(d.querySelectorAll('.ex-rows [data-until]'), function (x) { if (Date.parse(x.getAttribute('data-until')) <= Date.now()) x.hidden = true; });
 
-  /* Watch and worship: pointing at a video shows a frame from that same video (fetched only then) */
-  [].forEach.call(d.querySelectorAll('[data-watch] img[data-frame]'), function (im) {
-    var a = im.src, b = im.getAttribute('data-frame'), fr = im.parentNode, pre;
-    fr.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'mouse') return; if (!pre) { pre = new Image(); pre.onload = function () { if (pre.naturalWidth > 130 && fr.matches(':hover')) im.src = b; pre.ok = pre.naturalWidth > 130; }; pre.src = b; } else if (pre.ok) im.src = b; });
-    fr.addEventListener('pointerleave', function () { im.src = a; });
-  });
-
   /* CMS hydration: when admin edits data/content.json on PHP hosting, dynamic regions refresh without a rebuild. */
   if (location.protocol !== 'file:' && d.querySelector('[data-cms]')) {
     fetch('data/content.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
@@ -374,13 +328,6 @@
           var row = function (c, k, v, b) { return '<div' + c + '><dt>' + k + '</dt><dd>' + esc(v) + '</dd><button type="button" data-gcopy="' + esc(v) + '">' + b + '</button></div>'; };
           g.outerHTML = '<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos"><dl>' + row(' class="n"', 'M-Pesa Paybill number', c.giving.mpesa_paybill, 'Copy number') + row('', 'Account', c.giving.mpesa_account, 'Copy account') + '</dl></div><ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the Paybill number, then type the account exactly as it is written here.</li><li>Enter the amount. Check the name M-Pesa shows you before you confirm.</li></ol><p class="gp-said" role="status"></p></div>';
         }
-      }
-      if (lib && c.videos && lib.querySelectorAll('.video').length !== c.videos.length) {
-        var lab = { sermon: 'Message', worship: 'Worship', conference: 'Conference', story: 'Story', service: 'Sunday service', praise: 'Praise Express', special: 'Special service' };
-        lib.innerHTML = c.videos.map(function (v) {
-          var meta = [v.speaker, lab[v.category], v.published].filter(Boolean).join(' · ');
-          return '<figure class="video" data-cat="' + esc(v.category) + '" data-title="' + esc((v.title + ' ' + (v.speaker || '')).toLowerCase()) + '"><div class="frame"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><button class="play" type="button" data-yt="' + esc(v.id) + '" aria-label="Play video: ' + esc(v.title) + '"></button></div><figcaption><b>' + esc(v.title) + '</b><small>' + esc(meta) + '</small></figcaption></figure>';
-        }).join('');
       }
     }).catch(function () {});
   }

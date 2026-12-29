@@ -28,7 +28,7 @@ if ($act === 'login') {
     if (!lcc_rate_ok('login', 8)) { $flash = 'Too many attempts. Wait an hour and try again.'; }
     elseif (hash_equals((string)$cfg['admin_user'], (string)($_POST['user'] ?? '')) && password_verify((string)($_POST['pass'] ?? ''), (string)$cfg['admin_hash'])) {
         session_regenerate_id(true);
-        $_SESSION['admin'] = true; $_SESSION['seen'] = time(); unset($_SESSION['csrf']);
+        $_SESSION['admin'] = true; $_SESSION['user'] = (string)$cfg['admin_user']; $_SESSION['seen'] = time(); unset($_SESSION['csrf']);
         header('Location: ./'); exit;
     } else { usleep(400000); $flash = 'Incorrect username or password.'; }
 }
@@ -39,6 +39,8 @@ if (empty($_SESSION['admin'])) {
     <label>Username<input name="user" autocomplete="username" required></label><label>Password<input name="pass" type="password" autocomplete="current-password" required></label><button>Sign in</button></form>');
 }
 $_SESSION['seen'] = time();
+require LCC_PRIVATE . '/manage.php';
+if (in_array($_GET['manage'] ?? '', ['banners', 'sermons'], true)) { manage((string)$_GET['manage'], $act); }
 
 // ---------- actions
 $c = lcc_read_content();
@@ -63,15 +65,6 @@ switch ($act) {
     case 'giving':
         $pb = preg_replace('/\D/', '', $s('paybill', 10));
         $c['giving'] = ['verified' => !empty($_POST['verified']) && $pb !== '', 'mpesa_paybill' => $pb, 'mpesa_account' => $s('account', 60), 'note' => $s('note', 400)] + ($c['giving'] ?? []); $save = true; break;
-    case 'video_add':
-        $id = $ytId($s('yt', 200));
-        $cat = in_array($_POST['category'] ?? '', ['sermon', 'worship', 'conference', 'story'], true) ? $_POST['category'] : 'sermon';
-        if ($id === '' || $s('title') === '') { $flash = 'Enter a valid YouTube link or ID and a title.'; break; }
-        $c['videos'] = array_values(array_filter($c['videos'] ?? [], function ($v) use ($id) { return $v['id'] !== $id; }));
-        array_unshift($c['videos'], ['id' => $id, 'title' => $s('title', 140), 'full_title' => $s('title', 140), 'speaker' => $s('speaker', 80), 'category' => $cat, 'published' => date('j M Y')]);
-        $save = true; break;
-    case 'video_del':
-        $id = $s('id', 11); $c['videos'] = array_values(array_filter($c['videos'] ?? [], function ($v) use ($id) { return $v['id'] !== $id; })); $save = true; break;
     case 'event_add':
         $st = $s('start', 10); $en = $s('end', 10) ?: $st;
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $st) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $en) || $s('title') === '') { $flash = 'Title and valid dates are required.'; break; }
@@ -190,7 +183,9 @@ $t = lcc_e(lcc_csrf_token());
 $hid = function (string $a) use ($t) { return '<input type="hidden" name="csrf" value="' . $t . '"><input type="hidden" name="action" value="' . $a . '">'; };
 ob_start(); ?>
 <p class="bar"><?= $flash ? '<span class="ok">' . lcc_e($flash) . '</span>' : 'Signed in.' ?> <form method="post" style="display:inline"><?= $hid('logout') ?><button class="link">Sign out</button></form></p>
-<nav class="tabs"><a href="#photos">Photos</a><a href="#contact">Contact</a><a href="#ministries">Ministries</a><a href="#past">Past events</a><a href="#notice">Notice</a><a href="#services">Services</a><a href="#giving">Giving</a><a href="#videos">Videos</a><a href="#events">Events</a><a href="#prayer">Prayer</a><a href="#news">News</a><a href="#serve">Registrations</a><a href="#subs">Messages</a><a href="#upload">Images</a></nav>
+<?php $mb = array_count_values(array_map('lcc_banner_state', lcc_store('banners')['items'])); $ms = array_count_values(array_column(lcc_store('sermons')['items'], 'status')); ?>
+<div class="mgr"><a href="?manage=banners"><b>Event banners</b><span><?= (int)($mb['published'] ?? 0) ?> on the homepage, <?= (int)($mb['scheduled'] ?? 0) ?> scheduled, <?= (int)($mb['draft'] ?? 0) ?> drafts</span></a><a href="?manage=sermons"><b>Sermons</b><span><?= (int)($ms['published'] ?? 0) ?> published, <?= (int)($ms['draft'] ?? 0) ?> drafts</span></a></div>
+<nav class="tabs"><a href="#photos">Photos</a><a href="#contact">Contact</a><a href="#ministries">Ministries</a><a href="#past">Past events</a><a href="#notice">Notice</a><a href="#services">Services</a><a href="#giving">Giving</a><a href="#events">Events</a><a href="#prayer">Prayer</a><a href="#news">News</a><a href="#serve">Registrations</a><a href="#subs">Messages</a><a href="#upload">Images</a></nav>
 
 <section id="photos"><h2>Photo slots</h2><form method="post" class="box"><?= $hid('photos') ?>
 <p class="warn">Approve a photo only when the church owns it or has permission. Upload it under “Images” first, then pick it here. Until a slot is approved, the site shows LCC's own YouTube stills.</p>
@@ -228,10 +223,6 @@ ob_start(); ?>
 <label>Account name<input name="account" value="<?= lcc_e($c['giving']['mpesa_account'] ?? '') ?>"></label>
 <label>Message while not published<input name="note" value="<?= lcc_e($c['giving']['note'] ?? '') ?>"></label>
 <label class="row"><input type="checkbox" name="verified" <?= !empty($c['giving']['verified']) ? 'checked' : '' ?>> Confirmed by the church office — publish on the Give page</label><button>Save</button></form></section>
-
-<section id="videos"><h2>Videos (<?= count($c['videos'] ?? []) ?>)</h2><form method="post" class="box"><?= $hid('video_add') ?>
-<div class="grid"><input name="yt" placeholder="YouTube link or ID" required><input name="title" placeholder="Title" required><input name="speaker" placeholder="Speaker"><select name="category"><option value="sermon">Message</option><option value="worship">Worship</option><option value="conference">Conference</option><option value="story">Story</option></select></div><button>Add to top</button></form>
-<table><?php foreach (($c['videos'] ?? []) as $v): ?><tr><td><?= lcc_e($v['title']) ?></td><td><?= lcc_e($v['category']) ?></td><td><form method="post"><?= $hid('video_del') ?><input type="hidden" name="id" value="<?= lcc_e($v['id']) ?>"><button class="link">Remove</button></form></td></tr><?php endforeach; ?></table></section>
 
 <section id="events"><h2>Events</h2><form method="post" class="box"><?= $hid('event_add') ?>
 <div class="grid"><input name="title" placeholder="Title" required><input name="start" type="date" required><input name="end" type="date"><input name="place" placeholder="Place"></div>
@@ -303,6 +294,7 @@ foreach (array_slice($files, 0, 100) as $file): $r = json_decode((string)file_ge
 
 function page(string $title, string $body): void {
     echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>' . lcc_e($title) . ' · LCC admin</title><style>
+.mgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 22px}.mgr a{background:#060555;color:#fff;text-decoration:none;padding:20px 22px;border-radius:8px}.mgr a:hover{background:#1b3f9e}.mgr b{display:block;font:400 26px/1.2 Georgia,serif}
 body{font:16px/1.5 system-ui,sans-serif;background:#F6F1E8;color:#1E1A16;margin:0;padding:24px;max-width:960px;margin:auto}h1{font-family:Georgia,serif;font-weight:400}h2{font-family:Georgia,serif;font-weight:400;margin-top:40px}
 .box{background:#FFFCF6;border:1px solid #DDD0BC;border-radius:8px;padding:18px;display:grid;gap:12px;margin:12px 0}label{display:grid;gap:4px;font-weight:600}.row{display:flex;gap:8px;align-items:center;font-weight:500}
 input,textarea,select{font:inherit;padding:10px;border:1px solid #B9AC9A;border-radius:6px;background:#fff}textarea{min-height:90px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}

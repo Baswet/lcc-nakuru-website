@@ -5,3 +5,5 @@ private/rate.json
 assets/uploads/*
 !assets/uploads/.htaccess
 __pycache__/
+private/store-*.json
+private/store.lock

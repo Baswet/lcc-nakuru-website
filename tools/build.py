@@ -10,6 +10,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import contact_page  # contact.html
 import ministries_page  # ministries.html
 import loop_page  # loop.html
+import event_stage
+import sermon_page
 import story_pages  # church family, news, sermons
 import give_page
 import about_page  # About: hero, identity, leaders in brief, the family ribbon, the invitation
@@ -189,6 +191,10 @@ def pre_footer():
 
 ABOUT_CSS = '\n<link rel="stylesheet" href="assets/css/about.css">'
 ABOUT_JS = '\n<script src="assets/js/about.js" defer></script>'
+STAGE_CSS = '\n<link rel="stylesheet" href="assets/css/stage.css">'
+STAGE_JS = '\n<script src="assets/js/stage.js" defer></script>'
+SERMON_CSS = '\n<link rel="stylesheet" href="assets/css/sermons.css">'
+SERMON_JS = '\n<script src="assets/js/sermons.js" defer></script>'
 GIVE_CSS = '\n<link rel="stylesheet" href="assets/css/give.css">'
 GIVE_JS = '\n<script src="assets/js/give.js" defer></script>'
 FOUND_JS = '<script src="assets/js/found.js" defer></script>'
@@ -230,7 +236,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}{departments_landing.CSS if 'class="sv sv-dep dn"' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
-<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{momentum_page.CSS if 'class="sv sv-mo mt"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}
+<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{SERMON_CSS if slug == "sermons.html" else ""}{STAGE_CSS if 'class="es"' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{momentum_page.CSS if 'class="sv sv-mo mt"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}
 <script>document.documentElement.classList.add('js')</script>
 {ld}
 </head>
@@ -252,7 +258,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 {"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body or 'class="st jr ' in body else pre_footer()}
 {site_footer()}
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{SERMON_JS if 'data-sermons' in body else ""}{STAGE_JS if 'class="es"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
 </body>
 </html>
 """
@@ -346,37 +352,7 @@ def loop_section(h="h2", eager=False, cta=("loop.html", "Experience the Loop")):
  </div>
 </section>"""
 
-def messages():
-    """One message for each Sunday or teaching film, newest first. A titled recording is chosen over an untitled one of the same day."""
-    day = {}
-    for v in sorted((v for v in C["videos"] if v["category"] in ("sermon", "service")), key=lambda v: v["date"], reverse=True):
-        base = v["title"].split(" · ")[0]
-        if v["date"] not in day:
-            day[v["date"]] = {**v, "title": base}
-    return list(day.values())
-
-
-def length(v):
-    h, m = divmod(v.get("minutes") or 0, 60)
-    return " ".join(x for x in (f"{h} h" if h else "", f"{m} min" if m else "") if x)
-
-
-def watch_band():
-    """Homepage: the newest message leads, the four Sundays before it follow by date. Each picture is that video's own thumbnail; pointing at one shows a frame from the same video."""
-    first, rest = MSGS[0], MSGS[1:5]
-    d = lambda v: datetime.date.fromisoformat(v["date"])
-    def shot(v, big):
-        i = e(v["id"])
-        return (f'<div class="frame"><img src="https://i.ytimg.com/vi/{i}/{"maxresdefault" if big else "mqdefault"}.jpg" alt="" width="{1280 if big else 320}" height="{720 if big else 180}" loading="lazy" decoding="async" data-frame="https://i.ytimg.com/vi/{i}/{"maxres2" if big else "mq2"}.jpg">'
-                f'<button class="play" type="button" data-yt="{i}" aria-label="Play video: {e(v["title"])}, {d(v).day} {d(v):%B %Y}"></button><span class="wt-len">{length(v)}</span></div>')
-    say = lambda v: "" if v.get("speaker", "") and v["speaker"] in v["title"] else e(v.get("speaker") or "")
-    lead = f'<figure class="video wt-lead">{shot(first, True)}<figcaption><time datetime="{first["date"]}">Newest message, <b>{d(first).day} {d(first):%B %Y}</b></time><h3>{e(first["title"])}</h3><p>{" · ".join(x for x in (say(first), "Sunday service" if first["category"] == "service" else "Message") if x)}</p></figcaption></figure>'
-    rows = "".join(f'<li class="video"><time datetime="{v["date"]}"><b>{d(v).day}</b>{d(v):%B}</time><div class="wt-say"><h3>{e(v["title"])}</h3>{f"<p>{say(v)}</p>" if say(v) else ""}</div>{shot(v, False)}</li>' for v in rest)
-    return f'<div class="wt" data-watch>{lead}<div class="wt-more"><h3 class="wt-h">Sundays before</h3><ol>{rows}</ol></div></div>'
-
-
-MSGS = messages()
-latest = MSGS[:5]
+MSGS = [{**v, "title": v["title"].split(" · ")[0]} for v in sermon_page.sundays(sermon_page.order(C["videos"]))]
 conf = C["conference"]
 
 # ---- testimonies: see tools/testimonies_page.py (approved records only, no sample stories)
@@ -397,7 +373,6 @@ f"""
  </div>
 </div>
 {sunday_band()}
-{youth_film.film(True)}
 
 <section class="begin" aria-labelledby="begin-h">
  <div class="wrap">
@@ -417,7 +392,7 @@ f"""
 <section class="sec band-night watch-band" aria-labelledby="watch-h">
  <div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Watch &amp; worship</span><h2 id="watch-h">Latest messages from LCC</h2></div><a class="btn btn-ghost-light" href="sermons.html">All sermons &amp; worship</a></div>
-  {watch_band()}
+  {sermon_page.band(C)}
  </div>
 </section>
 
@@ -435,19 +410,7 @@ f"""
 <section class="lpz" aria-labelledby="pastor-h"><div class="lpz-in"><figure><img src="assets/img/leaders/elijah-mary-portrait-894.webp" srcset="assets/img/leaders/elijah-mary-portrait-480.webp 480w, assets/img/leaders/elijah-mary-portrait-894.webp 894w" sizes="(max-width:760px) 62vw, 450px" width="894" height="1091" alt="Rev. Elijah Mwangi seated, with his wife Mary Mwangi beside him" loading="lazy" decoding="async"></figure>
  <div class="lpz-t"><p class="lpz-r">Lead Pastor, Life Celebration Centre</p><h2 id="pastor-h">Rev. Elijah <em>Mwangi</em></h2><p class="lpz-p">Rev. Elijah Mwangi leads Life Celebration Centre, serving the church through biblical teaching, spiritual leadership and a heart for seeing lives transformed by Christ.</p><p class="lpz-a"><a class="btn btn-sun" href="leadership.html">Meet our leadership</a><a href="sermons.html">Watch his messages</a></p></div></div></section>
 
-<section class="sec band-night" aria-labelledby="conf-h">
- <div class="wrap conf">
-  <div>
-   <span class="eyebrow">Featured event</span>
-   <h2 id="conf-h">Cutting Edge Conference <em>2027</em></h2>
-   <p class="lead">Theme: <b>{e(conf['theme'])}</b>. Six days of evangelism, teaching and preaching in Nakuru.</p>
-   <div class="countdown" data-countdown="2027-03-30T08:00:00+03:00" aria-label="Time until Cutting Edge Conference 2027"><div><b data-cd="d">--</b><small>Days</small></div><div><b data-cd="h">--</b><small>Hours</small></div><div><b data-cd="m">--</b><small>Minutes</small></div><div><b data-cd="s">--</b><small>Seconds</small></div></div>
-   <div class="conf-dates"><div><small>Dates</small><b>{e(conf['dates'])}</b></div><div><small>Venue</small><b>LCC, Freehold, Nakuru</b></div></div>
-   <p class="mt2 btn-row"><a class="btn btn-sun" href="{e(conf['register'])}" rel="noopener" target="_blank">Register on the official site</a><a class="btn btn-ghost-light" href="conference.html">Programme &amp; speakers</a></p>
-  </div>
-  <div class="speakers">{''.join(f'<div class="speaker"><div class="initials" aria-hidden="true">{e("".join(w[0] for w in s["name"].replace("Rev. ","").replace("Bishop ","").split()[:2]))}</div><b>{e(s["name"])}</b><small>{e(s["from"])}</small></div>' for s in conf['speakers'])}</div>
- </div>
-</section>
+{event_stage.stage()}
 
 <section class="home-news" aria-labelledby="news-h"><div class="wrap home-news-in">
  <h2 id="news-h"><span>News &amp;</span> gallery</h2>
@@ -550,7 +513,7 @@ P["testimonies.html"] = page("testimonies.html", "Prayers & Testimonies", "Praye
 
 SERMONS = MSGS
 P["sermons.html"] = page("sermons.html", "Sermons & media", "Watch sermons by Rev. Elijah Mwangi, worship by One Accord Ministers and Cutting Edge Conference sessions from LCC Nakuru.",
-    story_pages.sermons(C, SERMONS, video_card, SUN_TEXT), current="sermons.html", extra_ld=[{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+    story_pages.sermons(C), current="sermons.html", extra_ld=[{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": i + 1, "item": {"@type": "VideoObject", "name": v["full_title"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "contentUrl": f"https://www.youtube.com/watch?v={v['id']}", "description": v["full_title"] + " — Life Celebration Centre, Nakuru", "uploadDate": "2026-01-01" if False else None}} for i, v in enumerate(C["videos"][:10])]}])
 
 ev_ld = [{"@context": "https://schema.org", "@type": "Event", "name": ev["title"], "startDate": ev["start"], "endDate": ev["end"],
@@ -661,7 +624,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/css/momentum.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/sermons.css", "assets/js/sermons.js", "assets/css/stage.css", "assets/js/stage.js", "assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/css/momentum.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():
