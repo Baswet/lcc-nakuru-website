@@ -351,12 +351,74 @@
   },
   "videos": [
     {
-      "id": "co-4DGlDzXQ",
-      "title": "Sunday Service · First Service",
-      "full_title": "Sunday Service · First Service",
+      "id": "QAI5YFk3EUs",
+      "title": "Leave It Behind – The Triumph Is Ahead!",
+      "full_title": "Leave It Behind – The Triumph Is Ahead! | Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "27 Dec 2026",
+      "date": "2026-12-27",
+      "minutes": 147
+    },
+    {
+      "id": "G42rnliv3qs",
+      "title": "Sunday Service with Rev. Elijah Mwangi",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "20 Dec 2026",
+      "date": "2026-12-20",
+      "minutes": 156
+    },
+    {
+      "id": "sz27eu5Ikhs",
+      "title": "Sunday Service with Rev. Elijah Mwangi · Second Service",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "13 Dec 2026",
+      "date": "2026-12-13",
+      "minutes": 144
+    },
+    {
+      "id": "xJFThJWE4Jo",
+      "title": "Sunday Service with Rev. Elijah Mwangi · First Service",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "13 Dec 2026",
+      "date": "2026-12-13",
+      "minutes": 100
+    },
+    {
+      "id": "6i60nu_Ilbo",
+      "title": "Thanksgiving Sunday 2026",
+      "full_title": "Thanksgiving sunday 2026",
       "speaker": "",
       "category": "service",
-      "published": "22 Nov 2026"
+      "published": "6 Dec 2026",
+      "date": "2026-12-06",
+      "minutes": 245
+    },
+    {
+      "id": "VGk3LhuTbck",
+      "title": "Sunday Service with Rev. Elijah Mwangi · Second Service",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi | Second Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "29 Nov 2026",
+      "date": "2026-11-29",
+      "minutes": 152
+    },
+    {
+      "id": "VC1nkB3GVdI",
+      "title": "Sunday Service with Rev. Elijah Mwangi · First Service",
+      "full_title": "Sunday Service with Recv. Elijah Mwangi | First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "29 Nov 2026",
+      "date": "2026-11-29",
+      "minutes": 112
     },
     {
       "id": "iHh3K3p36Y8",
@@ -364,135 +426,19 @@
       "full_title": "Sunday Service · Second Service",
       "speaker": "",
       "category": "service",
-      "published": "22 Nov 2026"
+      "published": "22 Nov 2026",
+      "date": "2026-11-22",
+      "minutes": 159
     },
     {
-      "id": "aXyp3cKPtCA",
-      "title": "The Secret of Sustainable Prosperity · First Service",
-      "full_title": "The Secret of Sustainable Prosperity · First Service",
-      "speaker": "",
-      "category": "service",
-      "published": "15 Nov 2026"
-    },
-    {
-      "id": "acHsLMhjjHU",
-      "title": "The Secret of Sustainable Prosperity · Second Service",
-      "full_title": "The Secret of Sustainable Prosperity · Second Service",
-      "speaker": "",
-      "category": "service",
-      "published": "15 Nov 2026"
-    },
-    {
-      "id": "1CLkl02BWuc",
+      "id": "co-4DGlDzXQ",
       "title": "Sunday Service · First Service",
       "full_title": "Sunday Service · First Service",
       "speaker": "",
       "category": "service",
-      "published": "8 Nov 2026"
-    },
-    {
-      "id": "bN0jxYMPqn4",
-      "title": "Sunday Service · Second Service",
-      "full_title": "Sunday Service · Second Service",
-      "speaker": "",
-      "category": "service",
-      "published": "8 Nov 2026"
-    },
-    {
-      "id": "ObF54lSqEnA",
-      "title": "Overcoming Spiritual Weariness · First Service",
-      "full_title": "Overcoming Spiritual Weariness · First Service",
-      "speaker": "Rev. Elijah Mwangi",
-      "category": "service",
-      "published": "Oct 2026"
-    },
-    {
-      "id": "ajtVtIPGHdQ",
-      "title": "Understanding the Nature of God's Word · First Service",
-      "full_title": "Understanding the Nature of God's Word · First Service",
-      "speaker": "Rev. Elijah Mwangi",
-      "category": "service",
-      "published": "Sep 2026"
-    },
-    {
-      "id": "gZ1vW5RiIjw",
-      "title": "The True Disciple · First Service",
-      "full_title": "The True Disciple · First Service",
-      "speaker": "Rev. Gabriel Ngugi",
-      "category": "service",
-      "published": "Aug 2026"
-    },
-    {
-      "id": "adrrFrOKE90",
-      "title": "Challenging your Mountain · First Service",
-      "full_title": "Challenging your Mountain · First Service",
-      "speaker": "Rev. Elijah Mwangi",
-      "category": "service",
-      "published": "Aug 2026"
-    },
-    {
-      "id": "xYOvwzOSPeE",
-      "title": "The Assignment after the Miracles · First Service",
-      "full_title": "The Assignment after the Miracles · First Service",
-      "speaker": "Rev. Elijah Mwangi",
-      "category": "service",
-      "published": "Aug 2026"
-    },
-    {
-      "id": "HOfFQw-D36g",
-      "title": "Who are you in the Multitude? · First Service",
-      "full_title": "Who are you in the Multitude? · First Service",
-      "speaker": "Rev. Elijah Mwangi",
-      "category": "service",
-      "published": "Aug 2026"
-    },
-    {
-      "id": "dDq2cVR3hFA",
-      "title": "The Baptism of Compassion · First Service",
-      "full_title": "The Baptism of Compassion · First Service",
-      "speaker": "Rev. Elijah Mwangi",
-      "category": "service",
-      "published": "Aug 2026"
-    },
-    {
-      "id": "I-Zw0aavDF4",
-      "title": "Praise Express Service",
-      "full_title": "Praise Express Service",
-      "speaker": "",
-      "category": "praise",
-      "published": "Oct 2026"
-    },
-    {
-      "id": "s1Dg15B0b40",
-      "title": "Praise Express Service",
-      "full_title": "Praise Express Service",
-      "speaker": "",
-      "category": "praise",
-      "published": "Jul 2026"
-    },
-    {
-      "id": "dg01jGVFoII",
-      "title": "Praise Express Service",
-      "full_title": "Praise Express Service",
-      "speaker": "",
-      "category": "praise",
-      "published": "May 2026"
-    },
-    {
-      "id": "CabTVey6QQg",
-      "title": "Praise Express Service",
-      "full_title": "Praise Express Service",
-      "speaker": "",
-      "category": "praise",
-      "published": "Mar 2026"
-    },
-    {
-      "id": "dSnGjBfdnkI",
-      "title": "Crossover Kesha 2025–2026",
-      "full_title": "Crossover Kesha 2025–2026",
-      "speaker": "",
-      "category": "special",
-      "published": "31 Dec 2025"
+      "published": "22 Nov 2026",
+      "date": "2026-11-22",
+      "minutes": 88
     },
     {
       "id": "3DJ4vriLyvo",
@@ -500,7 +446,9 @@
       "full_title": "Leaders' Summit · Session 3",
       "speaker": "Bishop Jimmy Kimani",
       "category": "special",
-      "published": "Nov 2026"
+      "published": "21 Nov 2026",
+      "date": "2026-11-21",
+      "minutes": 90
     },
     {
       "id": "E-mv4PqqOhY",
@@ -508,95 +456,129 @@
       "full_title": "Leaders' Summit · Session 2",
       "speaker": "",
       "category": "special",
-      "published": "Nov 2026"
+      "published": "21 Nov 2026",
+      "date": "2026-11-21",
+      "minutes": 25
     },
     {
-      "id": "Qey-QWMEqL0",
-      "title": "Pastors' and Spouses Conference · Day 4",
-      "full_title": "Pastors' and Spouses Conference · Day 4",
+      "id": "acHsLMhjjHU",
+      "title": "The Secret of Sustainable Prosperity · Second Service",
+      "full_title": "The Secret of Sustainable Prosperity · Second Service",
       "speaker": "",
-      "category": "special",
-      "published": "Jun 2026"
+      "category": "service",
+      "published": "15 Nov 2026",
+      "date": "2026-11-15",
+      "minutes": 148
     },
     {
-      "id": "fgq2wgHKiW8",
-      "title": "InterVarsity Worship Experience 2025 · Season 2",
-      "full_title": "InterVarsity Worship Experience 2025 · Season 2",
+      "id": "aXyp3cKPtCA",
+      "title": "The Secret of Sustainable Prosperity · First Service",
+      "full_title": "The Secret of Sustainable Prosperity · First Service",
       "speaker": "",
-      "category": "special",
-      "published": "2025"
+      "category": "service",
+      "published": "15 Nov 2026",
+      "date": "2026-11-15",
+      "minutes": 102
     },
     {
-      "id": "GOjZxrPfljE",
-      "title": "Cutting Edge Conference 2026 · Day 6 Sunday Service",
-      "full_title": "Cutting Edge Conference 2026 · Day 6 Sunday Service",
+      "id": "bN0jxYMPqn4",
+      "title": "Sunday Service · Second Service",
+      "full_title": "Sunday Service · Second Service",
       "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "category": "service",
+      "published": "8 Nov 2026",
+      "date": "2026-11-08",
+      "minutes": 146
     },
     {
-      "id": "WV2eA46Ie68",
-      "title": "Cutting Edge Conference 2026 · Day 5 Session 3",
-      "full_title": "Cutting Edge Conference 2026 · Day 5 Session 3",
+      "id": "1CLkl02BWuc",
+      "title": "Sunday Service · First Service",
+      "full_title": "Sunday Service · First Service",
       "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "category": "service",
+      "published": "8 Nov 2026",
+      "date": "2026-11-08",
+      "minutes": 107
     },
     {
-      "id": "wqtcWhcuyZ4",
-      "title": "Cutting Edge Conference 2026 · Day 5 Session 1",
-      "full_title": "Cutting Edge Conference 2026 · Day 5 Session 1",
+      "id": "I-Zw0aavDF4",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
       "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "category": "praise",
+      "published": "25 Oct 2026",
+      "date": "2026-10-25",
+      "minutes": 183
     },
     {
-      "id": "Ulq8Lgy2EEo",
-      "title": "Cutting Edge Conference 2026 · Day 4 Session 4",
-      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 4",
-      "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "id": "ObF54lSqEnA",
+      "title": "Overcoming Spiritual Weariness · First Service",
+      "full_title": "Overcoming Spiritual Weariness · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "4 Oct 2026",
+      "date": "2026-10-04",
+      "minutes": 102
     },
     {
-      "id": "qAgs0VqDNuc",
-      "title": "Cutting Edge Conference 2026 · Day 4 Session 3",
-      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 3",
-      "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "id": "ajtVtIPGHdQ",
+      "title": "Understanding the Nature of God's Word · First Service",
+      "full_title": "Understanding the Nature of God's Word · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "30 Aug 2026",
+      "date": "2026-08-30",
+      "minutes": 87
     },
     {
-      "id": "5uGdOfLn0gw",
-      "title": "Cutting Edge Conference 2026 · Day 4 Session 2",
-      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 2",
-      "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "id": "gZ1vW5RiIjw",
+      "title": "The True Disciple · First Service",
+      "full_title": "The True Disciple · First Service",
+      "speaker": "Rev. Gabriel Ngugi",
+      "category": "service",
+      "published": "23 Aug 2026",
+      "date": "2026-08-23",
+      "minutes": 98
     },
     {
-      "id": "gyi3RTLNO-s",
-      "title": "Cutting Edge Conference 2026 · Day 3 Session 3",
-      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 3",
-      "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "id": "adrrFrOKE90",
+      "title": "Challenging your Mountain · First Service",
+      "full_title": "Challenging your Mountain · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "16 Aug 2026",
+      "date": "2026-08-16",
+      "minutes": 90
     },
     {
-      "id": "DG72JnhcCkM",
-      "title": "Cutting Edge Conference 2026 · Day 3 Session 2",
-      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 2",
-      "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "id": "xYOvwzOSPeE",
+      "title": "The Assignment after the Miracles · First Service",
+      "full_title": "The Assignment after the Miracles · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "9 Aug 2026",
+      "date": "2026-08-09",
+      "minutes": 96
     },
     {
-      "id": "628ibWuqK_s",
-      "title": "Cutting Edge Conference 2026 · Day 3 Session 1",
-      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 1",
-      "speaker": "",
-      "category": "conference",
-      "published": "Apr 2026"
+      "id": "HOfFQw-D36g",
+      "title": "Who are you in the Multitude? · First Service",
+      "full_title": "Who are you in the Multitude? · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "2 Aug 2026",
+      "date": "2026-08-02",
+      "minutes": 100
+    },
+    {
+      "id": "dDq2cVR3hFA",
+      "title": "The Baptism of Compassion · First Service",
+      "full_title": "The Baptism of Compassion · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "26 Jul 2026",
+      "date": "2026-07-26",
+      "minutes": 100
     },
     {
       "id": "vttJO-PLggk",
@@ -604,7 +586,29 @@
       "full_title": "The River of God | Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "4 months ago (as of 25 Nov 2026)"
+      "published": "24 Jul 2026",
+      "date": "2026-07-24",
+      "minutes": 40
+    },
+    {
+      "id": "s1Dg15B0b40",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "19 Jul 2026",
+      "date": "2026-07-19",
+      "minutes": 220
+    },
+    {
+      "id": "Qey-QWMEqL0",
+      "title": "Pastors' and Spouses Conference · Day 4",
+      "full_title": "Pastors' and Spouses Conference · Day 4",
+      "speaker": "",
+      "category": "special",
+      "published": "25 Jun 2026",
+      "date": "2026-06-25",
+      "minutes": 243
     },
     {
       "id": "2zIbRK7eDNw",
@@ -612,7 +616,9 @@
       "full_title": "Adonai by VVC Tanzania Ft Herman Mchome | Cover by One Accord Ministers",
       "speaker": "One Accord Ministers",
       "category": "worship",
-      "published": "6 months ago (as of 25 Nov 2026)"
+      "published": "19 May 2026",
+      "date": "2026-05-19",
+      "minutes": 11
     },
     {
       "id": "qOhe1RXXToc",
@@ -620,7 +626,119 @@
       "full_title": "U Mwema by Jane Aller | Cover by One Accord Ministers",
       "speaker": "One Accord Ministers",
       "category": "worship",
-      "published": "6 months ago (as of 25 Nov 2026)"
+      "published": "18 May 2026",
+      "date": "2026-05-18",
+      "minutes": 11
+    },
+    {
+      "id": "dg01jGVFoII",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "17 May 2026",
+      "date": "2026-05-17",
+      "minutes": 195
+    },
+    {
+      "id": "GOjZxrPfljE",
+      "title": "Cutting Edge Conference 2026 · Day 6 Sunday Service",
+      "full_title": "Cutting Edge Conference 2026 · Day 6 Sunday Service",
+      "speaker": "",
+      "category": "conference",
+      "published": "12 Apr 2026",
+      "date": "2026-04-12",
+      "minutes": 324
+    },
+    {
+      "id": "WV2eA46Ie68",
+      "title": "Cutting Edge Conference 2026 · Day 5 Session 3",
+      "full_title": "Cutting Edge Conference 2026 · Day 5 Session 3",
+      "speaker": "",
+      "category": "conference",
+      "published": "11 Apr 2026",
+      "date": "2026-04-11",
+      "minutes": 188
+    },
+    {
+      "id": "wqtcWhcuyZ4",
+      "title": "Cutting Edge Conference 2026 · Day 5 Session 1",
+      "full_title": "Cutting Edge Conference 2026 · Day 5 Session 1",
+      "speaker": "",
+      "category": "conference",
+      "published": "11 Apr 2026",
+      "date": "2026-04-11",
+      "minutes": 257
+    },
+    {
+      "id": "Ulq8Lgy2EEo",
+      "title": "Cutting Edge Conference 2026 · Day 4 Session 4",
+      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 4",
+      "speaker": "",
+      "category": "conference",
+      "published": "10 Apr 2026",
+      "date": "2026-04-10",
+      "minutes": 172
+    },
+    {
+      "id": "qAgs0VqDNuc",
+      "title": "Cutting Edge Conference 2026 · Day 4 Session 3",
+      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 3",
+      "speaker": "",
+      "category": "conference",
+      "published": "10 Apr 2026",
+      "date": "2026-04-10",
+      "minutes": 151
+    },
+    {
+      "id": "5uGdOfLn0gw",
+      "title": "Cutting Edge Conference 2026 · Day 4 Session 2",
+      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 2",
+      "speaker": "",
+      "category": "conference",
+      "published": "10 Apr 2026",
+      "date": "2026-04-10",
+      "minutes": 117
+    },
+    {
+      "id": "gyi3RTLNO-s",
+      "title": "Cutting Edge Conference 2026 · Day 3 Session 3",
+      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 3",
+      "speaker": "",
+      "category": "conference",
+      "published": "9 Apr 2026",
+      "date": "2026-04-09",
+      "minutes": 308
+    },
+    {
+      "id": "DG72JnhcCkM",
+      "title": "Cutting Edge Conference 2026 · Day 3 Session 2",
+      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 2",
+      "speaker": "",
+      "category": "conference",
+      "published": "9 Apr 2026",
+      "date": "2026-04-09",
+      "minutes": 143
+    },
+    {
+      "id": "628ibWuqK_s",
+      "title": "Cutting Edge Conference 2026 · Day 3 Session 1",
+      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 1",
+      "speaker": "",
+      "category": "conference",
+      "published": "9 Apr 2026",
+      "date": "2026-04-09",
+      "minutes": 103
+    },
+    {
+      "id": "CabTVey6QQg",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "15 Mar 2026",
+      "date": "2026-03-15",
+      "minutes": 216
     },
     {
       "id": "3OSTueEP-Gw",
@@ -628,7 +746,9 @@
       "full_title": "Sijaona kama wewe by Patrick Kubuya || Cover by One Accord Ministers",
       "speaker": "One Accord Ministers",
       "category": "worship",
-      "published": "8 months ago (as of 25 Nov 2026)"
+      "published": "2 Mar 2026",
+      "date": "2026-03-02",
+      "minutes": 5
     },
     {
       "id": "cccPkZoCXbo",
@@ -636,7 +756,9 @@
       "full_title": "Worthy is the lamb- Cover by One Accord Ministers",
       "speaker": "One Accord Ministers",
       "category": "worship",
-      "published": "9 months ago (as of 25 Nov 2026)"
+      "published": "16 Feb 2026",
+      "date": "2026-02-16",
+      "minutes": 6
     },
     {
       "id": "vOY1KQTa7A0",
@@ -644,7 +766,9 @@
       "full_title": "Embracing the Call, Advancing the Mission || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "10 months ago (as of 25 Nov 2026)"
+      "published": "20 Jan 2026",
+      "date": "2026-01-20",
+      "minutes": 39
     },
     {
       "id": "tgqyS7zYU_c",
@@ -652,7 +776,9 @@
       "full_title": "Prisoner of Hope by a Better a Covenant",
       "speaker": "",
       "category": "worship",
-      "published": "10 months ago (as of 25 Nov 2026)"
+      "published": "13 Jan 2026",
+      "date": "2026-01-13",
+      "minutes": 43
     },
     {
       "id": "oUJJW5hbbJo",
@@ -660,7 +786,19 @@
       "full_title": "Holy Forever by Jenn Johnson | Cover by Shalom",
       "speaker": "Shalom",
       "category": "worship",
-      "published": "10 months ago (as of 25 Nov 2026)"
+      "published": "12 Jan 2026",
+      "date": "2026-01-12",
+      "minutes": 16
+    },
+    {
+      "id": "dSnGjBfdnkI",
+      "title": "Crossover Kesha 2025–2026",
+      "full_title": "Crossover Kesha 2025–2026",
+      "speaker": "",
+      "category": "special",
+      "published": "31 Dec 2025",
+      "date": "2025-12-31",
+      "minutes": 465
     },
     {
       "id": "rGfE1rDVY2M",
@@ -668,7 +806,19 @@
       "full_title": "55 Trees for 55 Years! | Deliverance Church Anniversary Celebration",
       "speaker": "",
       "category": "story",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "24 Nov 2025",
+      "date": "2025-11-24",
+      "minutes": 7
+    },
+    {
+      "id": "fgq2wgHKiW8",
+      "title": "InterVarsity Worship Experience 2025 · Season 2",
+      "full_title": "InterVarsity Worship Experience 2025 · Season 2",
+      "speaker": "",
+      "category": "special",
+      "published": "24 Oct 2025",
+      "date": "2025-10-24",
+      "minutes": 499
     },
     {
       "id": "TuJcg0iC5sQ",
@@ -676,7 +826,9 @@
       "full_title": "The Help of God || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "29 Sep 2025",
+      "date": "2025-09-29",
+      "minutes": 29
     },
     {
       "id": "ZvREFuip7hA",
@@ -684,7 +836,9 @@
       "full_title": "The Pathway to your Destiny Helpers || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "28 Jul 2025",
+      "date": "2025-07-28",
+      "minutes": 60
     },
     {
       "id": "AitUH2CcbnE",
@@ -692,7 +846,9 @@
       "full_title": "Do not Be Drunk with Wine! Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "25 Jul 2025",
+      "date": "2025-07-25",
+      "minutes": 35
     },
     {
       "id": "eE_rz1OSs_s",
@@ -700,7 +856,9 @@
       "full_title": "Do Not Despise your Birthright | Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "24 Jul 2025",
+      "date": "2025-07-24",
+      "minutes": 29
     },
     {
       "id": "ltp300rJmnM",
@@ -708,7 +866,9 @@
       "full_title": "Enough is Enough! Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "24 Jul 2025",
+      "date": "2025-07-24",
+      "minutes": 33
     },
     {
       "id": "sX7Zg6QeATU",
@@ -716,7 +876,9 @@
       "full_title": "REJESHA - Njoki Munyi | Live Performance at LCC- Nakuru",
       "speaker": "Njoki Munyi",
       "category": "worship",
-      "published": "1 year ago (as of 25 Nov 2026)"
+      "published": "1 Jul 2025",
+      "date": "2025-07-01",
+      "minutes": 21
     },
     {
       "id": "DGPS3RwhIGM",
@@ -724,7 +886,9 @@
       "full_title": "Being on the Cutting Edge Part 2 Pastor George Macharia",
       "speaker": "Pastor George Macharia",
       "category": "conference",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "17 Sep 2024",
+      "date": "2024-09-17",
+      "minutes": 54
     },
     {
       "id": "ghcoCshX5V4",
@@ -732,7 +896,9 @@
       "full_title": "Being on the Cutting Edge | Part 1 | Pastor George Macharia",
       "speaker": "Pastor George Macharia",
       "category": "conference",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "28 Aug 2024",
+      "date": "2024-08-28",
+      "minutes": 43
     },
     {
       "id": "65xaXc3ghw8",
@@ -740,7 +906,9 @@
       "full_title": "Cutting Edge Conference 2024 | Opening Session | Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "conference",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "11 Jul 2024",
+      "date": "2024-07-11",
+      "minutes": 38
     },
     {
       "id": "1f_BBA3b684",
@@ -748,7 +916,9 @@
       "full_title": "God's Love | Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "25 Apr 2024",
+      "date": "2024-04-25",
+      "minutes": 32
     },
     {
       "id": "BDFK7m58EBA",
@@ -756,7 +926,9 @@
       "full_title": "The Christ Who Took Our Place and Shared His Place | Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "15 Feb 2024",
+      "date": "2024-02-15",
+      "minutes": 47
     },
     {
       "id": "XlCoUxsN6Dg",
@@ -764,7 +936,9 @@
       "full_title": "Strengthened to Conquer with Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "14 Feb 2024",
+      "date": "2024-02-14",
+      "minutes": 38
     },
     {
       "id": "6ZqHtyQV9pA",
@@ -772,7 +946,9 @@
       "full_title": "Faith to Action || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "16 Jan 2024",
+      "date": "2024-01-16",
+      "minutes": 28
     },
     {
       "id": "TkoVW73yBrg",
@@ -780,7 +956,9 @@
       "full_title": "Reasons for Everything | Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "2 years ago (as of 25 Nov 2026)"
+      "published": "11 Jan 2024",
+      "date": "2024-01-11",
+      "minutes": 28
     },
     {
       "id": "-JAiC8nYsDA",
@@ -788,7 +966,9 @@
       "full_title": "The God of Miracles, Signs & Wonders || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "15 Sep 2023",
+      "date": "2023-09-15",
+      "minutes": 75
     },
     {
       "id": "UuLhgFCbiQM",
@@ -796,7 +976,9 @@
       "full_title": "Times of Being at the Crossroad || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "21 Aug 2023",
+      "date": "2023-08-21",
+      "minutes": 32
     },
     {
       "id": "OBXrRvD6cVk",
@@ -804,7 +986,9 @@
       "full_title": "Overcoming the Spirit of Fear || Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "20 Aug 2023",
+      "date": "2023-08-20",
+      "minutes": 38
     },
     {
       "id": "vBVXP3gDoG4",
@@ -812,7 +996,9 @@
       "full_title": "Come to Me All that Labor || Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "16 Aug 2023",
+      "date": "2023-08-16",
+      "minutes": 2
     },
     {
       "id": "VwAcz4RNStg",
@@ -820,7 +1006,9 @@
       "full_title": "The God of Increase || Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "15 Aug 2023",
+      "date": "2023-08-15",
+      "minutes": 19
     },
     {
       "id": "Bm5xRJfGcLo",
@@ -828,7 +1016,9 @@
       "full_title": "Do not Settle for a Life Without Favor || Rev Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "8 Aug 2023",
+      "date": "2023-08-08",
+      "minutes": 47
     },
     {
       "id": "am7hxyJ8Ahc",
@@ -836,7 +1026,9 @@
       "full_title": "Know your Grace || Pastor Gabriel Ngugi",
       "speaker": "Pastor Gabriel Ngugi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "14 Jul 2023",
+      "date": "2023-07-14",
+      "minutes": 9
     },
     {
       "id": "20Fv5KWwnww",
@@ -844,7 +1036,9 @@
       "full_title": "Rehema Simfukwe – Neema Yako - Cover by One Accord Ministers",
       "speaker": "One Accord Ministers",
       "category": "worship",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "17 May 2023",
+      "date": "2023-05-17",
+      "minutes": 9
     },
     {
       "id": "E5UT3fJ7N5M",
@@ -852,7 +1046,9 @@
       "full_title": "Crossing Over Gilgal a Place of Circumcisions Bruce Oliver",
       "speaker": "Bruce Oliver",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "10 May 2023",
+      "date": "2023-05-10",
+      "minutes": 6
     },
     {
       "id": "VKZc-8WNaCA",
@@ -860,7 +1056,9 @@
       "full_title": "Walking in the Light- Bishop Todd TownSend",
       "speaker": "Bishop Todd TownSend",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "9 May 2023",
+      "date": "2023-05-09",
+      "minutes": 33
     },
     {
       "id": "SmBnQ3R7WYE",
@@ -868,7 +1066,9 @@
       "full_title": "Three Dimensions of Mercy || Rev. Elijah Mwangi",
       "speaker": "Rev. Elijah Mwangi",
       "category": "sermon",
-      "published": "3 years ago (as of 25 Nov 2026)"
+      "published": "3 May 2023",
+      "date": "2023-05-03",
+      "minutes": 7
     }
   ],
   "sources": {

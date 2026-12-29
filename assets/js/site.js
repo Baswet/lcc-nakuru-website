@@ -353,6 +353,13 @@
   /* Events: an announced night leaves the list by itself once it has ended. */
   [].forEach.call(d.querySelectorAll('.ex-rows [data-until]'), function (x) { if (Date.parse(x.getAttribute('data-until')) <= Date.now()) x.hidden = true; });
 
+  /* Watch and worship: pointing at a video shows a frame from that same video (fetched only then) */
+  [].forEach.call(d.querySelectorAll('[data-watch] img[data-frame]'), function (im) {
+    var a = im.src, b = im.getAttribute('data-frame'), fr = im.parentNode, pre;
+    fr.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'mouse') return; if (!pre) { pre = new Image(); pre.onload = function () { if (pre.naturalWidth > 130 && fr.matches(':hover')) im.src = b; pre.ok = pre.naturalWidth > 130; }; pre.src = b; } else if (pre.ok) im.src = b; });
+    fr.addEventListener('pointerleave', function () { im.src = a; });
+  });
+
   /* CMS hydration: when admin edits data/content.json on PHP hosting, dynamic regions refresh without a rebuild. */
   if (location.protocol !== 'file:' && d.querySelector('[data-cms]')) {
     fetch('data/content.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
@@ -371,7 +378,7 @@
       if (lib && c.videos && lib.querySelectorAll('.video').length !== c.videos.length) {
         var lab = { sermon: 'Message', worship: 'Worship', conference: 'Conference', story: 'Story', service: 'Sunday service', praise: 'Praise Express', special: 'Special service' };
         lib.innerHTML = c.videos.map(function (v) {
-          var meta = [v.speaker, lab[v.category], /^(service|praise|special)$/.test(v.category) ? v.published : ''].filter(Boolean).join(' · ');
+          var meta = [v.speaker, lab[v.category], v.published].filter(Boolean).join(' · ');
           return '<figure class="video" data-cat="' + esc(v.category) + '" data-title="' + esc((v.title + ' ' + (v.speaker || '')).toLowerCase()) + '"><div class="frame"><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><button class="play" type="button" data-yt="' + esc(v.id) + '" aria-label="Play video: ' + esc(v.title) + '"></button></div><figcaption><b>' + esc(v.title) + '</b><small>' + esc(meta) + '</small></figcaption></figure>';
         }).join('');
       }

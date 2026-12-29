@@ -94,7 +94,7 @@ PASTOR_CSS = '\n<link rel="stylesheet" href="assets/css/pastor.css">'
 
 def video_card(v, lazy=True, h="h3"):
     vid = e(v["id"])
-    meta = " · ".join(x for x in [v.get("speaker"), KIND.get(v.get("category"), ""), v.get("published") if v.get("category") in ("service", "praise", "special") else ""] if x)
+    meta = " · ".join(x for x in [v.get("speaker"), KIND.get(v.get("category"), ""), v.get("published")] if x)
     return (f'<figure class="video" data-cat="{e(v.get("category"))}" data-title="{e((v["title"]+" "+v.get("speaker","")).lower())}">'
             f'<div class="frame"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="360" loading="{"lazy" if lazy else "eager"}" decoding="async">'
             f'<button class="play" type="button" data-yt="{vid}" aria-label="Play video: {e(v["title"])}"></button></div>'
@@ -347,17 +347,36 @@ def loop_section(h="h2", eager=False, cta=("loop.html", "Experience the Loop")):
 </section>"""
 
 def messages():
-    """Titled Sunday messages (one per sermon, newest first), then the message library."""
-    out, seen = [], set()
-    for v in C["videos"]:
+    """One message for each Sunday or teaching film, newest first. A titled recording is chosen over an untitled one of the same day."""
+    day = {}
+    for v in sorted((v for v in C["videos"] if v["category"] in ("sermon", "service")), key=lambda v: v["date"], reverse=True):
         base = v["title"].split(" · ")[0]
-        if (v["category"] == "sermon" or (v["category"] == "service" and base != "Sunday Service")) and base not in seen:
-            seen.add(base)
-            out.append({**v, "title": base})
-    return out
+        if v["date"] not in day:
+            day[v["date"]] = {**v, "title": base}
+    return list(day.values())
 
 
-latest = messages()[:5]
+def length(v):
+    h, m = divmod(v.get("minutes") or 0, 60)
+    return " ".join(x for x in (f"{h} h" if h else "", f"{m} min" if m else "") if x)
+
+
+def watch_band():
+    """Homepage: the newest message leads, the four Sundays before it follow by date. Each picture is that video's own thumbnail; pointing at one shows a frame from the same video."""
+    first, rest = MSGS[0], MSGS[1:5]
+    d = lambda v: datetime.date.fromisoformat(v["date"])
+    def shot(v, big):
+        i = e(v["id"])
+        return (f'<div class="frame"><img src="https://i.ytimg.com/vi/{i}/{"maxresdefault" if big else "mqdefault"}.jpg" alt="" width="{1280 if big else 320}" height="{720 if big else 180}" loading="lazy" decoding="async" data-frame="https://i.ytimg.com/vi/{i}/{"maxres2" if big else "mq2"}.jpg">'
+                f'<button class="play" type="button" data-yt="{i}" aria-label="Play video: {e(v["title"])}, {d(v).day} {d(v):%B %Y}"></button><span class="wt-len">{length(v)}</span></div>')
+    say = lambda v: "" if v.get("speaker", "") and v["speaker"] in v["title"] else e(v.get("speaker") or "")
+    lead = f'<figure class="video wt-lead">{shot(first, True)}<figcaption><time datetime="{first["date"]}">Newest message, <b>{d(first).day} {d(first):%B %Y}</b></time><h3>{e(first["title"])}</h3><p>{" · ".join(x for x in (say(first), "Sunday service" if first["category"] == "service" else "Message") if x)}</p></figcaption></figure>'
+    rows = "".join(f'<li class="video"><time datetime="{v["date"]}"><b>{d(v).day}</b>{d(v):%B}</time><div class="wt-say"><h3>{e(v["title"])}</h3>{f"<p>{say(v)}</p>" if say(v) else ""}</div>{shot(v, False)}</li>' for v in rest)
+    return f'<div class="wt" data-watch>{lead}<div class="wt-more"><h3 class="wt-h">Sundays before</h3><ol>{rows}</ol></div></div>'
+
+
+MSGS = messages()
+latest = MSGS[:5]
 conf = C["conference"]
 
 # ---- testimonies: see tools/testimonies_page.py (approved records only, no sample stories)
@@ -398,7 +417,7 @@ f"""
 <section class="sec band-night watch-band" aria-labelledby="watch-h">
  <div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Watch &amp; worship</span><h2 id="watch-h">Latest messages from LCC</h2></div><a class="btn btn-ghost-light" href="sermons.html">All sermons &amp; worship</a></div>
-  <div class="videos feature">{video_card(latest[0], lazy=False)}{video_card(latest[1])}{video_card(latest[2])}</div>
+  {watch_band()}
  </div>
 </section>
 
@@ -529,7 +548,7 @@ for f, (t, d, body) in prayer_page.pages(C).items():
 P["testimonies.html"] = page("testimonies.html", "Prayers & Testimonies", "Prayer services at Life Celebration Centre (LCC) Nakuru: Monday mornings, Friday evenings and nights of prayer. Ask for prayer, read testimonies and share yours.",
     testimonies_page.page(C, S), current="testimonies.html")
 
-SERMONS = messages()
+SERMONS = MSGS
 P["sermons.html"] = page("sermons.html", "Sermons & media", "Watch sermons by Rev. Elijah Mwangi, worship by One Accord Ministers and Cutting Edge Conference sessions from LCC Nakuru.",
     story_pages.sermons(C, SERMONS, video_card, SUN_TEXT), current="sermons.html", extra_ld=[{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": i + 1, "item": {"@type": "VideoObject", "name": v["full_title"], "thumbnailUrl": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['id']}", "contentUrl": f"https://www.youtube.com/watch?v={v['id']}", "description": v["full_title"] + " — Life Celebration Centre, Nakuru", "uploadDate": "2026-01-01" if False else None}} for i, v in enumerate(C["videos"][:10])]}])

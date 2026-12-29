@@ -2521,3 +2521,16 @@ input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px !imp
 .tg-v button{border:0;background:none;color:#fff;font:400 2.4rem/1 var(--sans);min-height:64px;cursor:pointer}.tg-v button:hover{color:#D9BD8B}.tg-v :is(button,a):focus-visible{outline:3px solid #D9BD8B;outline-offset:-4px}.tg-v .x{position:absolute;top:8px;right:12px;min-width:48px;min-height:48px;font-size:2rem}.tg-v .n{position:absolute;top:22px;left:20px;font:600 15px var(--sans);color:#c9c8e4}
 @media(max-width:760px){.tg-v[open]{grid-template-columns:44px minmax(0,1fr) 44px}}
 @media(min-width:761px) and (max-width:1000px){.ms-life .tg-sub{max-width:300px}}
+
+/* Homepage, Watch and worship: one leading message, then the Sundays before it by date */
+.wt.wt{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(28px,3.4vw,60px);align-items:start}
+.wt .frame{border-radius:0}.wt h3{color:#fff;margin:0}.wt p{margin:0;color:#c9ccea}.wt-len{position:absolute;right:0;bottom:0;padding:5px 9px;background:#03021f;color:#fff;font:600 13px/1.2 var(--sans);pointer-events:none}.wt .frame:has(iframe) .wt-len{display:none}
+.wt-lead time{display:block;margin-top:20px;font:500 15px/1.4 var(--sans);color:#c9ccea}.wt-lead time b{color:#fff;font:inherit;font-weight:600}.wt .wt-lead h3{margin:8px 0 10px;font:400 clamp(30px,3.5vw,58px)/1.04 var(--serif);letter-spacing:-.03em;max-width:15em;text-wrap:balance}
+.wt .wt-h{padding-bottom:14px;font:500 20px/1.2 var(--serif)}.wt ol{list-style:none;margin:0;padding:0}.wt li{display:grid;grid-template-columns:64px minmax(0,1fr) clamp(120px,11.5vw,186px);gap:16px;align-items:center;padding:16px 0;border-top:1px solid rgba(255,255,255,.2)}
+.wt li time{font:500 14px/1.2 var(--sans);color:#c9ccea}.wt li time b{display:block;font:400 clamp(38px,3.3vw,52px)/.95 var(--serif);letter-spacing:-.04em;color:#fff}.wt .wt-say h3{font:500 clamp(17px,1.32vw,21px)/1.25 var(--serif)}.wt .wt-say p{margin-top:4px;font-size:14px}
+.wt li button.play::before{width:40px;height:40px;margin:-20px 0 0 -20px}.wt li button.play::after{margin:-7px 0 0 -4px;border-width:7px 0 7px 12px}.wt li .wt-len{padding:3px 6px;font-size:12px}
+.wt li:has(iframe){grid-template-columns:64px minmax(0,1fr)}.wt li:has(iframe) .frame{grid-column:1/-1}
+@media(max-width:1000px){.wt.wt{grid-template-columns:1fr}.wt li{grid-template-columns:70px minmax(0,1fr) 170px}}
+@media(max-width:560px){.wt li{grid-template-columns:54px minmax(0,1fr) 112px;gap:12px}.wt li button.play::before{width:36px;height:36px;margin:-18px 0 0 -18px}.wt-lead .frame{margin:0 calc(var(--gut,20px)*-1)}}
+.wt .wt-lead time b{display:inline}.wl-new-t p+p:has(.btn){margin-top:16px}
+@media(max-width:560px){.wt li{grid-template-columns:64px minmax(0,1fr) 104px}.wt li time{font-size:13px}}
