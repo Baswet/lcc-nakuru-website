@@ -18,7 +18,7 @@ import found_pages  # values, history, four components, milestones, emblem verse
 import studio_pages  # emblem-led sections: home, about, ministries, visit
 import departments_page  # departments.html and the nine department pages
 import outreach_pages  # community outreach, care, store, child of destiny, thursday class, home churches
-import conference_page, destiny_page, support, wecare_page  # we-care.html
+import conference_page, destiny_page, truth_page, support, wecare_page  # we-care.html
 import church_parts  # history, leadership structure, the week, numbers
 import events_page  # the seven sections of events.html
 
@@ -218,7 +218,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
-<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}
+<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}
 <script>document.documentElement.classList.add('js')</script>
 {ld}
 </head>
@@ -240,7 +240,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 {"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body else pre_footer()}
 {site_footer()}
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
 </body>
 </html>
 """
@@ -488,7 +488,7 @@ for f, t, d, body in more_pages.pages(C):
 # Visual blueprint: Pinterest pin 703757879316108861 ("The Haven Church", Phenomenon Studio).
 # See docs/design-references/haven-pin-placement.md and docs/lcc-design-transformation/.
 first_sunday = [
-    ("Arrive", "General Kariba Street, Freehold, Nakuru. Parking details are being confirmed by the church office; our ushers are happy to help when you arrive."),
+    ("Arrive", "General Kariba Street, Freehold, Nakuru. Our ushers are happy to help when you arrive."),
     ("Find a seat", "Our ushers will help you find a seat. Come as you are: you'll see everything from Sunday best to casual wear."),
     ("Worship", "Expect heartfelt worship and prayer. Sing along, or simply listen. There's no pressure to stand up."),
     ("The Word", "A message from the Bible. Many of Rev. Elijah Mwangi's messages are on our YouTube channel if you'd like to listen first."),
@@ -621,7 +621,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():

@@ -93,12 +93,12 @@ def render(C, UPCOMING, CONF, ev_slug):
     tba = ""
     for k, name in (("Crossover", "Crossover Kesha"), ("Praise Express", "Praise Express Service"), ("All Night Prayer Kesha", "All Night Prayer Kesha"), ("Leaders", "Leaders’ Summit"), ("Thanksgiving Sunday", "Thanksgiving Sunday")):
         x = last(k)
-        if x and not any(k in u["title"] for u in UPCOMING): tba += f'<li><a href="#archive" data-ex-find="{x["start"][:4]}|{e(x["no"])}"><small>Last held<br>{e(x["when"])}</small><b>{e(name)}</b><i>{"Every month, date announced" if name == "All Night Prayer Kesha" else "Next date not announced"}</i></a></li>'
+        if x and not any(k in u["title"] for u in UPCOMING): tba += f'<li><a href="#archive" data-ex-find="{x["start"][:4]}|{e(x["no"])}"><small>Last held<br>{e(x["when"])}</small><b>{e(name)}</b>{"<i>Every month</i>" if name == "All Night Prayer Kesha" else ""}</a></li>'
     upcoming = f"""<section class="ex-up" id="upcoming" aria-labelledby="up-h">
  <h2 id="up-h">Coming up at LCC</h2>
  <p class="ex-sub"><a href="#calendar">Calendar</a><a href="#archive">Archive</a><a href="{e(C["social"]["facebook"])}" rel="noopener" target="_blank">Announcements on Facebook</a></p>
  <h3>Confirmed</h3><ul class="ex-rows">{rows or '<li><p>No confirmed dates at the moment.</p></li>'}</ul>
- <h3>Held in earlier years, no new date published</h3><ul class="ex-rows ex-tba">{tba}</ul>
+ <h3>From past years</h3><ul class="ex-rows ex-tba">{tba}</ul>
 </section>"""
 
     # C. calendar ---------------------------------------------------------

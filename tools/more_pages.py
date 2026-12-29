@@ -9,6 +9,7 @@ from departments_page import img, field, GO
 from family_pages import crumbs, ask_form, choose, consent
 import outreach_pages
 import support
+import truth_page
 import upgrade_pages
 from kings_page import academy
 from rites_live import rites  # the redesign waits in rites_page.py for consent
@@ -16,37 +17,6 @@ from rites_live import rites  # the redesign waits in rites_page.py for consent
 e = lambda s: html.escape(str(s), quote=True)
 YT = "https://www.youtube.com/"
 EXT = 'rel="noopener" target="_blank"'
-
-
-# ---------------------------------------------------------------- Truth TV: a wall of screens
-def screen(v, cls, name, sub="", hd=True):
-    src = f'https://i.ytimg.com/vi/{v}/{"maxresdefault" if hd else "hqdefault"}.jpg'
-    return (f'<figure class="video tv-s {cls}"><div class="frame"><img src="{src}" alt="" width="1280" height="720" loading="lazy" decoding="async"><button class="play" type="button" data-yt="{v}" aria-label="Play {e(name)}"></button></div>'
-            f'<figcaption><b>{e(name)}</b>{f"<span>{e(sub)}</span>" if sub else ""}</figcaption></figure>')
-
-
-def card():
-    """A broadcast test card in the church's own colours."""
-    col = ["#FFFFFF", "#FFC94D", "#AEBBF2", "#3A4BB0", "#EE283B", "#A31223", "#24338A"]
-    bars = "".join(f'<path d="M{i * 120} 0h120v300h-120z" fill="{c}"/>' for i, c in enumerate(col))
-    low = "".join(f'<path d="M{i * 120} 300h120v50h-120z" fill="{c}"/>' for i, c in enumerate(reversed(col)))
-    grid = "".join(f'<path d="M{x} 350v130"/>' for x in range(0, 841, 40)) + "".join(f'<path d="M0 {y}h840"/>' for y in (350, 393, 436, 480))
-    return f'<svg class="tv-card" viewBox="0 0 840 480" preserveAspectRatio="none" aria-hidden="true">{bars}{low}<path d="M0 350h840v130H0z" fill="#0B0D26"/><g stroke="#AEBBF2" stroke-opacity=".6" fill="none">{grid}</g></svg>'
-
-
-def truth(C):
-    P, SO = C["truth_tv"], C["social"]
-    rows = ""
-    for i, p in enumerate(P):
-        more = f'{YT}playlist?list={p["list"]}' if p.get("list") else f'{YT}watch?v={p["video"]}'
-        rows += (f'<li>{screen(p["video"], "", p["name"], hd=p["video"] != "H3CrtsKISSM")}<div><h3>{e(p["name"])}</h3><p class="tv-w">{e(p["with"])}</p><p>{e(p["line"])}</p><a class="sv-go" href="{more}" {EXT}>{"All episodes" if p.get("list") else "Watch"}<span class="sr-only"> of {e(p["name"])} on YouTube</span> {GO}</a></div></li>')
-    return f"""<div class="sv sv-tv">
-<section class="tv-hero" aria-labelledby="h"><div class="tv-wall"><figure class="tv-crew">{img("g-crew", "An LCC camera operator and a colleague with a headset film an outdoor outreach", "(max-width:760px) 50vw, 32vw", eager=True, pos="40% 30%")}</figure><div class="tv-name"><h1 id="h">Truth TV</h1></div>{card()}<p class="tv-verse">“And ye shall know the truth, and the truth shall make you free.” <cite>John 8:32, KJV</cite></p><i class="tv-dot" aria-hidden="true"></i></div></section>
-<section class="tv-say"><h2>One message. Every screen in the house.</h2><div><p class="dq-lead">Truth TV shares God’s grace through broadcast media. Its mission is to make the truth of the cross known.</p><p class="sv-act"><a class="btn btn-sun" href="{YT}channel/UCjGiHZ6e-NK0b-oPTzij70g" {EXT}>Watch on YouTube</a><a class="sv-go" href="https://live.lcc.germaineinstitute.ac.ke/">Sunday services from LCC {GO}</a></p></div></section>
-<section class="tv-prog" aria-labelledby="p"><h2 id="p">Programmes to watch</h2><ul>{rows}</ul></section>
-<section class="tv-out" aria-labelledby="o"><h2 id="o">Stay tuned in</h2><ul><li><a href="{YT}channel/UCjGiHZ6e-NK0b-oPTzij70g" {EXT}>YouTube <span>Truth TV Kenya</span></a></li><li><a href="https://www.facebook.com/truthtvkenya" {EXT}>Facebook <span>truthtvkenya</span></a></li><li><a href="https://www.instagram.com/truthtvkenya/" {EXT}>Instagram <span>@truthtvkenya</span></a></li><li><a href="tel:+254722487121">Call Truth TV <span>0722 487 121</span></a></li></ul>
-<div><p class="dq-lead">Church members and friends keep Truth TV on air.</p><p>To support the station, share a story or ask about a programme, call the Truth TV number or <a href="contact.html#message">write to the church</a>.</p></div></section>
-</div>"""
 
 
 # ---------------------------------------------------------------- Books & Publications: a printer's grid
@@ -123,7 +93,7 @@ def recovery(C):
 
 def pages(C):
     return [("kings-crest-academy.html", "Kings Crest Academy", "Kings Crest Academy, the school of Deliverance Church Nakuru. Ask about classes, joining, fees, transport and visiting.", academy(C)),
-            ("truth-tv.html", "Truth TV", "Truth TV from Nakuru: Morning Uplift, Turning Point, Marriage Unscripted, Woman of Faith and more. Make the truth of the cross known.", truth(C)),
+            ("truth-tv.html", "Truth TV", "Truth TV from Nakuru: Morning Uplift, Turning Point, Marriage Unscripted, Woman of Faith and more. Make the truth of the cross known.", truth_page.render(C, img, GO)),
             ("rites-of-passage.html", "Rites of Passage", "Coming of Age, the rite of passage programme at LCC Nakuru, prepares boys for the responsibilities of manhood.", rites(C)),
             ("books-and-publications.html", "Books & Publications", "Books by Rev. Elijah Mwangi and publications from Life Celebration Centre, Nakuru. Ask the church for a copy.", upgrade_pages.books(C)),
             ("rehabilitation-programme.html", NAME, "Rehabilitation support, business training and empowerment at LCC Nakuru for people affected by alcohol and drug abuse.", recovery(C))]
