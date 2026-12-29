@@ -17,14 +17,15 @@ git fetch -q origin live || { say "FAILED: GitHub could not be reached"; exit 1;
 OLD=$(cat "$KEEP/current"); NEW=$(git rev-parse FETCH_HEAD); [ "$OLD" = "$NEW" ] && exit 0
 git merge-base --is-ancestor "$OLD" "$NEW" || { say "FAILED: $NEW does not follow $OLD"; exit 1; }
 git checkout -q --detach "$NEW"; python3 tools/check_site.py . > "$KEEP/check.txt" 2>&1 || { say "STOPPED: $NEW did not pass its checks"; exit 1; }
-mine(){ case "$1" in .github/*|.gitattributes|docs/*|README.md|.gitignore|.nojekyll|private/config.php|private/submissions/*|assets/uploads/*) return 1;; esac; return 0; }
+mine(){ case "$1" in .github/*|.gitattributes|docs/*|README.md|.gitignore|.nojekyll|.htaccess|private/config.php|private/submissions/*|assets/uploads/*) return 1;; esac; return 0; }
 S=$(date +%Y%m%d-%H%M%S); : > "$KEEP/$S.save"; : > "$KEEP/before-$S.new"; PUT=(); DEL=()
+git -c core.quotepath=off diff --no-renames --name-status "$OLD" "$NEW" > "$KEEP/$S.list"   # a file, because this host has no /dev/fd
 while IFS=$'\t' read -r st f; do
   mine "$f" || continue
   if [ "$f" = data/content.json ] && [ -f "$SITE/$f" ] && ! git show "$OLD:$f" | cmp -s - "$SITE/$f"; then say "KEPT $f: it was edited in the admin. Merge it by hand."; continue; fi
   [ -f "$SITE/$f" ] && echo "$f" >> "$KEEP/$S.save" || echo "$f" >> "$KEEP/before-$S.new"
   if [ "$st" = D ]; then DEL+=("$f"); else PUT+=("$f"); fi
-done < <(git -c core.quotepath=off diff --no-renames --name-status "$OLD" "$NEW")
+done < "$KEEP/$S.list"; rm "$KEEP/$S.list"
 tar czf "$KEEP/before-$S.tar.gz" -C "$SITE" -T "$KEEP/$S.save"; rm "$KEEP/$S.save"
 copy(){ mkdir -p "$SITE/$(dirname "$1")"; case "$1" in private/*.php|tools/*.py|tools/*.php) m=600;; *) m=644;; esac; install -m $m "$1" "$SITE/$1.part" && mv -f "$SITE/$1.part" "$SITE/$1"; }
 for f in "${PUT[@]:-}"; do [ -n "$f" ] && [[ "$f" != *.html ]] && copy "$f"; done   # pictures and styles first, pages last
