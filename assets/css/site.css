@@ -2534,3 +2534,16 @@ input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px !imp
 @media(max-width:560px){.wt li{grid-template-columns:54px minmax(0,1fr) 112px;gap:12px}.wt li button.play::before{width:36px;height:36px;margin:-18px 0 0 -18px}.wt-lead .frame{margin:0 calc(var(--gut,20px)*-1)}}
 .wt .wt-lead time b{display:inline}.wl-new-t p+p:has(.btn){margin-top:16px}
 @media(max-width:560px){.wt li{grid-template-columns:64px minmax(0,1fr) 104px}.wt li time{font-size:13px}}
+
+/* The line round the welcome: the two bands of the LCC emblem's ring, exactly as they were on 28 December 2026 (studio.css of that release).
+   Drawing: studio_pages.welcome_ring(). Record: research/hero-logo-line/RECORD.md. Do not replace it with photographs. */
+.wc-ring .e-b{fill:var(--brand)}.wc-ring .e-g{fill:var(--gold)}
+.wc-ring{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}.wc-band{animation:sd-open 1.4s cubic-bezier(.3,0,.1,1) both}.wc-out{fill:var(--wash)}
+@keyframes sd-open{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.wc:has(.wc-ring) .wc-in{padding-top:calc(82*var(--u))}.wc:has(.wc-ring) .wc-pic{top:calc(178*var(--u))}
+@media(min-width:1001px) and (max-height:820px){.wc:has(.wc-ring) .wc-in{padding-top:calc(60*var(--u))}.wc:has(.wc-ring) .wc-pic{top:calc(134*var(--u))}}
+@media(min-width:1001px) and (max-width:1300px){.wc:has(.wc-ring){height:calc(840*var(--u))}.wc:has(.wc-ring) .wc-pic{top:calc(222*var(--u))}}
+@media(max-width:1000px) and (min-width:761px){.wc:has(.wc-ring) .wc-in{padding-top:66px}.wc:has(.wc-ring) h1{font-size:48px}.wc:has(.wc-ring) p{max-width:36ch}.wc:has(.wc-ring) .wc-pic{top:190px}}
+@media(max-width:760px){.wc:has(.wc-ring) .wc-in{padding-top:56px}.wc:has(.wc-ring) .wc-pic{top:auto}.wc-ring{height:86vw}}
+.wc-ring{z-index:1}.wc-in{z-index:2}
+@media(prefers-reduced-motion:reduce){.wc-ring *{animation:none!important}}

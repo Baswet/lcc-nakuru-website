@@ -326,7 +326,7 @@
         // the same panel as numbers() in tools/give_page.py; numbers already printed on the page stay as they are
         if (!g.classList.contains('is-set')) {
           var row = function (c, k, v, b) { return '<div' + c + '><dt>' + k + '</dt><dd>' + esc(v) + '</dd><button type="button" data-gcopy="' + esc(v) + '">' + b + '</button></div>'; };
-          g.outerHTML = '<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos"><dl>' + row(' class="n"', 'M-Pesa Paybill number', c.giving.mpesa_paybill, 'Copy number') + row('', 'Account', c.giving.mpesa_account, 'Copy account') + '</dl></div><ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the Paybill number, then type the account exactly as it is written here.</li><li>Enter the amount. Check the name M-Pesa shows you before you confirm.</li></ol><p class="gp-said" role="status"></p></div>';
+          g.outerHTML = '<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos"><dl>' + row(' class="n"', 'M-Pesa PayBill number', c.giving.mpesa_paybill, 'Copy number') + row('', 'Account', c.giving.mpesa_account, 'Copy account') + '</dl></div><ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the PayBill number, then type the account exactly as it is written here.</li><li>Enter the amount. Check the name M-Pesa shows before you confirm.</li></ol><p class="gp-said" role="status"></p></div>';
         }
       }
     }).catch(function () {});

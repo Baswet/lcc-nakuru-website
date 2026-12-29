@@ -269,13 +269,14 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 # See docs/design-references/lcc-homepage-hero/design-audit.md. Photos: Pexels licence, sources in that folder.
 
 def welcome_hero():
-    """Homepage welcome. The words sit in the light of the hall's own ceiling, so the photograph needs no overlay.
+    """Homepage welcome, inside the two bands of the LCC emblem's ring (the original of 28 December 2026; record: research/hero-logo-line/RECORD.md). The words sit in the light of the hall's own ceiling, so the photograph needs no overlay.
     Record: research/welcome-to-church/."""
     d = "assets/img/events/sanctuary-service"
     # the original moving strip (19 to 24 December 2026), brought back as it was. Record: research/welcome-strip/RECORD.md
     marquee = " · ".join(["TRANSFORMING NATIONS FOR CHRIST", "LIFE CELEBRATION CENTRE", "GENERAL KARIBA STREET, NAKURU"])
     return f"""<section class="wc" aria-labelledby="welcome-h">
  <img class="wc-pic" src="{d}-1400.webp" srcset="{d}-800.webp 800w, {d}-1400.webp 1400w, {d}-2000.webp 2000w" sizes="(max-width:760px) 740px, 100vw" width="2000" height="1333" fetchpriority="high" alt="A Sunday service at LCC, seen from the back of the hall: the congregation stands facing the choir and a white cross">
+ {studio_pages.welcome_ring()}
  <div class="wc-in">
   <h1 id="welcome-h">Welcome to church<span class="sr-only"> at Life Celebration Centre, Nakuru</span></h1>
   <p>There is room for you at Life Celebration Centre, on General Kariba Street in Nakuru.</p>

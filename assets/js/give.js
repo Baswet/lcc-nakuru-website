@@ -11,16 +11,16 @@
     t.addEventListener('click', function () { go(i, 'click'); });
     t.addEventListener('keydown', function (ev) { var k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[ev.key]; if (k === undefined) return; ev.preventDefault(); go((k + tabs.length) % tabs.length, 'key'); });
   });
-  /* an address may name a way to give, or a part inside one, such as #child-of-destiny in M-Pesa */
+  /* an address may name a way to give, or a part inside one */
   var hash = function () { var x = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), i = x ? panels.findIndex(function (p) { return p.contains(x); }) : -1; if (i >= 0) { go(i); (x === panels[i] ? w : x).scrollIntoView(); } return i; };
-  if (hash() < 0) go(0); addEventListener('hashchange', hash);
+  if (hash() < 0) go(1); /* M-Pesa opens first: the church's giving number is in view at once */ addEventListener('hashchange', hash);
   d.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) setTimeout(hash); });
 
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-gcopy]'); if (!b) return;
-    var v = b.getAttribute('data-gcopy'), s = b.closest('[role=tabpanel],.gd').querySelector('.gp-said');
+    var v = b.getAttribute('data-gcopy'), s = b.closest('[role=tabpanel]').querySelector('.gp-said');
     var say = function (t) { s.textContent = t; clearTimeout(s._t); s._t = setTimeout(function () { s.textContent = ''; }, 4000); };
-    var ok = function () { say(/account/i.test(b.textContent) ? 'Account copied.' : /paybill/i.test(b.textContent) ? 'PayBill copied.' : 'Number copied.'); };
+    var ok = function () { say(/account/i.test(b.textContent) ? 'Account copied.' : 'Number copied.'); };
     var old = function () { var t = d.createElement('textarea'); t.value = v; t.style.cssText = 'position:fixed;opacity:0'; d.body.appendChild(t); t.select(); var y = false; try { y = d.execCommand('copy'); } catch (x) { } t.remove(); b.focus(); if (y) ok(); else say('Press and hold the number to copy it.'); };
     if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(v).then(ok, old); else old();
   });
