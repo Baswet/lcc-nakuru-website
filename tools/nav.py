@@ -14,7 +14,7 @@ PANELS = {
     "ministries": ("ministries.html", "Ministries", "quarter", "All ministries", [
         ("ministries.html#eagles", "Eagles", "The men of the church, learning to wait on God and rise.", "six/eagles-two-760", "60% 30%"),
         ("ministries.html#daughters-of-faith", "Daughters of Faith", "Women who pray for one another by name.", "six/women-six-760", "50% 40%"),
-        ("youth-ablaze.html", "Youth Ablaze", "Faith, friendship and hard questions, for young people.", "six/youth-dance-760", "50% 40%"),
+        ("youth-ablaze.html", "Youth Ablaze", "Every Sunday, 1:00 pm to 2:30 pm, for young people.", "six/youth-dance-760", "50% 40%"),
         ("kingdom-kids.html", "Kingdom Kids", "Where our youngest meet Jesus through story and song.", "six/kids-stage-760", "50% 40%"),
         ("ministries.html#evangelism", "Evangelism &amp; Mission", "Taking the good news out, then staying to teach.", "six/edm-truck-800", "40% 50%"),
         ("momentum.html", "Momentum", "Friendship, Scripture and prayer for unmarried adults aged 31 and above.", "momentum/friends-900", "50% 40%"),

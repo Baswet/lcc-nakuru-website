@@ -94,36 +94,8 @@ def field(id_, name, label, req=0, auto="off", typ="text", mx=200, area=0, hint=
 
 
 def landing(CT):
-    slivers = "".join(f'<li><a href="department-{s}.html">{img(p, "", "(max-width:760px) 20vw, 24vw", eager=i < 5, pos=f)}<span>{e(n)}</span></a></li>' for i, (s, n, p, f, *_) in enumerate(TEAMS))
-
-    def item(i, stem="", alt="", sizes="50vw", pos=""):
-        s, n, _, _, line, does = TEAMS[i]
-        ph = f'<a class="dp-ph" href="department-{s}.html" tabindex="-1" aria-hidden="true">{img(stem, "", sizes, pos=pos)}</a>' if stem else ""
-        return (f'<li class="dp-i dp-{s}" data-in>{ph}<div class="dp-t"><h3><a href="department-{s}.html"><i>{i + 1}</i> {e(n)}</a></h3><p class="dp-l">{e(line)}</p><p>{e(does)}</p>'
-                f'<a class="sv-go" href="department-{s}.html">Discover Department<span class="sr-only">: {e(n)}</span> {GO}</a></div></li>')
-    return f"""<div class="sv sv-dep">
-<section class="dp-hero" aria-labelledby="dp-h">
- <ul class="dp-line" aria-label="The nine departments">{slivers}</ul>
- <div class="dp-say"><h1 id="dp-h">Find your place. <span>Serve with purpose.</span></h1>
-  <div><p>Every part of the church has a place in building something greater. Discover the teams serving our church, growing together and making ministry possible.</p>
-  <p class="sv-act"><a class="btn btn-clay" href="#teams">Meet the nine teams</a></p></div></div>
-</section>
-<section class="dp-dir" id="teams" aria-labelledby="dp-d"><h2 id="dp-d" class="dp-dh">Nine departments. <em>One church.</em></h2>
- <ol class="dp-list">
- {item(0, "d-usher2", sizes="(max-width:760px) 100vw, 58vw")}
- {item(1, "d-robes", sizes="(max-width:760px) 100vw, 64vw")}
- {item(2, "d-embrace", sizes="(max-width:760px) 80vw, 34vw", pos="42% 50%")}
- {item(3)}
- {item(4, "d-camera", sizes="(max-width:760px) 100vw, 60vw")}
- {item(5, "d-night", sizes="100vw", pos="30% 50%")}
- {item(6, "d-tablecups", sizes="(max-width:760px) 80vw, 36vw", pos="62% 50%")}
- {item(7, "d-thanks", sizes="(max-width:760px) 100vw, 40vw", pos="60% 50%")}
- {item(8, "d-street", sizes="100vw", pos="60% 40%")}
- </ol>
-</section>
-<section class="dp-end" aria-labelledby="dp-e"><h2 id="dp-e">Not sure where you fit?</h2><div><p>Pick the team that comes closest and tell us what you enjoy doing. Someone from the church will help you find the right place.</p><p class="sv-act">{join("", "Register to serve")}<a class="sv-go" href="tel:{e(CT['phone_intl'])}">Call {e(CT['phone'])}</a></p></div></section>
-{form_dialog(CT)}
-</div>"""
+    import departments_landing
+    return departments_landing.render(CT, img, join, form_dialog(CT))
 
 
 def rail(slug):
@@ -190,11 +162,11 @@ def p_security(C):
 def p_media(C):
     return f"""<section class="me-hero" aria-labelledby="h"><div class="me-view">{img("d-media", "A media team member at a sound desk and laptop, lit by a blue stage light", "100vw", eager=True, pos="50% 30%")}<i></i><i></i><i></i><i></i></div>
  <div class="me-t"><p class="dq-k">Media</p><h1 id="h">The message goes further than the room</h1></div></section>
-<section class="me-far" data-in><p class="dq-lead">Both Sunday services stream live on YouTube. Someone in another town, or at home with a sick child, hears the same word at the same moment because this team is at its post.</p><p class="sv-act">{join("media")}<a class="sv-go" href="https://live.lcc.germaineinstitute.ac.ke/">See their work on Sunday {GO}</a></p></section>
+<section class="me-far" data-in><p class="dq-lead">The First and Second Services stream live on YouTube. Someone in another town, or at home with a sick child, hears the same word at the same moment because this team is at its post.</p><p class="sv-act">{join("media")}<a class="sv-go" href="https://live.lcc.germaineinstitute.ac.ke/">See their work on Sunday {GO}</a></p></section>
 <section class="me-reel" aria-labelledby="r"><h2 id="r">Where the team works</h2>
  <div class="me-track"><figure>{img("d-camera", "A camera operator films a full church from the back of the hall", "(max-width:760px) 82vw, 52vw", pos="20% 60%")}<figcaption><b>Camera</b> Finding the face that tells the story.</figcaption></figure>
  <figure>{img("d-truckdesk", "A man works at a sound desk inside the church’s mobile stage", "(max-width:760px) 82vw, 34vw")}<figcaption><b>Sound</b> In the hall, and out on the road.</figcaption></figure>
- <div class="me-text"><p><b>Live stream</b> Every Sunday, both services.</p><p><b>Photographs</b> The moments the church looks back on.</p></div></div></section>
+ <div class="me-text"><p><b>Live stream</b> Every Sunday, First and Second Service.</p><p><b>Photographs</b> The moments the church looks back on.</p></div></div></section>
 <section class="me-crew" aria-labelledby="cr" data-in><h2 id="cr">Every screen has people behind it</h2><ol><li><b>Words on the screen</b><span>The next line of the song, a breath before it is sung.</span></li><li><b>The picture</b><span>Where to look, and when to look away.</span></li><li><b>The mix</b><span>A voice that can be heard without anyone thinking about the sound.</span></li><li><b>The edit</b><span>One sentence from Sunday that somebody needs on Wednesday.</span></li></ol></section>
 <section class="me-why"><h2>Skill, given as an offering</h2><div><p>In December 2026 the church invited people trained in media to bring what they know and serve with it. If you have the training, there is a place to use it. If you are still learning, say so. You will need patience, an early start and the humility to go unseen.</p></div></section>""", ("Will you help it travel?", "Tell us what you have worked with, or what you would like to learn.")
 

@@ -98,7 +98,7 @@
 .jr-end figure{margin:0;height:calc(430*var(--u))}.st.jr-end img{width:100%;height:100%;object-fit:cover}
 .jr-end>div{padding:calc(24*var(--u)) var(--x) calc(24*var(--u)) calc(72*var(--u))}
 .jr-end h2{font-size:calc(74*var(--u));margin:calc(6*var(--u)) 0 calc(22*var(--u));white-space:nowrap}
-.jr-end dl{display:flex;gap:calc(48*var(--u));margin:8px 0 calc(28*var(--u));padding:0}.jr-end dt{color:var(--muted);font-size:max(14px,calc(16*var(--u)))}.jr-end dd{margin:2px 0 0;font:400 max(19px,calc(25*var(--u)))/1.2 var(--serif);letter-spacing:-.02em;color:var(--navy);white-space:nowrap}
+.jr-end dl{display:flex;flex-wrap:wrap;gap:12px calc(24*var(--u));margin:8px 0 calc(28*var(--u));padding:0}.jr-end dt{color:var(--muted);font-size:max(14px,calc(16*var(--u)))}.jr-end dd{margin:2px 0 0;font:400 max(19px,calc(20*var(--u)))/1.2 var(--serif);letter-spacing:-.02em;color:var(--navy);white-space:nowrap}
 
 @media(max-width:1099px){.jr-gal-h{display:block}.jr-gal-h .jr-tabs{margin-top:8px}.jr-conf .btn{font-size:14px;padding-inline:1em}}
 @media(max-width:760px){

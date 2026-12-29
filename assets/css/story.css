@@ -264,3 +264,7 @@ html:not(.js) .fw-nav{display:none}
 .vb-b{flex-wrap:wrap}.vb-b p{flex:1 0 100%}.vb-go{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){.st *,.st *::before,.st *::after,.vb *{transition:none!important;animation:none!important}}
+.rp-bar i+i+i{background:#E0A100}.rp-ya{white-space:nowrap}
+@media(min-width:761px){.rp-big li:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:calc(318*var(--u)) minmax(0,1fr);column-gap:calc(24*var(--u));border-top:1px solid var(--navy);padding-top:calc(16*var(--u))}.rp-big li:nth-child(3) .rp-time{grid-row:1/4;align-self:start;margin:calc(14*var(--u)) 0 0!important}}
+@media(min-width:761px) and (max-width:1099px){.rp-big li:nth-child(3){grid-template-columns:1fr 1.22fr}}
+@media(max-width:350px){.rp-time b{font-size:21vw}.rp-time span{font-size:14px}}

@@ -193,7 +193,7 @@ DEPT_NAME = {"one-accord": "One Accord Ministers"}
 MINS = [
     ("eagles", "Eagles", "Men", "Men learning to wait on God and rise, for home, work and church.", (X + "eagles-two", 760, 1500, 1500, 1000, "Two men of the church talking in the courtyard", "60% 40%")),
     ("daughters-of-faith", "Daughters of Faith", "Women", "Women who open Scripture together and pray for one another by name.", (X + "women-six", 760, 1500, 1500, 1000, "Six women of the church standing arm in arm", "50% 40%")),
-    ("youth-ablaze", "Youth Ablaze", "Youth", "A place for young people to bring their questions, their friends and their energy.", (X + "youth-dance", 760, 1500, 1500, 1000, "Young people dancing on the grass at a fellowship day", "60% 50%")),
+    ("youth-ablaze", "Youth Ablaze", "Youth", "Every Sunday, 1:00 pm – 2:30 pm. Young people bring their questions, their friends and their energy.", (X + "youth-dance", 760, 1500, 1500, 1000, "Young people dancing on the grass at a fellowship day", "60% 50%")),
     ("kingdom-kids", "Kingdom Kids", "Sunday school", "Where our youngest meet Jesus through story, song and kindness.", (X + "kids-stage", 760, 1500, 1500, 1000, "Kingdom Kids singing on the LCC stage", "50% 50%")),
     ("mission-and-discipleship", "Evangelism, Mission and Discipleship", "EDM", "We go out with the good news, then stay and teach.", (X + "evan-team", 480, 960, 960, 640, "The outreach team gathers in reflective vests before going out", "50% 50%")),
 ]

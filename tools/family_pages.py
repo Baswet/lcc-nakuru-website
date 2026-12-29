@@ -147,18 +147,15 @@ def burst():
 
 def youth(C):
     CT, dy = C["contact"], next(x for x in C["groups"] if x["id"] == "dynamites")
-    fb = e(C["social"]["facebook"])
     return f"""<div class="sv sv-youth">
 <section class="ya-hero" aria-labelledby="h">{crumbs("Youth Ablaze")}{flame()}<h1 id="h"><span>Youth</span> <span>Ablaze</span></h1></section>
-<section class="ya-say"><p class="ya-motto"><span>Faith.</span> <span>Fire.</span> <span>Impact.</span></p><div><p class="dq-lead">You do not have to wait until you are older for God to use you.</p><p>Youth Ablaze is the youth ministry of LCC. We worship, we ask the hard questions, we turn up for one another, and then we go and serve.</p><p class="sv-act"><a class="btn btn-clay" href="#ask">Come and join us</a><a class="sv-go" href="#dynamites">Meet The Dynamites {GO}</a></p></div></section>
+<section class="ya-when" id="sunday" aria-labelledby="w"><p class="ya-wk">Every Sunday</p><h2 id="w"><span>1:00</span> <i>pm to</i> <span>2:30</span> <i>pm</i></h2><div><p><b>Youth Ablaze is a Sunday service of Life Celebration Centre,</b> after the First and Second Services.</p><p>LCC Youth Chapel, along Kariba Road, Nakuru. <a href="visit.html">Plan your visit</a></p></div></section>
+<section class="ya-say"><p class="ya-motto"><span>Faith.</span> <span>Fire.</span> <span>Impact.</span></p><div><p class="dq-lead">You do not have to wait until you are older for God to use you.</p><p>Youth Ablaze is the youth ministry of LCC. We gather every Sunday to worship, open the Bible, ask the hard questions and turn up for one another, so that young people grow in Christ and take their place in the church.</p><p class="sv-act"><a class="btn btn-clay" href="#ask">Come and join us</a><a class="sv-go" href="#dynamites">Meet The Dynamites {GO}</a></p></div></section>
 <section class="ya-dyn" id="dynamites" aria-labelledby="y" data-in>{burst()}<div class="ya-dt"><p class="ya-kin">Inside Youth Ablaze</p><h2 id="y"><span>The</span> <span>Dynamites</span></h2></div><p class="ya-age"><b>{e(dy["for"])}</b><span>years old</span></p>
  <div class="ya-dv"><p class="dq-lead">First job, first rent, first real heartbreak, first time leading anything. Your twenties are loud. Walk through them with people who pray.</p><blockquote><p>“{e(dy["verse"])}”</p><cite>{e(dy["ref"])}, KJV</cite></blockquote></div></section>
-<section class="ya-did" aria-labelledby="t"><h2 id="t">Lately</h2><ol>
- <li><time datetime="2026-12">7–11 December 2026</time><h3>Raise Your Game</h3><p>A week-long youth conference on relationships, academics, identity, spirituality and entrepreneurship.</p><a class="sv-go" href="https://www.youtube.com/watch?v=2FgMcrWufH0" rel="noopener" target="_blank">Watch on Truth TV {GO}</a></li>
- <li><time datetime="2026-11-12">12 November 2026</time><h3>Impartation Night</h3><p>An evening of prayer around the bonfire.</p></li>
- <li><time datetime="2026-08">18–23 August 2026</time><h3>Mentorship and retreat</h3><p>A week of mentorship for LCC’s teenagers, a bonfire night, and a day out together on the grass.</p></li></ol></section>
+<section class="ya-grow" aria-labelledby="t"><figure data-in><img src="{SIX}youth-circle-960.webp" srcset="{SIX}youth-circle-480.webp 480w, {SIX}youth-circle-960.webp 960w" sizes="(max-width:760px) 100vw, 46vw" width="960" height="576" alt="Young people sit in a circle on the grass while a leader teaches" loading="lazy" decoding="async"></figure>
+ <div><h2 id="t">Grow with us</h2><dl><div><dt>Worship</dt><dd>Sing, pray and give God your whole heart.</dd></div><div><dt>The Word</dt><dd>Open the Bible and let it answer real life.</dd></div><div><dt>Fellowship</dt><dd>Find friends who are walking the same road.</dd></div><div><dt>Discipleship</dt><dd>Follow Jesus closely, and help someone else begin.</dd></div><div><dt>Take part</dt><dd>Bring your gift and serve in the life of the church.</dd></div></dl></div></section>
 <section class="ya-see" aria-label="Photographs"><figure class="a">{img("g-deck", "A young man at a music deck throws his arms wide and smiles", "(max-width:760px) 92vw, 60vw", pos="60% 30%")}</figure><figure class="b">{img("g-team", "Young adults clap and sing on a roadside during an outreach", "(max-width:760px) 70vw, 42vw", pos="60% 40%")}</figure><p>Dance on the grass. Sing on the roadside. Same fire.</p></section>
-<section class="ya-when" aria-labelledby="w"><h2 id="w">Sundays, 1:00 to 2:30 pm</h2><div><p>LCC Youth Chapel, along Kariba Road, Nakuru.</p><p>Times change around conferences and camps. <a href="{fb}" rel="noopener" target="_blank">See this week’s poster on Facebook</a> before you travel.</p></div></section>
 <section class="ya-ask" id="ask" aria-labelledby="a"><div><h2 id="a">Bring a friend. Or come and find one.</h2><p>Tell us a little about you, and someone from Youth Ablaze will be in touch.</p><p>If you are under 18, please ask a parent or guardian to fill this in with you.</p><p><a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a></p></div>{ask_form(["youth-ablaze", "dynamites"], "a", "Count me in", ("self", "parent", "serve", "other"), msg="What would you like us to know?")}</section>
 </div>"""
 
@@ -183,5 +180,5 @@ def momentum(C):
 
 def pages(C):
     return [("kingdom-kids.html", "Kingdom Kids", "Kingdom Kids at LCC Nakuru: Mappers, Kingdom Kids, Grade 7–9 and Sprinters. Find your child’s group and ask a question before you come.", kids(C)),
-            ("youth-ablaze.html", "Youth Ablaze", "Youth Ablaze, the youth ministry of LCC Nakuru, and The Dynamites for ages 20 to 30. Faith. Fire. Impact.", youth(C)),
+            ("youth-ablaze.html", "Youth Ablaze", "Youth Ablaze, the youth service of LCC Nakuru: every Sunday, 1:00 pm to 2:30 pm. Worship, Bible teaching and fellowship for young people. Faith. Fire. Impact.", youth(C)),
             ("momentum.html", "Momentum", "Momentum at LCC Nakuru: a community for adults aged 31 and above who are not married. Isaiah 40:31.", momentum(C))]

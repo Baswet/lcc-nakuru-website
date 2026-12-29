@@ -193,15 +193,15 @@ def render(C, UPCOMING, CONF, ev_slug):
     sun = [s for s in S if s["day"] == "Sunday"]
     def clock(s):
         a, b = s["time"].split(" – ")
-        h = lambda v: int(v.split(":")[0]) + int(v.split(":")[1][:2]) / 60
+        h = lambda v: int(v.split(":")[0]) % 12 + 12 * (v.endswith(("pm", "noon"))) + int(v.split(":")[1][:2]) / 60
         return a, b, h(a), h(b)
     big, bar = "", ""
     for n, s in enumerate(sun):
         a, b, x0, x1 = clock(s)
         big += (f'<li><p class="rp-time"><b>{e(a.split(" ")[0])}</b><span>{e(a.split(" ")[1])}<br>to {e(b)}</span></p><h3>{e(s["name"])}</h3><p>{e(s["detail"])}</p>'
-                + (f'<p><a class="rp-w" href="{e(s["watch"])}" data-film="{e(s["watch"].split("v=")[-1])}" data-title="Sunday {e(s["name"])}" rel="noopener" target="_blank">Watch the {e(s["name"])}</a></p>' if s.get("watch") else "") + "</li>")
-        bar += f'<i style="--a:{(x0 - 7) / 5.5:.4f};--b:{(x1 - x0) / 5.5:.4f}"></i>'
-    hrs = "".join(f'<span style="--a:{(h - 7) / 5.5:.4f}">{h if h < 12 else "noon"}</span>' for h in range(7, 13))
+                + (f'<p><a class="rp-w" href="{e(s["watch"])}" data-film="{e(s["watch"].split("v=")[-1])}" data-title="Sunday {e(s["name"])}" rel="noopener" target="_blank">Watch the {e(s["name"])}</a></p>' if s.get("watch") else f'<p><a class="rp-w rp-ya" href="{e(s["link"])}">Meet Youth Ablaze</a></p>' if s.get("link") else "") + "</li>")
+        bar += f'<i style="--a:{(x0 - 7) / 8:.4f};--b:{(x1 - x0) / 8:.4f}"></i>'
+    hrs = "".join(f'<span style="--a:{(h - 7) / 8:.4f}">{"noon" if h == 12 else h if h < 12 else h - 12}</span>' for h in range(7, 16))
     rest = ""
     for s in S:
         if s["day"] == "Sunday": continue
@@ -219,7 +219,7 @@ def render(C, UPCOMING, CONF, ev_slug):
 
     # G. final invitation -------------------------------------------------
     join = f"""<section class="st ji" id="join" aria-labelledby="jn-h"><h2 id="jn-h">Join us</h2>
- <a class="ji-a" href="visit.html"><span class="ji-p" data-in="clip"><img src="{IMG}thanksgiving-arrival-1400.webp" srcset="{IMG}thanksgiving-arrival-800.webp 800w, {IMG}thanksgiving-arrival-1400.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" alt="Church members welcoming guests at Thanksgiving Sunday 2026" width="1400" height="933" loading="lazy" decoding="async"></span><b>Come in person</b><span class="ji-s">Plan your visit. Freehold, Nakuru.<br>Sunday, {" and ".join(e(s["time"].split(" – ")[0]) for s in sun)}.</span></a>
+ <a class="ji-a" href="visit.html"><span class="ji-p" data-in="clip"><img src="{IMG}thanksgiving-arrival-1400.webp" srcset="{IMG}thanksgiving-arrival-800.webp 800w, {IMG}thanksgiving-arrival-1400.webp 1400w" sizes="(max-width:760px) 100vw, 60vw" alt="Church members welcoming guests at Thanksgiving Sunday 2026" width="1400" height="933" loading="lazy" decoding="async"></span><b>Come in person</b><span class="ji-s">Plan your visit. Freehold, Nakuru.<br>Sunday, {", ".join(e(s["time"].split(" – ")[0]) for s in sun[:-1])} and {e(sun[-1]["time"].split(" – ")[0])}.</span></a>
  <a class="ji-b" href="https://live.lcc.germaineinstitute.ac.ke/"><span class="ji-p" data-in="clip"><img src="{IMG}sanctuary-stage-1400.webp" srcset="{IMG}sanctuary-stage-800.webp 800w, {IMG}sanctuary-stage-1400.webp 1400w" sizes="(max-width:760px) 100vw, 40vw" alt="The LCC sanctuary stage with its red steps and screens" width="1400" height="933" loading="lazy" decoding="async"></span><b>Watch live</b><span class="ji-s">Live on YouTube.<br>Every Sunday.</span></a>
  <p class="ji-end">Come as you are.</p>
 </section>"""

@@ -71,9 +71,9 @@ def render(C, SO):
  <div class="ms-sky">{pic("youth-ring", "Seen from above, dozens of young people hold hands in one great ring on the grass", "100vw")}<h2>Youth Ablaze</h2></div>
  <div class="ms-fire"><p class="ms-motto"><span>Faith.</span> <span>Fire.</span> <span>Impact.</span></p>
  <div class="ms-t"><p class="ms-lead">You do not have to wait until you are older for God to use you.</p>
- <p>Youth Ablaze is LCC’s youth ministry. Come with your questions about faith, friendship, school, work and calling, and find people your age who are asking them too. In August 2026 it gave LCC’s teenagers a week of mentorship, a bonfire night and a retreat.</p>
+ <p>Youth Ablaze is LCC’s youth ministry. Come with your questions about faith, friendship, school, work and calling, and find people your age who are asking them too. Their service is part of every Sunday at LCC.</p>
  <p class="ms-do"><a class="ms-ask" href="youth-ablaze.html">Step into Youth Ablaze&nbsp;{GO}</a><a class="ms-link" href="youth-ablaze.html#dynamites">Meet The Dynamites, ages 20 to 30</a></p></div>
- <dl><div><dt>When</dt><dd>Sundays, 1:00 to 2:30 pm</dd></div><div><dt>Where</dt><dd>LCC Youth Chapel, along Kariba Road</dd></div><div><dt>Please note</dt><dd>Time and place are from the November 2026 poster. Check before you travel.</dd></div></dl></div>
+ <dl><div><dt>When</dt><dd>Every Sunday, 1:00 pm – 2:30 pm</dd></div><div><dt>Where</dt><dd>LCC Youth Chapel, along Kariba Road</dd></div></dl></div>
 </section>
 
 <section class="ms-kids" id="kingdom-kids" data-ms>

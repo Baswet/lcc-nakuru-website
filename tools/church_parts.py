@@ -45,9 +45,13 @@ def _slot(p):
     return f'<li data-day="{e(p["day"])}"><h3>{e(p["day"])}</h3><p class="ch-t"><b>{t}</b><span>{m} to {" ".join(prayer_page.clock(p["sessions"][0][1]))}</span></p>{more}<p class="ch-n">{name}</p><p>{e(p["line"])}</p></li>'
 
 
+def _name(s):
+    return f'<a href="{e(s["link"])}">{e(s["name"])}</a>' if s.get("link") else e(s["name"])
+
+
 def week(C):
     sun = [s for s in C["services"]["items"] if s["day"] == "Sunday"]
-    big = "".join(f'<p class="ch-t"><b>{e(s["time"].split(" ")[0])}</b><span>am to {e(s["time"].split(" – ")[-1])}</span></p><p class="ch-n">{e(s["name"])}</p>' for s in sun)
+    big = "".join(f'<p class="ch-t"><b>{e(s["time"].split(" ")[0])}</b><span>{e(s["time"].split(" ")[1])} to {e(s["time"].split(" – ")[-1])}</span></p><p class="ch-n">{_name(s)}</p>' for s in sun)
     days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
     wk = sorted((p for p in prayer_page.progs(C) if p["kind"] == "weekly" and p["day"] in days), key=lambda p: days.index(p["day"]))
     am = "".join(_slot(p) for p in wk if p["sessions"][0][0] < "12:00")
@@ -55,7 +59,7 @@ def week(C):
     front = PHONES[0][1]
     return f"""<div class="sv ch"><section class="ch-week" id="week" aria-labelledby="ch-w" data-week>
  <div class="ch-wh"><h2 id="ch-w">Our week <em>together</em></h2><p>Sunday is only the beginning. There is a place to pray, learn and be with others on most days.</p></div>
- <div class="ch-days"><ul class="ch-am" aria-label="Mornings"><li data-day="Sunday"><h3>Sunday</h3>{big}</li>{am}</ul>
+ <div class="ch-days"><ul class="ch-am" aria-label="Sunday, and weekday mornings"><li data-day="Sunday"><h3>Sunday</h3>{big}</li>{am}</ul>
  <ul class="ch-pm" aria-label="Evenings">{pm}</ul></div>
  <p class="dq-small">Midweek times can change. Coming for the first time? Call the front office on <a href="tel:{tel(front)}">{front}</a>.</p>
 </section></div>"""

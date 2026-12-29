@@ -73,7 +73,7 @@ def ev_slug(ev):
 
 KIND = {"sermon": "Message", "worship": "Worship", "conference": "Conference", "story": "Story",
         "service": "Sunday service", "praise": "Praise Express", "special": "Special service"}
-import family_pages, more_pages, upgrade_pages, kings_page, rites_page, news_page
+import family_pages, more_pages, upgrade_pages, kings_page, rites_page, news_page, departments_landing
 import prayer_page as _pr  # nights of prayer are kept once, in content.json "prayer", and shown on Events too
 C["events"] += [_pr.as_event(x) for x in C["prayer"]["events"] if x.get("published") and x["date"] and not x.get("done")]
 C["past_events"] += [dict(title=x["title"], when=_pr.long_date(x["date"]), category="Prayer", summary=x["text"], video=x.get("video", "")) for x in _pr.finished(C)]
@@ -81,7 +81,7 @@ UPCOMING = sorted((x for x in C["events"] if x["end"] >= TODAY), key=lambda x: x
 CONF_EV = next(x for x in C["events"] if x["slug"] == "cutting-edge-2027")
 SUNDAY = [x for x in C["services"]["items"] if x["day"] == "Sunday"] if C["services"]["verified"] else []
 SUN_LINE = " · ".join(f'{x["name"].replace(" Service", "")} {x["time"].split(" – ")[0]}' for x in SUNDAY) or "Worship services"
-SUN_TEXT = " and ".join(f'{x["name"]} {x["time"]}' for x in SUNDAY)
+SUN_TEXT = ", ".join(f'{x["name"]} {x["time"]}' for x in SUNDAY[:-1]) + (f' and {SUNDAY[-1]["name"]} {SUNDAY[-1]["time"]}' if SUNDAY else "")
 
 
 def ph(caption="Awaiting LCC-approved photo", cls=""):
@@ -118,6 +118,16 @@ def event_row(ev):
     return (f'<article class="event"><div class="date">{d.day}<small>{d:%b %Y}</small></div>'
             f'<div><h3><a href="{e(ev.get("url","#"))}">{e(ev["title"])}</a></h3><p class="muted mt0">{e(fmt_range(ev["start"], ev["end"]))} · {e(ev["place"])}</p><p class="mt0">{e(ev["summary"])}</p></div>'
             f'<div>{ext}</div></article>')
+
+
+def sunday_band():
+    """The church's Sunday on the homepage: every service in the shared list, with Youth Ablaze given its own picture."""
+    t = lambda x: x["time"].split(" – ")
+    main = "".join(f'<li><h3>{e(x["name"])}</h3><p><b>{e(t(x)[0].split(" ")[0])}</b><span>{e(t(x)[0].split(" ")[1])} to {e(t(x)[1])}</span></p></li>' for x in SUNDAY if x["name"] != "Youth Ablaze")
+    y = next((x for x in SUNDAY if x["name"] == "Youth Ablaze"), None)
+    ya = (f'<a class="hs-y" href="youth-ablaze.html"><img src="assets/img/six/youth-dance-1500.webp" srcset="assets/img/six/youth-dance-760.webp 760w, assets/img/six/youth-dance-1500.webp 1500w" sizes="(max-width:760px) 100vw, 40vw" width="1500" height="1000" alt="" loading="lazy" decoding="async">'
+          f'<span class="hs-t"><strong>Youth Ablaze</strong><b>{e(y["time"])}</b><span>Every Sunday, for young people <span aria-hidden="true">→</span></span></span></a>') if y else ""
+    return f'<section class="hs" aria-labelledby="hs-h"><h2 id="hs-h">Every <em>Sunday</em></h2><ol>{main}<li class="hs-li">{ya}</li></ol></section>'
 
 
 def services_html():
@@ -216,7 +226,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="apple-touch-icon" href="assets/img/brand/lcc-icon-192.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}
+<link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}{departments_landing.CSS if 'class="sv sv-dep dn"' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
 <link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}
 <script>document.documentElement.classList.add('js')</script>
@@ -240,7 +250,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 {"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body or 'class="st jr ' in body else pre_footer()}
 {site_footer()}
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
 </body>
 </html>
 """
@@ -271,7 +281,7 @@ P = {}
 # The Loop: one stage, four movements, always turning. Photographs are LCC's own; use confirmed by the client on 24 Dec 2026.
 LOOP = [
     {"k": "encounter", "t": "Encounter God", "ref": "Psalm 95:6 · John 4:24",
-     "x": "Two Sunday services, Praise Express and nights of prayer: we gather to worship, to pray and to hear God’s Word. Come as you are and meet with Him.",
+     "x": "Our Sunday services, Praise Express and nights of prayer: we gather to worship, to pray and to hear God’s Word. Come as you are and meet with Him.",
      "alt": ["A woman lifts both hands in praise among the LCC congregation", "The congregation gathers before the stage and cross at LCC", "A worshipper raises her hands with eyes closed", "Rev. Elijah Mwangi preaching at LCC", "A young woman prays with folded hands", "Two young women sing and clap in worship"],
      "ic": '<path d="M32 8v32M23 17h18"/><path d="M27 56V45c0-3-1-5-3-7l-6-6c-2-2-5 0-4 3l5 8M14 35V24c0-3-4-3-4 0v17c0 4 2 6 4 8l4 7"/><path d="M37 56V45c0-3 1-5 3-7l6-6c2-2 5 0 4 3l-5 8M50 35V24c0-3 4-3 4 0v17c0 4-2 6-4 8l-4 7"/>'},
     {"k": "grow", "t": "Grow in Christ", "ref": "Colossians 2:6–7 · Acts 2:42",
@@ -357,11 +367,12 @@ f"""
  <div class="statbar" aria-label="LCC at a glance">
   <div><b>Sundays</b><small>{e(SUN_LINE)}</small><a href="services.html">Service times →</a></div>
   <div><b>Freehold</b><small>General Kariba Street, Nakuru</small><a href="visit.html#find-us">Directions →</a></div>
-  <div><b>Live</b><small>Both Sunday services, on YouTube</small><a href="watch.html">Watch online →</a></div>
+  <div><b>Live</b><small>First and Second Service, on YouTube</small><a href="watch.html">Watch online →</a></div>
   <div><b>30.03.27</b><small>Cutting Edge Conference</small><a href="conference.html">Conference →</a></div>
   <div><b>Prayer</b><small>Join us in prayer and experience the power of praying together.</small><a href="testimonies.html">Pray With Us →</a></div>
  </div>
 </div>
+{sunday_band()}
 
 <section class="begin" aria-labelledby="begin-h">
  <div class="wrap">
@@ -457,10 +468,10 @@ P["leadership.html"] = page("leadership.html", "Meet our leadership", "Meet the 
 LOOP_MORE = {
     "encounter": ("A crowd of worshippers raises hands in praise at LCC", "A woman worships with arms wide open",
         "Everything begins with meeting God. Our worship, our prayer and our preaching all have one aim: that people would be brought to Christ and know Him for themselves.",
-        [("Sunday services", "First Service 7:30 am, Second Service 10:00 am"), ("Praise Express", "A full service of praise, held every few months"), ("Kesha", "Nights of prayer, with the Crossover Kesha every 31 December")], ("visit.html", "Plan your visit")),
+        [("Sunday services", "First Service 7:30 am, Second Service 10:00 am, Youth Ablaze 1:00 pm"), ("Praise Express", "A full service of praise, held every few months"), ("Kesha", "Nights of prayer, with the Crossover Kesha every 31 December")], ("visit.html", "Plan your visit")),
     "grow": ("Six women from LCC stand arm in arm outside the church", "Young adults share a meal on the grass",
         "No one is meant to follow Jesus alone. We open the Bible together, pray for one another and stay long enough to become friends, so that faith can take root and hold.",
-        [("Bible teaching", "Messages from our services, free to watch again"), ("Connection Time", "Fellowship in the courtyard after the service"), ("Youth Ablaze", "Gatherings for young people at LCC")], ("sermons.html", "Watch the messages")),
+        [("Bible teaching", "Messages from our services, free to watch again"), ("Connection Time", "Fellowship in the courtyard after the service"), ("Youth Ablaze", "Young people meet every Sunday, 1:00 pm – 2:30 pm")], ("sermons.html", "Watch the messages")),
     "serve": ("Singers in white and bright skirts lead worship at LCC", "A singer in a red bow tie leads a song at Praise Express",
         "Our mission is to equip people for ministry to God and to one another. You do not need a title to begin: bring what you have, and grow as you give it.",
         [("Praise and worship", "Serve with One Accord Ministers"), ("Leaders’ Summit", "Teaching sessions for leaders, last held in 2026"), ("On Sundays", "Ask the welcome team where help is needed")], ("ministries.html", "Explore our ministries")),
@@ -480,8 +491,12 @@ f"""
 P["ministries.html"] = page("ministries.html", "Ministries", "The six ministries of LCC Nakuru: Eagles, Daughters of Faith, Youth Ablaze, Kingdom Kids, Evangelism, and Mission and Discipleship (EDM). Find where you belong.",
     ministries_page.render(C, SO), current="ministries.html")
 
+YOUTH_LD = {"@context": "https://schema.org", "@type": "Event", "name": "Youth Ablaze", "description": "The Sunday service of the youth ministry at Life Celebration Centre, Nakuru.", "url": BASE + "youth-ablaze.html",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "organizer": {"@id": BASE + "#church"},
+            "eventSchedule": {"@type": "Schedule", "repeatFrequency": "P1W", "byDay": "https://schema.org/Sunday", "startTime": "13:00:00", "endTime": "14:30:00", "scheduleTimezone": "Africa/Nairobi"},
+            "location": {"@type": "Place", "name": "Life Celebration Centre (LCC), Nakuru", "address": {"@type": "PostalAddress", "streetAddress": CT["street"], "addressLocality": CT["city"], "addressCountry": CT["country"]}}}
 for f, t, d, body in family_pages.pages(C):
-    P[f] = page(f, t, d, body, current="ministries.html")
+    P[f] = page(f, t, d, body, current="ministries.html", extra_ld=[YOUTH_LD] if f == "youth-ablaze.html" else None)
 for f, t, d, body in more_pages.pages(C):
     P[f] = page(f, t, d, body, current="community-outreach.html" if f.startswith("rehab") else f)
 
@@ -540,10 +555,10 @@ f"""
 
 # ---- service times
 _svc_note = C["services"].get("times_note", "") if C["services"]["verified"] else C["services"].get("note", "")
-P["services.html"] = page("services.html", "Service times", f"Service times at LCC Nakuru: {SUN_TEXT}, every Sunday, streamed live on YouTube, with prayer and Bible study on Monday, Tuesday, Wednesday and Friday.",
+P["services.html"] = page("services.html", "Service times", f"Service times at LCC Nakuru: {SUN_TEXT}, every Sunday, with prayer and Bible study on Monday, Tuesday, Wednesday and Friday.",
 f"""
 <section class="sv-hero sv-photo" style="background-image:linear-gradient(90deg,rgba(14,11,9,.93) 0,rgba(14,11,9,.72) 55%,rgba(14,11,9,.62)),url(assets/img/scenes/hands-raised.webp)"><div class="wrap sv-in">
- <div><span class="eyebrow">Service times</span><h1>When we <em>gather.</em></h1><p class="lead">Two services every Sunday on General Kariba Street, Freehold, streamed live on YouTube, plus special services and nights of prayer through the year.</p>
+ <div><span class="eyebrow">Service times</span><h1>When we <em>gather.</em></h1><p class="lead">Three services every Sunday on General Kariba Street, Freehold. The First and Second Services stream live on YouTube, and there are special services and nights of prayer through the year.</p>
  <p class="btn-row"><a class="btn btn-sun" href="visit.html">Plan your visit</a><a class="btn btn-ghost-light" href="{watch_live.URL}">Watch live</a></p></div>
  <div class="sv-sun">{''.join(f'<div><small>{e(x["day"])} · {e(x["name"])}</small><b>{e(x["time"].split(" – ")[0])}</b><span>until {e(x["time"].split(" – ")[-1])}</span></div>' for x in SUNDAY)}</div>
 </div></section>
@@ -588,7 +603,7 @@ P["give.html"] = page("give.html", "Give", "Give to Life Celebration Centre (LCC
 CT_FAQ = [("What time are the services?", f"{SUN_TEXT}, every Sunday." if SUN_TEXT else f"Please call {CT['phone']}."),
           ("Is my prayer request private?", "Yes. Prayer requests are never published on this website and are seen only by the LCC pastoral team."),
           ("Where is the church?", f"{CT['street']}, {CT['city']}. Use “Get directions” at the top of this page."),
-          ("Can I watch a service online?", "Yes. Both Sunday services stream live on our YouTube channel every week.")]
+          ("Can I watch a service online?", "Yes. The First and Second Services stream live on our YouTube channel every week.")]
 P["contact.html"] = page("contact.html", "Contact & prayer", "Contact Life Celebration Centre (LCC) Nakuru: phone 0722 864 864, General Kariba Street, Nakuru. Send a private prayer request.",
     contact_page.render(CT, SO, C["services"], CT_FAQ, SUN_TEXT or "Services"), current="contact.html")
 
@@ -621,7 +636,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():

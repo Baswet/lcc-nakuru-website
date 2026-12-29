@@ -44,7 +44,7 @@
         "day": "Sunday",
         "time": "7:30 am – 9:00 am",
         "status": "confirmed",
-        "detail": "The first of two Sunday services, streamed live on YouTube every week.",
+        "detail": "The first service of the day, streamed live on YouTube every week.",
         "watch": "https://www.youtube.com/watch?v=co-4DGlDzXQ",
         "source": "Official LCC Sunday Services posters for 8 Nov 2026 and 15 Nov 2026 (facebook.com/LifeCelebrationCentre)"
       },
@@ -53,9 +53,18 @@
         "day": "Sunday",
         "time": "10:00 am – 12:00 noon",
         "status": "confirmed",
-        "detail": "The second Sunday service, also streamed live every week.",
+        "detail": "The church gathers again mid-morning. Also streamed live every week.",
         "watch": "https://www.youtube.com/watch?v=iHh3K3p36Y8",
         "source": "Official LCC Sunday Services posters for 8 Nov 2026 and 15 Nov 2026 (facebook.com/LifeCelebrationCentre)"
+      },
+      {
+        "name": "Youth Ablaze",
+        "day": "Sunday",
+        "time": "1:00 pm – 2:30 pm",
+        "status": "confirmed",
+        "detail": "The Sunday service of LCC’s youth ministry: worship, the Bible and fellowship for young people.",
+        "link": "youth-ablaze.html",
+        "source": "Confirmed by the site owner, 29 December 2026: every Sunday, 1:00 pm to 2:30 pm"
       },
       {
         "name": "Connection Time",
@@ -82,14 +91,6 @@
         "detail": "A whole night of prayer and worship, once a month, and the Crossover on 31 December.",
         "watch": "https://www.youtube.com/watch?v=dSnGjBfdnkI",
         "source": "https://www.youtube.com/@DeliveranceChurchLCC/streams"
-      },
-      {
-        "name": "Youth Ablaze",
-        "day": "Youth nights",
-        "time": "Dates announced on Facebook",
-        "status": "reported",
-        "detail": "Worship nights for young people.",
-        "source": "Facebook highlights"
       }
     ]
   },
@@ -131,10 +132,10 @@
       "name": "Youth & Students",
       "kind": "Next generation",
       "tag": "Youth Ablaze · InterVarsity Worship",
-      "text": "Worship nights for young people, and InterVarsity Worship Experiences that bring university students together for worship and fellowship.",
+      "text": "Youth Ablaze meets every Sunday from 1:00 pm to 2:30 pm, and InterVarsity Worship Experiences that bring university students together for worship and fellowship.",
       "video": "fgq2wgHKiW8",
       "activities": [
-        "Youth Ablaze nights",
+        "Youth Ablaze, every Sunday 1:00 pm – 2:30 pm",
         "InterVarsity Worship Experience"
       ],
       "verified": true
@@ -873,7 +874,7 @@
     "phone": "Facebook About; cuttingedgeconference.co.ke"
   },
   "about": {
-    "intro": "We are the Life Celebration family: a place of growth, care and transformation on Kariba Road in Freehold, Nakuru. Led by Rev. Elijah Mwangi, LCC gathers every Sunday for two services, streams its worship online, and hosts the annual Cutting Edge Conference for believers from Nakuru and beyond.",
+    "intro": "We are the Life Celebration family: a place of growth, care and transformation on Kariba Road in Freehold, Nakuru. Led by Rev. Elijah Mwangi, LCC gathers every Sunday for three services, streams its worship online, and hosts the annual Cutting Edge Conference for believers from Nakuru and beyond.",
     "family": "Beyond the Sunday service, LCC makes room for connection time — moments of fellowship, laughter and friendship that turn a congregation into a family.",
     "timeline": [
       {
