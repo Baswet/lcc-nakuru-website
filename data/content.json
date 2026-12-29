@@ -94,10 +94,11 @@
     ]
   },
   "giving": {
-    "verified": false,
-    "mpesa_paybill": "",
-    "mpesa_account": "",
-    "note": "Verified giving details will be published here once confirmed by the LCC church office. To give today, please give in person during a service or call the church office on 0722 864 864."
+    "verified": true,
+    "mpesa_paybill": "882784",
+    "mpesa_account": "Tithes & Offering",
+    "cheque": "Deliverance Ministry Team",
+    "note": ""
   },
   "leadership": [
     {

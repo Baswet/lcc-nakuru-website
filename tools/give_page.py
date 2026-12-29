@@ -3,6 +3,7 @@ Styles: tools/give.src.css, compiled into assets/css/give.css. Behaviour: assets
 
 M-Pesa: numbers appear only when giving.verified is true in data/content.json (assets/js/site.js draws the same panel when the office
 confirms them in the admin area; keep numbers() and that function alike). Until then the public page sends people to the office.
+The number, account and cheque name come from page 2 of the church's information brochure; approved for publication on 29 December 2026.
 Never keep a number in this code. 247247 belongs to We-Care welfare only, and 222111 to a 2025 event: neither is for general giving.
 `python tools/give_page.py` writes research/give-page/preview-mpesa.html, a private look at the finished panel with worded placeholders.
 """
@@ -35,19 +36,19 @@ def ico(k):
     return f'<svg class="gp-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{ICON[k]}"/></svg>'
 
 
-def numbers(rows):
+def numbers(rows, cheque=""):
     """rows: (kind, number, account)"""
     li = "".join(f'<dl><div class="n"><dt>{e(k)} number</dt><dd>{e(n)}</dd><button type="button" data-gcopy="{e(n)}">Copy number</button></div>'
                  f'<div><dt>Account</dt><dd>{e(a)}</dd><button type="button" data-gcopy="{e(a)}">Copy account</button></div></dl>' for k, n, a in rows)
-    return (f'<div class="gp-mp is-set" data-cms="giving"><h3>Give by M-Pesa.</h3><div class="gp-nos">{li}</div>'
-            '<ol><li>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</li><li>Enter the number and the account shown here.</li><li>Enter the amount. Check the name M-Pesa shows you before you confirm.</li></ol>'
-            '<p class="gp-said" role="status"></p></div>')
+    return (f'<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos">{li}</div>'
+            '<ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the Paybill number, then type the account exactly as it is written here.</li><li>Enter the amount. Check the name M-Pesa shows you before you confirm.</li></ol>'
+            + (f'<p class="gp-chq">Giving by cheque? Make it payable to <b>{e(cheque)}</b>. For welfare giving, please use the <a href="we-care.html">We-Care</a> details.</p>' if cheque else "") + '<p class="gp-said" role="status"></p></div>')
 
 
 def mpesa(C):
     g, CT = C["giving"], C["contact"]
     if g.get("verified") and g.get("mpesa_paybill"):
-        return numbers([("M-Pesa Paybill", g["mpesa_paybill"], g["mpesa_account"])])
+        return numbers([("M-Pesa Paybill", g["mpesa_paybill"], g["mpesa_account"])], g.get("cheque", ""))
     return (f'<div class="gp-mp" data-cms="giving"><h3>Ask the office for the official number.</h3><p>Call before you send anything. The church office will tell you the number and the account to use.</p>'
             f'<p class="gp-tel"><a href="tel:{e(CT["phone"].replace(" ", ""))}">{e(CT["phone"])}</a></p>'
             f'<p><a class="gp-b" href="tel:{e(CT["phone"].replace(" ", ""))}">Call for the M-Pesa number</a></p></div>')
@@ -85,7 +86,7 @@ def render(C):
 </section>
 <section class="gp-safe" aria-labelledby="gp-s">
  <svg viewBox="0 0 420 480" aria-hidden="true" focusable="false"><path pathLength="1" d="M210 14C268 58 330 76 402 78V230C402 340 326 424 210 466C94 424 18 340 18 230V78C90 76 152 58 210 14Z"/><path pathLength="1" d="M210 58C262 94 312 108 362 111V230C362 318 302 386 210 423C118 386 58 318 58 230V111C108 108 158 94 210 58Z"/><path class="t" pathLength="1" d="m136 238 52 52 98-110"/></svg>
- <div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p><p>LCC will only ever publish giving numbers on this page and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p></div>
+ <div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p></div>
  <div class="gp-call"><p>Church office</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p><a class="gp-b" href="{tel}">Confirm with the office</a></p></div>
 </section>
 <section class="gp-hope" aria-labelledby="gp-f"><h2 id="gp-f">Together, we build <em>hope.</em></h2><ul>{hp}</ul></section>

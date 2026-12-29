@@ -62,7 +62,7 @@ switch ($act) {
         $c['services']['items'] = $items; $c['services']['verified'] = !empty($_POST['verified']); $c['services']['times_note'] = $s('note', 300); $save = true; break;
     case 'giving':
         $pb = preg_replace('/\D/', '', $s('paybill', 10));
-        $c['giving'] = ['verified' => !empty($_POST['verified']) && $pb !== '', 'mpesa_paybill' => $pb, 'mpesa_account' => $s('account', 60), 'note' => $s('note', 400)]; $save = true; break;
+        $c['giving'] = ['verified' => !empty($_POST['verified']) && $pb !== '', 'mpesa_paybill' => $pb, 'mpesa_account' => $s('account', 60), 'note' => $s('note', 400)] + ($c['giving'] ?? []); $save = true; break;
     case 'video_add':
         $id = $ytId($s('yt', 200));
         $cat = in_array($_POST['category'] ?? '', ['sermon', 'worship', 'conference', 'story'], true) ? $_POST['category'] : 'sermon';

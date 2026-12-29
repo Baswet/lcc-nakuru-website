@@ -12,7 +12,7 @@ import support
 import truth_page
 import upgrade_pages
 from kings_page import academy
-from rites_live import rites  # the redesign waits in rites_page.py for consent
+from rites_page import rites
 
 e = lambda s: html.escape(str(s), quote=True)
 YT = "https://www.youtube.com/"

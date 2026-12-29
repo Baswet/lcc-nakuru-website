@@ -57,6 +57,8 @@ html:not(.js) .gp-tabs{display:none}html:not(.js) .gp-ways h2{grid-column:1/-1}h
 .gp-nos dt{font-size:16px}.gp-nos dd{font:600 [30,46]/1.15 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere;user-select:all}.gp-nos div:not(.n)>dd{font-size:[22,30]}
 .gp-nos button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:8px 22px;margin-top:12px;border-radius:26px;background:var(--brand);color:#fff;font-weight:600;font-size:17px}.gp-nos button:hover{background:var(--navy)}.gp-nos button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 
+.gp-chq{margin-top:[18]!important;max-width:40em}.gp-chq b{color:var(--ivory)}.gp-chq a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
 /* 3. the safeguard */
 .gp-safe{background:var(--brand-deep);color:#e3e6f5;display:grid;grid-template-columns:[200] 1fr auto;column-gap:[68];align-items:center;padding:[60] var(--x)}
 .gp-safe>svg{width:100%;fill:none;stroke:var(--brass);stroke-width:2.6;overflow:visible}.gp-safe path{stroke-dasharray:1}.gp-safe .t{stroke:var(--ivory);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
