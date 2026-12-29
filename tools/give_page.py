@@ -63,7 +63,8 @@ def destiny(C):
  <figure><img src="assets/img/cod/hands-800.webp" alt="A young footballer in a blue shirt, hands clasped, with a white and a yellow wristband" width="800" height="624" loading="lazy" decoding="async"></figure>
  <div class="gd-say"><p class="gd-k">Community Outreach</p><h2 id="gd-h">Child of Destiny</h2><p>Help a child in Nakuru to learn, stay well, play and grow in faith. Gifts made here support Child of Destiny’s Community Outreach.</p><p><a class="gd-l" href="child-of-destiny.html">Meet the children’s programme{GO}</a></p></div>
  <div class="gd-pay"><h3>Give by M-Pesa</h3><dl>{row("M-Pesa PayBill", g["mpesa_paybill"], "PayBill")}{row("Account Number", g["mpesa_account"], "account number")}</dl>
-  <ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the PayBill, then the account number, just as they are written here.</li><li>Enter the amount. Check the name M-Pesa shows you before you enter your PIN.</li></ol><p class="gp-said" role="status"></p></div>
+  <h4>Or use this PayBill</h4><dl class="gd-two">{row("M-Pesa PayBill", g["second_paybill"], "PayBill")}{row("Account Number", g["second_account"], "account number")}</dl>
+  <ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter one PayBill, then the account number shown with it. Each PayBill has its own account number.</li><li>Enter the amount. Check the name M-Pesa shows you before you enter your PIN.</li></ol><p class="gp-said" role="status"></p></div>
  <div class="gd-chq"><h3>Give by Cheque</h3><p>Write the cheque to</p><p class="gd-to">{e(g["cheque"])}</p></div>
 </section>"""
 
