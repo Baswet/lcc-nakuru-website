@@ -27,21 +27,49 @@ def pic(k, alt, sizes, eager=False, style=""):
 
 ASK = lambda k, t: f'<a class="ms-ask" href="contact.html?about={k}#message">{t}&nbsp;{GO}</a>'
 YT = lambda v, t: f'<a class="ms-link" href="https://www.youtube.com/watch?v={v}" rel="noopener" target="_blank">{t}</a>'
+# Life together: the two drifting rows of the Breez gallery, with LCC's own photographs (Facebook post ids in research/lcc-life-together/RECORD.md).
+# name, alt, caption, link, link label. The first nine are the upper row. Captions state only what the church has published.
+_Y, _D, _E, _G, _M = ("youth-ablaze.html", "Youth Ablaze"), ("#daughters-of-faith", "Daughters of Faith"), ("#evangelism", "Evangelism"), ("#mission-and-discipleship", "Mission and Discipleship"), ("visit.html", "Plan your visit")
 MOMENTS = [
-    ("youth-circle", "A circle of teenagers sits under the trees, listening", "Teens retreat, August 2026"),
-    ("women-choir", "Women in black tops and bright patterned skirts sing on stage", "Daughters of Faith seminar on prayer, 2024"),
-    ("evan-football", "Two football teams shake hands before a match", "Sports evangelism, Rongai, September 2025"),
-    ("eagles-talk", "Two men talk after a service, one holding a Bible", "After a Sunday service, 2026"),
-    ("edm-notes", "People sit in rows writing in notebooks", "Taking notes in a service, 2026"),
-    ("evan-team", "A leader in a blue vest gives directions to an outreach team", "The outreach team, Rongai, September 2025"),
+    ("teens-circle", "A circle of teenagers sits under the trees, listening", "Teens retreat, August 2026", *_Y),
+    ("women-choir", "Women in black tops and bright patterned skirts sing on stage", "Daughters of Faith seminar on prayer, 2024", *_D),
+    ("football", "Two football teams shake hands before a match", "Sports evangelism, Rongai, September 2025", *_E),
+    ("youth-lunch", "Young people sit on the grass and eat together", "Lunch on the grass", *_Y),
+    ("sisters", "Six women stand arm in arm outside the church, smiling", "Arm in arm after church", *_D),
+    ("choir-robes", "Singers in purple robes dance and sing on the red stage", "The choir in full voice", *_M),
+    ("courtyard-tables", "A group of adults talk beside a table in the courtyard", "Good company in the courtyard", *_M),
+    ("food-table", "People gather round a table as food is served", "Food shared in the courtyard", *_M),
+    ("worship", "A crowd lifts its hands in worship", "Hands raised in worship", *_M),
+    ("after-service", "Two men talk after a service, one holding a Bible", "After a Sunday service, 2026", *_M),
+    ("notes", "People sit in rows writing in notebooks", "Taking notes in a service, 2026", *_G),
+    ("outreach-team", "A leader in a blue vest gives directions to an outreach team", "The outreach team, Rongai, September 2025", *_E),
+    ("youth-dance", "Young people dance together on open grass", "Dancing on the grass", *_Y),
+    ("book-table", "Four people gather round a table of books and bags under the trees", "At the book table", *_M),
+    ("seated", "Five people sit talking on benches outside the church", "Time to talk", *_M),
+    ("roadside", "Young adults clap and sing on a roadside", "Singing on the roadside", *_E),
+    ("women-singing", "Women clap and sing round a table", "Women singing together", *_D),
+    ("prayer", "Men and women stand side by side, heads bowed in prayer", "Praying side by side", "prayer-services.html", "Prayer services"),
 ]
+T = "assets/img/together/"
+SHAPE = {"teens-circle": (1200, 800), "women-choir": (960, 585), "football": (960, 393), "youth-lunch": (1200, 800), "sisters": (1200, 800), "choir-robes": (1200, 800), "courtyard-tables": (1200, 800), "food-table": (1200, 783), "worship": (1200, 800), "after-service": (1200, 800), "notes": (1200, 553), "outreach-team": (960, 640), "youth-dance": (1200, 800), "book-table": (1200, 800), "seated": (1200, 800), "roadside": (1200, 800), "women-singing": (960, 563), "prayer": (1200, 800)}
+
+
+def together():
+    def tile(m, twin):
+        n, alt, cap, to, label = m
+        w, h = SHAPE[n]
+        k = f'data-twin="{n}" tabindex="-1"' if twin else f'data-k="{n}"'
+        return (f'<a class="tg-t" href="{T}{n}-l.webp" data-caption="{e(cap)}" data-link="{to}" data-label="{e(label)}" {k}><img src="{T}{n}-520.webp" srcset="{T}{n}-520.webp 520w, {T}{n}-l.webp {w}w" sizes="(max-width:760px) 60vw, 26vw" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async"></a>')
+    row = lambda ms, side: (f'<div class="tg-row tg-{side}"><div class="tg-track">{"".join(tile(m, 0) for m in ms)}<div class="tg-copy" aria-hidden="true">{"".join(tile(m, 1) for m in ms)}</div></div></div>')
+    return (f'<section class="ms-life" id="life-together" aria-labelledby="tg-h"><div class="tg-head"><div class="tg-title"><p class="tg-k"><i>07</i><span aria-hidden="true">—</span>Ministry life</p><h2 id="tg-h"><span>Life</span> <em>together</em></h2>'
+            f'<p class="tg-sub">Teenagers under the trees, women in song, two teams shaking hands before a match.</p></div><a class="tg-btn" href="news.html#gallery">See more photographs <span aria-hidden="true">→</span></a></div>'
+            f'<div class="tg-rows" role="group" aria-label="Photographs of ministry life" data-together>{row(MOMENTS[:9], "l")}{row(MOMENTS[9:], "r")}</div></section>')
 
 
 def render(C, SO):
     conf, tel = C["conference"], C["contact"]
     kids = "".join(f'<i style="--r:{r}deg;--d:{d}">{c}</i>' if c != " " else " " for c, r, d in zip("Kingdom Kids", (-5, 3, -2, 4, -4, 2, 0, 0, 5, -3, 4, -5), range(12)))
     kids = '<span class="ms-w">' + kids.replace("</i> <i", '</i></span> <span class="ms-w"><i') + "</span>"  # a word never breaks between its letters
-    moments = "".join(f'<li>{pic(k, a, "(max-width:760px) 74vw, 34vw")}<p>{e(c)}</p></li>' for k, a, c in MOMENTS)
     return f"""
 {about_page.ribbon("h1")}
 
@@ -107,7 +135,7 @@ def render(C, SO):
  <p class="ms-do">{ASK("mission-and-discipleship", "Go, or be discipled")}<a class="ms-link" href="loop.html">See how we grow: the Loop</a></p>
 </section>
 
-<section class="ms-life"><h2>Life <em>together</em></h2><ul tabindex="0" aria-label="Photographs of ministry life">{moments}</ul></section>
+{together()}
 
 <section class="ms-next"><h2>Coming up</h2>
  <a class="ms-date" href="conference.html"><time datetime="2027-03-30"><b>30</b> March to 4 April 2027</time><span><strong>Cutting Edge Conference</strong>Six days on the theme “Commissioning for the Global Mission”, here at LCC in Nakuru.</span></a>

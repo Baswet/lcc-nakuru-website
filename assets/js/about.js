@@ -72,3 +72,42 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { film.addEventListener(n, function () { held = null; film.classList.remove('on'); go(); }); });
   })();
 })();
+
+/* Life together: photographs near the screen are fetched before they drift in, and each opens in a viewer. A looping copy opens its original. */
+(function () {
+  var d = document, g = d.querySelector('[data-together]');
+  if (!g) return;
+  var all = [].slice.call(g.querySelectorAll('a.tg-t')), set = all.filter(function (a) { return a.hasAttribute('data-k'); }), box, at = 0, last;
+  var fetchAll = function () { [].forEach.call(g.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); };
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { fetchAll(); io.disconnect(); } }, { rootMargin: '900px 0px' }); io.observe(g); } else fetchAll();
+  if (!window.HTMLDialogElement) return;
+  var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function show(i, dir) {
+    at = (i + set.length) % set.length;
+    var a = set[at], im = box.querySelector('img'), go = box.querySelector('a');
+    im.src = a.getAttribute('href'); im.alt = a.querySelector('img').alt;
+    box.querySelector('figcaption').textContent = a.getAttribute('data-caption'); box.querySelector('.n').textContent = (at + 1) + ' / ' + set.length;
+    go.href = a.getAttribute('data-link'); go.textContent = a.getAttribute('data-label') + ' \u2192';
+    if (!still && im.animate) im.animate([{ opacity: 0, transform: dir ? 'translateX(' + dir * 70 + 'px) scale(.985)' : 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+  function make() {
+    box = d.createElement('dialog'); box.className = 'tg-v'; box.setAttribute('aria-label', 'Photo viewer');
+    box.innerHTML = '<span class="n"></span><button type="button" aria-label="Previous photo">\u2039</button><figure><img alt=""><figcaption aria-live="polite"></figcaption><a></a></figure><button type="button" aria-label="Next photo">\u203a</button><button type="button" class="x" aria-label="Close">\u00d7</button>';
+    d.body.appendChild(box);
+    var b = box.querySelectorAll('button'), x0 = null;
+    b[0].onclick = function () { show(at - 1, -1); }; b[1].onclick = function () { show(at + 1, 1); }; b[2].onclick = function () { box.close(); };
+    box.querySelector('a').addEventListener('click', function () { last = null; box.close(); });
+    box.addEventListener('click', function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener('keydown', function (ev) { if (ev.key === 'ArrowLeft') show(at - 1, -1); if (ev.key === 'ArrowRight') show(at + 1, 1); });
+    box.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (ev) { if (x0 === null) return; var m = ev.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(m) > 50) show(at + (m < 0 ? 1 : -1), m < 0 ? 1 : -1); });
+    box.addEventListener('close', function () { d.documentElement.style.overflow = ''; if (last) last.focus({ preventScroll: true }); });
+  }
+  g.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a.tg-t');
+    if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault(); if (!box) make(); last = a;
+    var k = a.getAttribute('data-twin') || a.getAttribute('data-k');
+    show(set.map(function (x) { return x.getAttribute('data-k'); }).indexOf(k), 0); d.documentElement.style.overflow = 'hidden'; box.showModal();
+  });
+})();
