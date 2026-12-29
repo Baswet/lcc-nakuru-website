@@ -241,7 +241,7 @@ def kesha(C):
     return f"""<div class="sv kn py"><section class="kn-hero" aria-labelledby="h">{NIGHT("100vw", True)}<div><h1 id="h">Kesha</h1><p class="dq-lead">In Swahili, to stay awake through the night. Once a month, LCC stays awake to pray.</p></div></section>
 <section class="kn-hours" aria-labelledby="hr" data-in><h2 id="hr">Until morning</h2><p class="dq-lead">In October and November 2026 the night ran from 9:30 pm to 5:00 am. That is seven and a half hours of prayer and worship.</p><ol aria-hidden="true">{hrs}</ol></section>
 {coming(C)}
-<section class="kn-2026" aria-labelledby="k6"><h2 id="k6">Three Fridays in 2026</h2><ul>{po}</ul></section>
+<section class="kn-2026" aria-labelledby="k6"><h2 id="k6">Three Fridays in 2026</h2><ul tabindex="0" aria-labelledby="k6">{po}</ul></section>
 <section class="kn-cross" id="crossover" aria-labelledby="cr"><figure>{img("cross-choir", "A choir in red and black sings at the Crossover Kesha on 31 December 2024", "(max-width:760px) 100vw, 58vw")}<figcaption>Crossover Kesha, 31 December 2024</figcaption></figure>
  <div><h2 id="cr">The night the year turns</h2><p class="dq-lead">On 31 December the church crosses into the new year together.</p><ul class="kn-list" data-pray-done="kesha">{later}{done}{"".join(row(x) for x in cross)}</ul></div></section>
 <section class="kn-past" id="past" aria-labelledby="ps"><h2 id="ps">Earlier nights</h2><ul class="kn-list">{"".join(row(x) for x in rest)}</ul></section>

@@ -194,6 +194,7 @@ FOUND_JS = '<script src="assets/js/found.js" defer></script>'
 STORY_CSS = '\n<link rel="stylesheet" href="assets/css/story.css">'
 STUDIO_CSS = '\n<link rel="stylesheet" href="assets/css/studio.css">'
 STUDIO_JS = '\n<script src="assets/js/studio.js" defer></script>'
+COLOUR_CSS = '\n<link rel="stylesheet" href="assets/css/colour.css">'
 SERVE_CSS = '\n<link rel="stylesheet" href="assets/css/serve.css">'
 SERVE_JS = '\n<script src="assets/js/serve.js" defer></script>'
 STORY_JS = '\n<script src="assets/js/story.js" defer></script>'
@@ -228,7 +229,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}{departments_landing.CSS if 'class="sv sv-dep dn"' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
-<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}
+<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}
 <script>document.documentElement.classList.add('js')</script>
 {ld}
 </head>
@@ -636,7 +637,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():

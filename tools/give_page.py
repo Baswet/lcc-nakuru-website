@@ -4,7 +4,9 @@ Styles: tools/give.src.css, compiled into assets/css/give.css. Behaviour: assets
 M-Pesa: numbers appear only when giving.verified is true in data/content.json (assets/js/site.js draws the same panel when the office
 confirms them in the admin area; keep numbers() and that function alike). Until then the public page sends people to the office.
 The number, account and cheque name come from page 2 of the church's information brochure; approved for publication on 29 December 2026.
-Never keep a number in this code. 247247 belongs to We-Care welfare only, and 222111 to a 2025 event: neither is for general giving.
+Never keep a number in this code. 247247 is never for general giving: with one account it is We-Care welfare, and with the account in
+"giving_child_of_destiny" it is Child of Destiny Community Outreach, shown only in destiny() below (church instruction, 29 December 2026).
+222111 belongs to a 2025 event.
 `python tools/give_page.py` writes research/give-page/preview-mpesa.html, a private look at the finished panel with worded placeholders.
 """
 import re
@@ -54,6 +56,18 @@ def mpesa(C):
             f'<p><a class="gp-b" href="tel:{e(CT["phone"].replace(" ", ""))}">Call for the M-Pesa number</a></p></div>')
 
 
+def destiny(C):
+    g = C["giving_child_of_destiny"]
+    row = lambda k, v, w: f'<div><dt>{k}</dt><dd><b>{e(v)}</b><button type="button" data-gcopy="{e(v)}">Copy {w}<span class="sr-only"> {e(v)}</span></button></dd></div>'
+    return f"""<section class="gd" id="child-of-destiny" aria-labelledby="gd-h">
+ <figure><img src="assets/img/cod/hands-800.webp" alt="A young footballer in a blue shirt, hands clasped, with a white and a yellow wristband" width="800" height="624" loading="lazy" decoding="async"></figure>
+ <div class="gd-say"><p class="gd-k">Community Outreach</p><h2 id="gd-h">Child of Destiny</h2><p>Help a child in Nakuru to learn, stay well, play and grow in faith. Gifts made here support Child of Destiny’s Community Outreach.</p><p><a class="gd-l" href="child-of-destiny.html">Meet the children’s programme{GO}</a></p></div>
+ <div class="gd-pay"><h3>Give by M-Pesa</h3><dl>{row("M-Pesa PayBill", g["mpesa_paybill"], "PayBill")}{row("Account Number", g["mpesa_account"], "account number")}</dl>
+  <ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the PayBill, then the account number, just as they are written here.</li><li>Enter the amount. Check the name M-Pesa shows you before you enter your PIN.</li></ol><p class="gp-said" role="status"></p></div>
+ <div class="gd-chq"><h3>Give by Cheque</h3><p>Write the cheque to</p><p class="gd-to">{e(g["cheque"])}</p></div>
+</section>"""
+
+
 def render(C):
     CT = C["contact"]
     ph, tel = e(CT["phone"]), "tel:" + e(CT["phone"].replace(" ", ""))
@@ -70,7 +84,7 @@ def render(C):
 <section class="gp-top" aria-labelledby="gp-h">
  <figure><img src="{J}courtyard-1400.webp" srcset="{J}courtyard-700.webp 700w, {J}courtyard-1400.webp 1400w" sizes="(max-width:760px) 118vw, 62vw" alt="Two women and a young man talk across a serving table in the church courtyard" width="1400" height="933" fetchpriority="high"></figure>
  <svg class="gp-arc" viewBox="0 0 900 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 640V250A250 250 0 0 1 250 0H900"/><path pathLength="1" d="M34 640V262A228 228 0 0 1 262 34H900"/></svg>
- <div class="gp-say"><p class="gp-k">Giving and generosity</p><h1 id="gp-h">Generosity is an act of <em>worship.</em></h1><p>Giving is an expression of generosity, worship and participation in the work of the church.</p><p><a class="gp-b" href="#ways">See how to give</a></p></div>
+ <div class="gp-say"><p class="gp-k">Giving and generosity</p><h1 id="gp-h">Generosity is an act of <em>worship.</em></h1><p>Giving is an expression of generosity, worship and participation in the work of the church.</p><p class="gp-two"><a class="gp-b" href="#ways">See how to give</a><a class="gp-l" href="#child-of-destiny">Give to Child of Destiny</a></p></div>
 </section>
 <section class="gp-ways" id="ways" aria-labelledby="gp-w" data-gp>
  <h2 id="gp-w">How would you like to give?</h2>
@@ -84,6 +98,7 @@ def render(C):
    <div><h3>Talk to the church office.</h3><p>Call to confirm giving details or to ask for help. The office can also help with pledges, projects and receipts.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p class="gp-two"><a class="gp-b" href="{tel}">Call the church office</a><button type="button" class="gp-l" data-gcopy="{ph}">Copy number</button></p><p class="gp-said" role="status"></p></div></div>
  </div>
 </section>
+{destiny(C)}
 <section class="gp-safe" aria-labelledby="gp-s">
  <svg viewBox="0 0 420 480" aria-hidden="true" focusable="false"><path pathLength="1" d="M210 14C268 58 330 76 402 78V230C402 340 326 424 210 466C94 424 18 340 18 230V78C90 76 152 58 210 14Z"/><path pathLength="1" d="M210 58C262 94 312 108 362 111V230C362 318 302 386 210 423C118 386 58 318 58 230V111C108 108 158 94 210 58Z"/><path class="t" pathLength="1" d="m136 238 52 52 98-110"/></svg>
  <div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p></div>

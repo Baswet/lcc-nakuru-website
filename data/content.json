@@ -101,6 +101,12 @@
     "cheque": "Deliverance Ministry Team",
     "note": ""
   },
+  "giving_child_of_destiny": {
+    "purpose": "Child of Destiny, Community Outreach. Shown only in that section of the Give page.",
+    "mpesa_paybill": "247247",
+    "mpesa_account": "722722",
+    "cheque": "Deliverance Service Ministry Team"
+  },
   "leadership": [
     {
       "name": "Rev. Elijah Mwangi",
@@ -1988,7 +1994,7 @@
       "list": "PLFUJn4hlg6LsKggB9jYska3U7FZ1Rhhap"
     },
     {
-      "name": "Woman of Faith",
+      "name": "Women of Faith",
       "with": "Pastor Ruth Odhiambo",
       "line": "Encouragement for women.",
       "video": "H3CrtsKISSM",

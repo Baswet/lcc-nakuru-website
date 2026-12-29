@@ -3,7 +3,7 @@
 .nv ul,.nv p{list-style:none;margin:0;padding:0;max-width:none}
 .nv a,.nv button{color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;letter-spacing:inherit}
 .nv :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
-.nv-win{overflow:hidden;background:var(--brand-deep)}
+.nv-win{overflow:hidden;background:var(--brand-deep)}.nv-pic{display:none}
 .nv-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .nv-watch{display:inline-flex;align-items:center;white-space:nowrap}
 .nv-watch::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:9px;flex:none}
@@ -39,20 +39,18 @@
 .nv.on .nv-stage{visibility:visible;clip-path:inset(0 -40px -60px -40px);transition:clip-path .42s var(--e),left .42s var(--e),width .42s var(--e),height .42s var(--e),visibility 0s}
 .nv-win,.nv-ring{position:absolute;left:0;top:0;transition:border-radius .5s var(--e),width .5s var(--e),height .5s var(--e),transform .5s var(--e)}
 .nv-ring{border:2px solid var(--red)}
-.nv[data-shape=circle] .nv-win{width:190px;height:190px;border-radius:50%;transform:translate(-50px,calc(var(--sh,220px)/2 - 95px))}
-.nv[data-shape=circle] .nv-ring{width:206px;height:206px;border-radius:50%;transform:translate(-58px,calc(var(--sh,220px)/2 - 103px))}
-.nv[data-shape=arch] .nv-win{width:112px;height:100%;border-radius:56px 56px 0 0;transform:translate(22px,26px)}
-.nv[data-shape=arch] .nv-ring{width:126px;height:110%;border-radius:63px 63px 0 0;transform:translate(15px,17px)}
-.nv[data-shape=quarter] .nv-win{width:138px;height:88%;border-radius:0 0 100% 0;transform:none}
-.nv[data-shape=quarter] .nv-ring{width:149px;height:94%;border-radius:0 0 100% 0;transform:translate(-3px,-3px)}
-.nv[data-shape=sail] .nv-win{width:138px;height:100%;border-radius:0 100% 0 0;transform:translateY(12px)}
-.nv[data-shape=sail] .nv-ring{width:149px;height:110%;border-radius:0 100% 0 0;transform:translate(-3px,3px)}
-.nv-win img{animation:nv-pic .5s var(--e) both}
-@keyframes nv-pic{from{clip-path:circle(0 at 78% 50%)}to{clip-path:circle(130% at 78% 50%)}}
+/* the circle and ring of the panel that holds Departments, the same size and place in every menu */
+.nv .nv-win{width:168px;height:168px;border-radius:50%;transform:translate(-4px,calc(var(--sh,329px)/2 - 84px));background:var(--brand)}
+.nv .nv-ring{width:184px;height:184px;border-radius:50%;transform:translate(-12px,calc(var(--sh,329px)/2 - 92px));box-sizing:border-box}
+/* the photograph stands whole on top, in one box shared by every menu */
+.nv-win img{display:none}
+.nv-pic{display:block;position:absolute;left:12px;top:50%;width:154px;height:178px;transform:translateY(-50%)}
+.nv-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 6px 14px rgba(0,0,30,.45));animation:nv-pic .4s var(--e) both}
+@keyframes nv-pic{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 .nv-p{pointer-events:none;color:#fff}
 .nv-i.open>.nv-p{visibility:visible;z-index:1}
 .nv-i.open>.nv-p .nv-l{pointer-events:auto}
-.nv-l{position:absolute;left:calc(var(--pic) + 20px);top:50%;transform:translateY(-50%);width:max-content;font:400 18px/1.2 var(--serif);letter-spacing:-.01em}
+.nv-l{position:absolute;left:calc(var(--pic) + 34px);top:50%;transform:translateY(-50%);width:max-content;font:400 18px/1.2 var(--serif);letter-spacing:-.01em}
 .nv-l li{opacity:0;transform:translateY(8px)}
 .nv-l a{display:block;padding:5px 0 6px!important;transition:color .2s,padding .3s var(--e);white-space:nowrap}
 .nv-i.open .nv-l li{opacity:1;transform:none;transition:opacity .3s calc(.05s + var(--n)*.02s),transform .4s calc(.05s + var(--n)*.02s) var(--e)}

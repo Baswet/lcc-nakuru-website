@@ -1,0 +1,14 @@
+/* LCC colour roles, loaded last on every page except the homepage, which keeps its approved original.
+   Navy: depth and Scripture. Red: one strong call. Gold: Youth Ablaze and joy. Air (light LCC blue): information and forms. Cream: people and invitation.
+   Air and cream replace the flat grey bands; the hues already belong to the site. */
+:root{--air:#E1E7FC;--cream:#FFF1D3;--wash:#E1E7FC}
+/* people and invitation */
+html body :is(.sd-first,.py-also,.us-walk,.of-why,.ts-give,.hc-near,.jr-end,.ms-end,.wk-when,.kn-2026,.rh-work,.ka-ask4){background:var(--cream)}
+html body .sd-first li::before{border-color:var(--cream)}
+html body .cq-write{background:linear-gradient(90deg,var(--cream) 50%,var(--navy) 50%)}html body .cq-msg{background:var(--cream)}
+/* information and forms */
+html body :is(.py-ask,.mo-ask,.ca-mean,.pr-court,.wl-cols){background:var(--air)}
+html body .tq-hero{background:linear-gradient(#CBD5FA,var(--air) 30%,var(--air) 74%,#CBD5FA)}
+/* the service times photograph sits under LCC navy, not brown */
+html body .sv-hero.sv-photo{background-image:linear-gradient(90deg,rgba(6,5,85,.95) 0,rgba(6,5,85,.76) 55%,rgba(6,5,85,.56)),url(../img/scenes/hands-raised.webp)!important}
+html body .sv-sun small{color:#FFC94D}

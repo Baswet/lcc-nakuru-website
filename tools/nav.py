@@ -59,7 +59,7 @@ def build(slug, current, watch, phone_intl, phone, email):
         lis += "".join(f'<li><a href="{h}"{here(h)} data-pic="{G}{p}.webp" data-pos="{pos}">{t}<small>{d}</small></a></li>' for h, t, d, p, pos in links)
         out += (f'<li class="nv-i nv-has{" is-in" if inside else ""}" data-shape="{shape}">{top}<div class="nv-p" id="nv-{item}"><button class="nv-back" type="button">{ARROW}Menu</button>'
                 f'<p class="nv-h" aria-hidden="true">{name}</p><ul class="nv-l n{len(links)}">{lis}</ul></div></li>')
-    return (f'<div class="nv-stage" aria-hidden="true"><i class="nv-ring"></i><div class="nv-win"></div></div>'
+    return (f'<div class="nv-stage" aria-hidden="true"><i class="nv-ring"></i><div class="nv-win"></div><div class="nv-pic"></div></div>'
             f'<ul class="nv-t">{out}</ul>'
             f'<p class="nv-dock"><a class="nv-watch" href="{watch}">Watch Live</a><a class="nv-visit" href="visit.html"{here("visit.html")}>Plan your visit</a></p>'
             f'<p class="nv-foot"><a href="tel:{phone_intl}">{phone}</a><a href="mailto:{email}">{email}</a></p>')

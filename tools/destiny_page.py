@@ -92,7 +92,7 @@ def render(C, back, welfare, select, form, consent):
 <section class="cd-give" id="support" aria-labelledby="g"><div class="cd-pay"><h2 id="g">Put a child on the team</h2><p class="cd-lead">Gifts for children go through LCC WeCare Welfare by M‑Pesa.</p>
  <dl>{pay("Business number", welfare[0])}{pay("Account number", welfare[1])}</dl>
  <ol><li>Open M‑Pesa and choose Lipa na M‑Pesa, then Pay Bill.</li><li>Enter the business number, then the account number.</li><li>Enter the amount. Check the name M‑Pesa shows before you enter your PIN.</li></ol>
- <p>This number is for welfare only. Tithes and offerings are on the <a href="give.html">Give page</a>. For any other way to give, call <a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a>.</p><p class="sr-only" role="status" data-copied></p></div>
+ <p>This number is for welfare only. Tithes and offerings are on the <a href="give.html">Give page</a>, and so are the <a href="give.html#child-of-destiny">Community Outreach giving details</a>. For any other way to give, call <a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a>.</p><p class="sr-only" role="status" data-copied></p></div>
  <div class="cd-ask"><h2 id="q">Or give your time</h2><p>Coach a team. Give a health talk. Bring exercise books. Pray for the children and the people who teach them. Tell us, and the office will call you.</p>{form("support", "q", fields, "Send to the church office")}</div></section>
 
 <section class="cd-safe" aria-label="How we protect children"><p><b>Children come first.</b> We do not publish a child’s name, school or private story. Anyone who serves with children meets the church first. If you are in a photograph here and would like it removed, <a href="contact.html#message">tell us</a> and we will take it down.</p>

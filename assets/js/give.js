@@ -16,9 +16,9 @@
 
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-gcopy]'); if (!b) return;
-    var v = b.getAttribute('data-gcopy'), s = b.closest('[role=tabpanel]').querySelector('.gp-said');
+    var v = b.getAttribute('data-gcopy'), s = b.closest('[role=tabpanel],.gd').querySelector('.gp-said');
     var say = function (t) { s.textContent = t; clearTimeout(s._t); s._t = setTimeout(function () { s.textContent = ''; }, 4000); };
-    var ok = function () { say(/account/i.test(b.textContent) ? 'Account copied.' : 'Number copied.'); };
+    var ok = function () { say(/account/i.test(b.textContent) ? 'Account copied.' : /paybill/i.test(b.textContent) ? 'PayBill copied.' : 'Number copied.'); };
     var old = function () { var t = d.createElement('textarea'); t.value = v; t.style.cssText = 'position:fixed;opacity:0'; d.body.appendChild(t); t.select(); var y = false; try { y = d.execCommand('copy'); } catch (x) { } t.remove(); b.focus(); if (y) ok(); else say('Press and hold the number to copy it.'); };
     if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(v).then(ok, old); else old();
   });

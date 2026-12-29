@@ -93,7 +93,7 @@ def recovery(C):
 
 def pages(C):
     return [("kings-crest-academy.html", "Kings Crest Academy", "Kings Crest Academy, the school of Deliverance Church Nakuru. Ask about classes, joining, fees, transport and visiting.", academy(C)),
-            ("truth-tv.html", "Truth TV", "Truth TV from Nakuru: Morning Uplift, Turning Point, Marriage Unscripted, Woman of Faith and more. Make the truth of the cross known.", truth_page.render(C, img, GO)),
+            ("truth-tv.html", "Truth TV", "Truth TV from Nakuru: Morning Uplift, Turning Point, Marriage Unscripted, Women of Faith and more. Make the truth of the cross known.", truth_page.render(C, img, GO)),
             ("rites-of-passage.html", "Rites of Passage", "Coming of Age, the rite of passage programme at LCC Nakuru, prepares boys for the responsibilities of manhood.", rites(C)),
             ("books-and-publications.html", "Books & Publications", "Books by Rev. Elijah Mwangi and publications from Life Celebration Centre, Nakuru. Ask the church for a copy.", upgrade_pages.books(C)),
             ("rehabilitation-programme.html", NAME, "Rehabilitation support, business training and empowerment at LCC Nakuru for people affected by alcohol and drug abuse.", recovery(C))]
