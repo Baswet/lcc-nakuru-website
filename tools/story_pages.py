@@ -44,7 +44,7 @@ def news(C, photo_url, gallery, cats):
     cf, extra = C["conference"], [n for n in C["news"] if n["slug"] not in ("55-trees", "rejesha-live", "cutting-edge-2027-announced")]
     line = [("loop-journey/sisters", 600, 1.52, "a"), ("events/thanksgiving-worship", 900, 1.5, "b"), ("come/embrace", 640, 1, "c"), ("loop-journey/circle", 700, 1.61, "d"), ("events/praise-express-a", 900, 1.5, "e")]
     hero = f"""<section class="st nj-hero"><div class="nj-say"><span class="eyebrow">News &amp; gallery</span><h1><span>Stories of <em>life</em></span> <span>together.</span></h1>
-  <div><p>News, moments and memories from Life Celebration Centre, gathered from our church life and our YouTube channel.</p>
+  <div><p><span class="nj-first">News, moments and memories</span> from Life Celebration Centre, gathered from our church life and our YouTube channel.</p>
   <p class="nj-jump"><a class="btn btn-solid" href="#latest">Latest news</a><a class="btn" href="#gallery">Gallery</a></p></div></div>
  <div class="nj-line" aria-hidden="true">{"".join(f'<img class="{c}" src="{IMG}{s}-{w}.webp" alt="" width="{int(400 * r)}" height="400" decoding="async">' for s, w, r, c in line)}</div></section>"""
     feat = f"""<section class="st nj-lead" id="55-trees" aria-labelledby="nj-l"><div class="nj-lead-p" data-in="clip">{film(lead["video"], lead["title"], "st-film", f'<img src="{still(lead["video"], 3)}" alt="Tree seedlings are handed over at the 55 Trees for 55 Years planting" width="1280" height="720" decoding="async"><span class="st-play">{PLAY}</span><span class="sr-only">Play video: {e(lead["title"])}</span>')}</div>

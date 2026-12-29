@@ -1,0 +1,21 @@
+# Every change on main is checked. Only a version that passes moves to the "live" branch, and the web server publishes that branch.
+name: Check and release
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: release, cancel-in-progress: false}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Pages, links, pictures and payment numbers
+        run: python3 tools/check_site.py .
+      - name: Form scripts
+        run: find api admin private -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Nothing private
+        run: test ! -e private/config.php && ! ls private/submissions/*.json 2>/dev/null
+      - name: Send to live
+        run: git push origin HEAD:refs/heads/live

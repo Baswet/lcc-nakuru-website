@@ -5,6 +5,7 @@ Confirmed, researched and proposed wording is listed in research/community-outre
 """
 import html
 import prayer_page
+import support
 import upgrade_pages
 from departments_page import img, field, GO
 
@@ -89,16 +90,18 @@ def landing(C):
 def care(C):
     CT = C["contact"]
     ways = [("Sitting with", "Time beside someone who is unwell, grieving or worn out."), ("Praying with", "Bringing a need to God together, out loud or in silence."), ("Speaking hope", "The right word from Scripture, or a phone call at the right hour."), ("Lending a hand", "Food, clothing or another practical help when it is needed.")]
+    shown = [("o-cups", "Two cups of tea on a table", "60% 60%"), ("o-hands", "Church members lay hands on people in prayer", "50% 40%"), ("w-women", "Two women hold hands and talk in the church courtyard", "60% 25%"), ("o-plates", "A volunteer passes a plate of hot food", "60% 40%")]
     return f"""<div class="sv sv-care">
 <section class="ca-hero" aria-labelledby="h"><figure>{img("o-pray", "People stand with heads bowed as a pastor prays with his hand on a man’s shoulder", "100vw", eager=True, pos="50% 35%")}</figure><div><p class="dq-k">Care Ministry</p><h1 id="h">Love that reaches <em>beyond words</em></h1></div></section>
-<section class="ca-lead"><p class="dq-lead">Sometimes love looks like showing up. A visit to someone who is unwell. Encouragement in a difficult season. A helping hand when life becomes overwhelming.</p><p>Through Care Ministry, we seek to show God’s love through compassion, presence and practical support.</p></section>
+<section class="ca-lead"><p class="dq-lead">Sometimes love looks like showing up. A visit to someone who is unwell. Encouragement in a difficult season. A helping hand when life becomes overwhelming.</p><p>Through Care Ministry, we seek to show God’s love through compassion, presence and practical support. <a class="sv-go" href="#support">Support this ministry</a></p></section>
 <section class="ca-mat" aria-labelledby="m" data-in><svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="r" d="M446 0 498 236M994 0 942 236M250 0 402 312M1190 0 1038 312"/><path class="m" d="M498 236Q720 262 942 236L1038 312Q720 372 402 312Z"/></svg>
  <div><h2 id="m">Four friends and a mat</h2><p>In Mark 2, a man who could not walk was carried to Jesus by four friends. When the crowd blocked the door, they went up and opened the roof.</p><p>LCC’s pastor told that story in 2026 to describe compassion: love in its working clothes, which does not give up on people. That is what we mean by care.</p></div></section>
-<section class="ca-ways" aria-labelledby="w"><h2 id="w">What care can look like</h2><ul>{"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in ways)}</ul></section>
+<section class="ca-ways with" aria-labelledby="w"><h2 id="w">What care can look like</h2><ul>{"".join(f"<li><div><h3>{a}</h3><p>{b}</p></div>{img(p, t, "(max-width:760px) 30vw, 250px", pos=o)}</li>" for (a, b), (p, t, o) in zip(ways, shown))}</ul></section>
 <section class="ca-who"><figure>{img("o-friends", "Two women laugh together at a table over a cup of tea", "(max-width:760px) 100vw, 40vw")}</figure><div><h2>Anyone can need it</h2><p>Strong people get tired. Families lose someone. A plan falls through. Care is for people inside the church and beyond it, whoever is carrying more than they can manage alone.</p><p>We do not share anyone’s story to show what we did.</p>
  <h3>Do you need someone?</h3><p>Call the church office, or send a private prayer request. It is read only by the pastoral team.</p><p class="sv-act"><a class="btn" href="tel:{e(CT['phone_intl'])}">Call {e(CT['phone'])}</a><a class="sv-go" href="contact.html#prayer">Ask for prayer {GO}</a></p></div></section>
 <section class="ca-mean" data-in><figure>{img("o-bowed", "A man and a woman stand side by side with their heads bowed in prayer", "(max-width:760px) 100vw, 46vw", pos="50% 30%")}</figure><div><p><b>Love God.</b> We care because he first cared for us.</p><p><b>Love people.</b> We care because each one is made in his image.</p></div></section>
 <section class="dq-join" aria-labelledby="j"><h2 id="j">Could you show up for someone?</h2><div><p>If you are patient, trustworthy and willing to listen, tell us. The church will talk with you before you serve.</p><p class="sv-act">{offer("care", "Offer to serve in Care")}</p></div></section>
+{support.care()}
 {back("care-ministry.html")}
 {offer_dialog(CT)}
 </div>"""
@@ -109,14 +112,14 @@ def store(C):
     kinds = [("Clothing", "Clean, in good repair, something you would be glad to receive."), ("Food", "Dry food that keeps well."), ("Essentials", "The everyday things a home runs on."), ("Something else", "Tell us what it is. Good things often find the right home.")]
     trip = [("Give", "You offer something good."), ("Receive", "The church takes it in with thanks."), ("Prepare", "It is checked and made ready."), ("Share", "It goes to someone who can use it."), ("Make a difference", "A need is met, and someone knows they were thought of.")]
     return f"""<div class="sv sv-store">
-<section class="ts-hero" aria-labelledby="h"><div><p class="dq-k">The Tabitha and Cornelius Store</p><h1 id="h">Generosity <em>has a home</em></h1><p class="dq-lead">Some gifts carry more than their weight. They carry the message that somebody cares.</p><p class="sv-act"><a class="btn btn-clay" href="#give">Offer a gift</a><a class="sv-go" href="#names">Why these two names?</a></p></div>{house("hs-big", "s")}</section>
+<section class="ts-hero" aria-labelledby="h"><div><p class="dq-k">The Tabitha and Cornelius Store</p><h1 id="h">Generosity <em>has a home</em></h1><p class="dq-lead">Some gifts carry more than their weight. They carry the message that somebody cares.</p><p class="sv-act"><a class="btn btn-clay" href="#give">Offer a gift</a><a class="sv-go" href="#support">Give by M-Pesa</a><a class="sv-go" href="#names">Why these two names?</a></p></div>{house("hs-big", "s")}</section>
 <section class="ts-names" id="names" aria-labelledby="n" data-in><h2 id="n" class="sr-only">The story behind the names</h2>
  <article class="ts-t"><h3>Tabitha <small>made things</small></h3><p>She lived in Joppa and was also called Dorcas. Acts says she was “full of good works,” and when she died the widows stood weeping and held up the coats and garments she had sewn for them. Peter prayed, and she lived.</p><cite>Acts 9:36–42</cite></article>
  <svg viewBox="0 0 120 900" preserveAspectRatio="none" aria-hidden="true"><path d="M60 0C100 90 20 160 60 260S100 430 60 520 20 700 60 780s20 80 0 120"/></svg>
  <article class="ts-c"><h3>Cornelius <small>gave things</small></h3><p>He was a Roman officer in Caesarea who prayed always and gave generously to people in need. God told him that his prayers and his gifts had been noticed. Then he sent for Peter, and opened his house.</p><cite>Acts 10</cite></article>
  <p class="ts-both">Different expressions of generosity. <em>One shared heart: loving God and caring for people.</em></p></section>
 <section class="ts-kinds" aria-labelledby="k"><div><h2 id="k">What you could give</h2><p>Clothing and food are the needs the church meets again and again. Here is where a good gift can begin.</p></div><ul>{"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in kinds)}</ul></section>
-<section class="ts-why" data-in><h2>More than a donation box</h2><div><p class="dq-lead">A pile of old clothes says, “This is what was left over.” A store says, “This was kept for you.”</p><p>The idea is as old as Tabitha’s sewing table: take something good, prepare it with care, and put it into the hands of someone who can use it. A jacket gets a mother through the cold season. A bag of flour buys a family a quiet week. The gift is small. Being remembered is not.</p></div></section>
+<section class="ts-why with" data-in><figure>{support.pic("s-fold", 600, 1200, 1248, 1067, "Hands fold an orange shirt over boxes of sorted clothes", "(max-width:760px) 100vw, 49vw")}</figure><div><h2>More than a donation box</h2><p class="dq-lead">A pile of old clothes says, “This is what was left over.” A store says, “This was kept for you.”</p><p>The idea is as old as Tabitha’s sewing table: take something good, prepare it with care, and put it into the hands of someone who can use it. A jacket gets a mother through the cold season. A bag of flour buys a family a quiet week. The gift is small. Being remembered is not.</p></div></section>
 <section class="ts-trip" aria-labelledby="t" data-in><h2 id="t">Follow a gift</h2><ol>{"".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in trip)}</ol></section>
 <section class="ts-check" aria-labelledby="c"><h2 id="c">Before you give it, ask</h2><ul><li><b>Is it clean?</b> Washed, dried and folded.</li><li><b>Does it work?</b> Zips close, buttons are on, soles are whole.</li><li><b>Is it in date?</b> Food that is sealed and has time left.</li><li><b>Would I hand it to a friend?</b> Then it is ready.</li></ul></section>
 <section class="ts-serve"><figure>{img("o-plates", "Volunteers pass plates of hot food to one another during a church mission", "(max-width:760px) 100vw, 60vw", pos="60% 40%")}<figcaption>Sharing a meal during the Rongai mission, September 2025</figcaption></figure><div><h2>To the person receiving</h2><p>You are not a project. Take what helps, and leave with your head up. One day you may be the one who gives.</p></div></section>
@@ -129,6 +132,7 @@ def store(C):
   {field("s-msg", "message", "Message", mx=800, area=2)}
   <p class="sv-priv">Kept privately for the church office. Please do not send money or account details here. <a href="privacy.html">Privacy</a></p><p class="sv-status" role="status" aria-live="polite"></p><button class="btn btn-clay" type="submit"><span>Tell the church</span></button></form>
   <div class="sv-done" hidden><h2 tabindex="-1">Thank you<span data-who></span>.</h2><p data-msg></p></div></div></section>
+{support.store()}
 {back("tabitha-cornelius-store.html")}
 {offer_dialog(CT)}
 </div>"""

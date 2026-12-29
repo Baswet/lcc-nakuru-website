@@ -2,7 +2,11 @@
 
 Website for LCC Nakuru: **preview build**. All content comes from public, verifiable sources. Items still to be confirmed with the church office are clearly labelled or withheld.
 
-**Live preview:** https://baswet.github.io/lcc-nakuru-website/
+**Live site:** https://lcc.germaineinstitute.ac.ke/
+
+**Releases:** a push to `main` is checked by GitHub Actions. A version that passes moves to the `live` branch, and the web server publishes that branch (`tools/deploy-pull.sh`). To undo the last release, run `bash ~/lcc-release/tools/deploy-pull.sh undo` on the server.
+
+**Preview copy:** https://baswet.github.io/lcc-nakuru-website/ (forms do not send from there)
 
 ## Structure
 | Path | What |

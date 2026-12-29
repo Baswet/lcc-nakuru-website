@@ -4,38 +4,6 @@
   var d = document;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 
-  /* Mobile menu: disclosure with focus containment and Esc to close */
-  var btn = d.querySelector('.menu-toggle'), nav = d.getElementById('site-nav');
-  if (btn && nav) {
-    var close = function (focusBtn) { nav.classList.remove('open'); nav.style.paddingTop = ''; btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; d.body.classList.remove('menu-open'); if (focusBtn) btn.focus(); };
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      if (!open) return close(false);
-      nav.style.paddingTop = Math.round(d.querySelector('.site-header').getBoundingClientRect().bottom + 16) + 'px';
-      nav.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = 'Close'; d.body.classList.add('menu-open');
-      var first = nav.querySelector('a'); if (first) first.focus();
-    });
-    d.addEventListener('keydown', function (ev) {
-      if (!nav.classList.contains('open')) return;
-      if (ev.key === 'Escape') return close(true);
-      if (ev.key === 'Tab') {
-        var f = [btn].concat([].slice.call(nav.querySelectorAll('a, summary')).filter(function (el) { return el.offsetParent !== null; }));
-        var i = f.indexOf(d.activeElement);
-        if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); }
-        else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
-      }
-    });
-    nav.addEventListener('click', function (ev) { if (ev.target.closest('a')) close(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 1100) close(false); });
-  }
-
-  /* "More" panel (REF-047): close on outside click or Escape */
-  var more = d.querySelector('.nav-more');
-  if (more) {
-    d.addEventListener('click', function (ev) { if (more.open && !more.contains(ev.target)) more.open = false; });
-    d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && more.open) { more.open = false; more.querySelector('summary').focus(); } });
-  }
-
   /* Lite YouTube: load the privacy-enhanced iframe only on click */
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest('button.play[data-yt]');
@@ -48,6 +16,8 @@
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     f.allowFullscreen = true;
     f.referrerPolicy = 'strict-origin-when-cross-origin';
+    [].forEach.call(d.querySelectorAll('iframe'), function (x) { if (x.__play) x.replaceWith(x.__play); }); // one film at a time
+    f.__play = b;
     b.parentNode.appendChild(f);
     b.remove();
     f.focus();

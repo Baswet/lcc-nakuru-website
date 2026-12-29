@@ -158,4 +158,19 @@
   // the week: mark today, by the clock in Nakuru
   var wk = d.querySelector('[data-week]');
   if (wk) { var t = wk.querySelector('[data-day="' + new Date().toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'Africa/Nairobi' }) + '"]'); if (t) t.classList.add('now'); }
+  // copy a payment number; the number itself always stays on the page to read
+  [].forEach.call(d.querySelectorAll('[data-cp]'), function (b) {
+    var w = b.firstElementChild, say = d.querySelector('[data-cp-say]'), v = b.getAttribute('data-cp'), t;
+    b.hidden = false;
+    var done = function (ok) {
+      w.textContent = ok ? 'Copied' : 'Press and hold'; b.classList.toggle('is-done', ok);
+      if (say) say.textContent = ok ? v + ' copied' : 'Copying did not work. Please write the number down.';
+      clearTimeout(t); t = setTimeout(function () { w.textContent = 'Copy'; b.classList.remove('is-done'); if (say) say.textContent = ''; }, 2600);
+    };
+    var old = function () {
+      var x = d.createElement('textarea'), ok = false; x.value = v; x.setAttribute('readonly', ''); x.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px'; d.body.appendChild(x); x.select();
+      try { ok = d.execCommand('copy'); } catch (e) {} x.remove(); b.focus({ preventScroll: true }); done(ok);
+    };
+    b.addEventListener('click', function () { if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(v).then(function () { done(true); }, old); else old(); });
+  });
 })();

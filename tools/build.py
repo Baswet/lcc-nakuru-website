@@ -18,7 +18,7 @@ import found_pages  # values, history, four components, milestones, emblem verse
 import studio_pages  # emblem-led sections: home, about, ministries, visit
 import departments_page  # departments.html and the nine department pages
 import outreach_pages  # community outreach, care, store, child of destiny, thursday class, home churches
-import wecare_page  # we-care.html
+import conference_page, support, wecare_page  # we-care.html
 import church_parts  # history, leadership structure, the week, numbers
 import events_page  # the seven sections of events.html
 
@@ -30,12 +30,8 @@ ROOT_PATH = urllib.parse.urlparse(BASE).path or "/"  # "/" on a domain, "/repo/"
 TODAY = datetime.date.today().isoformat()
 e = lambda s: html.escape(str(s or ""), quote=True)
 
-NAV = [("about.html", "About"), ("ministries.html", "Ministries"), ("sermons.html", "Sermons"),
-       ("events.html", "Events"), ("give.html", "Give"), ("contact.html", "Contact")]
-MORE = [("departments.html", "Departments"), ("testimonies.html", "Prayers &amp; Testimonies"), ("home-churches.html", "Home Churches"), ("community-outreach.html", "Community Outreach"), ("we-care.html", "We-Care"),
-        ("kings-crest-academy.html", "Kings Crest Academy"), ("truth-tv.html", "Truth TV"), ("rites-of-passage.html", "Rites of Passage"), ("books-and-publications.html", "Books &amp; Publications")]
-# quieter links under the five; "Plan your visit" already has its own button in the header
-MORE2 = [("loop.html", "The Loop"), ("services.html", "Service times"), ("leadership.html", "Leadership"), ("news.html", "News &amp; gallery"), ("conference.html", "Cutting Edge 2027")]
+# the menu and its links: tools/nav.py
+import nav as site_nav
 # Menengai-style ridge for the footer edge (REF-043): original SVG, two layers.
 # the church's own emblem, cropped to its ring and resized, never redrawn (research/lcc-brand)
 MARK = '<img class="brand-mark" src="assets/img/brand/lcc-emblem-160.webp" srcset="assets/img/brand/lcc-emblem-160.webp 160w, assets/img/brand/lcc-emblem-320.webp 320w" sizes="84px" width="160" height="160" alt="">'
@@ -77,7 +73,7 @@ def ev_slug(ev):
 
 KIND = {"sermon": "Message", "worship": "Worship", "conference": "Conference", "story": "Story",
         "service": "Sunday service", "praise": "Praise Express", "special": "Special service"}
-import family_pages, more_pages, upgrade_pages
+import family_pages, more_pages, upgrade_pages, kings_page, rites_page
 import prayer_page as _pr  # nights of prayer are kept once, in content.json "prayer", and shown on Events too
 C["events"] += [_pr.as_event(x) for x in C["prayer"]["events"] if x.get("published") and x["date"] and not x.get("done")]
 C["past_events"] += [dict(title=x["title"], when=_pr.long_date(x["date"]), category="Prayer", summary=x["text"], video=x.get("video", "")) for x in _pr.finished(C)]
@@ -90,6 +86,9 @@ SUN_TEXT = " and ".join(f'{x["name"]} {x["time"]}' for x in SUNDAY)
 
 def ph(caption="Awaiting LCC-approved photo", cls=""):
     return f'<div class="ph {cls}" role="img" aria-label="Placeholder image: {e(caption)}">{CONTOUR}<span class="cap" aria-hidden="true">{e(caption)}</span></div>'
+
+
+PASTOR_CSS = '\n<link rel="stylesheet" href="assets/css/pastor.css">'
 
 
 def video_card(v, lazy=True, h="h3"):
@@ -193,10 +192,6 @@ STORY_JS = '\n<script src="assets/js/story.js" defer></script>'
 def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
     canon = BASE if slug == "index.html" else BASE + slug
     full_title = title if slug == "index.html" else f"{title} | {S['name']} (LCC) Nakuru"
-    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
-    more = "".join(f'<li><a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in MORE)
-    more2 = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in MORE2)
-    more_on = " is-current" if current in [h for h, _ in MORE + MORE2] else ""
     lds = [jsonld_org()] + (extra_ld or [])
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
     og_img = hero_img or BASE + "assets/img/og-image.png"
@@ -222,7 +217,8 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}
-<link rel="stylesheet" href="assets/css/found.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}
+<link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
+<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}
 <script>document.documentElement.classList.add('js')</script>
 {ld}
 </head>
@@ -233,11 +229,8 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
  <div class="wrap">
   <a class="brand" href="./">{MARK}<span><b>{e(S['name'])}</b><small>Deliverance Church · Nakuru</small></span><span class="sr-only"> home</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  <nav class="nav" id="site-nav" aria-label="Main">
-   <a class="watch" href="{watch_live.URL}">Watch live</a>
-   <div class="nav-pill">{nav}<details class="nav-more{more_on}"><summary>More</summary><div class="nav-panel"><p class="nav-panel-k">More from LCC</p><ul class="nav-five">{more}</ul><p class="nav-also">{more2}</p><p class="nav-panel-c"><a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a><span>{e(CT['street'])}, {e(CT['city'])}</span></p></div></details></div>
-   <a class="btn btn-solid" href="visit.html"{" aria-current=page" if current == "visit.html" else ""}>Plan your visit</a>
-   <p class="nav-foot"><a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a><a href="mailto:{e(CT['email'])}">{e(CT['email'])}</a></p>
+  <nav class="nv" id="site-nav" aria-label="Main" data-shape="circle" data-pic="assets/img/serve/d-embrace-700.webp">
+   {site_nav.build(slug, current, watch_live.URL, e(CT['phone_intl']), e(CT['phone']), e(CT['email']))}
   </nav>
  </div>
 </header>
@@ -246,7 +239,8 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 </main>
 {"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body else pre_footer()}
 {site_footer()}
-<script src="assets/js/site.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}
 </body>
 </html>
 """
@@ -262,7 +256,6 @@ def welcome_hero():
     d = "assets/img/events/sanctuary-service"
     return f"""<section class="wc" aria-labelledby="welcome-h">
  <img class="wc-pic" src="{d}-1400.webp" srcset="{d}-800.webp 800w, {d}-1400.webp 1400w, {d}-2000.webp 2000w" sizes="(max-width:760px) 740px, 100vw" width="2000" height="1333" fetchpriority="high" alt="A Sunday service at LCC, seen from the back of the hall: the congregation stands facing the choir and a white cross">
- {studio_pages.welcome_ring()}
  <div class="wc-in">
   <h1 id="welcome-h">Welcome to church<span class="sr-only"> at Life Celebration Centre, Nakuru</span></h1>
   <p>There is room for you at Life Celebration Centre, on General Kariba Street in Nakuru.</p>
@@ -364,7 +357,7 @@ f"""
  <div class="statbar" aria-label="LCC at a glance">
   <div><b>Sundays</b><small>{e(SUN_LINE)}</small><a href="services.html">Service times →</a></div>
   <div><b>Freehold</b><small>General Kariba Street, Nakuru</small><a href="visit.html#find-us">Directions →</a></div>
-  <div><b>Live</b><small>Both Sunday services, online</small><a href="{watch_live.URL}">Watch live →</a></div>
+  <div><b>Live</b><small>Both Sunday services, on YouTube</small><a href="watch.html">Watch online →</a></div>
   <div><b>30.03.27</b><small>Cutting Edge Conference</small><a href="conference.html">Conference →</a></div>
   <div><b>Prayer</b><small>Join us in prayer and experience the power of praying together.</small><a href="testimonies.html">Pray With Us →</a></div>
  </div>
@@ -383,17 +376,42 @@ f"""
  </div>
 </section>
 
-{found_pages.verse()}
+{loop_section()}
 
-{watch_live.section()}
+<section class="sec band-night watch-band" aria-labelledby="watch-h">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Watch &amp; worship</span><h2 id="watch-h">Latest messages from LCC</h2></div><a class="btn btn-ghost-light" href="sermons.html">All sermons &amp; worship</a></div>
+  <div class="videos feature">{video_card(latest[0], lazy=False)}{video_card(latest[1])}{video_card(latest[2])}</div>
+ </div>
+</section>
 
 {testimonies_page.home(C)}
 
-{studio_pages.identity(C)}
+<section class="statement" aria-labelledby="about-h">
+ <div class="wrap">
+  <span class="tag">Our mission</span>
+  <h2 id="about-h" class="sr-only">Who we are</h2>
+  <p class="statement-q">{e(S['mission'])}</p>
+  <p class="statement-a"><a class="btn btn-sun" href="about.html">About LCC</a></p>
+ </div>
+</section>
 
-{studio_pages.family()}
+<section class="lpz" aria-labelledby="pastor-h"><div class="lpz-in"><figure><img src="assets/img/leaders/elijah-mary-portrait-894.webp" srcset="assets/img/leaders/elijah-mary-portrait-480.webp 480w, assets/img/leaders/elijah-mary-portrait-894.webp 894w" sizes="(max-width:760px) 62vw, 450px" width="894" height="1091" alt="Rev. Elijah Mwangi seated, with his wife Mary Mwangi beside him" loading="lazy" decoding="async"></figure>
+ <div class="lpz-t"><p class="lpz-r">Lead Pastor, Life Celebration Centre</p><h2 id="pastor-h">Rev. Elijah <em>Mwangi</em></h2><p class="lpz-p">Rev. Elijah Mwangi leads Life Celebration Centre, serving the church through biblical teaching, spiritual leadership and a heart for seeing lives transformed by Christ.</p><p class="lpz-a"><a class="btn btn-sun" href="leadership.html">Meet our leadership</a><a href="sermons.html">Watch his messages</a></p></div></div></section>
 
-{studio_pages.conference(C)}
+<section class="sec band-night" aria-labelledby="conf-h">
+ <div class="wrap conf">
+  <div>
+   <span class="eyebrow">Featured event</span>
+   <h2 id="conf-h">Cutting Edge Conference <em>2027</em></h2>
+   <p class="lead">Theme: <b>{e(conf['theme'])}</b>. Six days of evangelism, teaching and preaching in Nakuru.</p>
+   <div class="countdown" data-countdown="2027-03-30T08:00:00+03:00" aria-label="Time until Cutting Edge Conference 2027"><div><b data-cd="d">--</b><small>Days</small></div><div><b data-cd="h">--</b><small>Hours</small></div><div><b data-cd="m">--</b><small>Minutes</small></div><div><b data-cd="s">--</b><small>Seconds</small></div></div>
+   <div class="conf-dates"><div><small>Dates</small><b>{e(conf['dates'])}</b></div><div><small>Venue</small><b>LCC, Freehold, Nakuru</b></div></div>
+   <p class="mt2 btn-row"><a class="btn btn-sun" href="{e(conf['register'])}" rel="noopener" target="_blank">Register on the official site</a><a class="btn btn-ghost-light" href="conference.html">Programme &amp; speakers</a></p>
+  </div>
+  <div class="speakers">{''.join(f'<div class="speaker"><div class="initials" aria-hidden="true">{e("".join(w[0] for w in s["name"].replace("Rev. ","").replace("Bishop ","").split()[:2]))}</div><b>{e(s["name"])}</b><small>{e(s["from"])}</small></div>' for s in conf['speakers'])}</div>
+ </div>
+</section>
 
 <section class="home-news" aria-labelledby="news-h"><div class="wrap home-news-in">
  <h2 id="news-h"><span>News &amp;</span> gallery</h2>
@@ -548,41 +566,7 @@ for i in range(6):
 
 
 P["conference.html"] = page("conference.html", "Cutting Edge Conference 2027", "Cutting Edge Conference 2027, 30 March – 4 April 2027 at LCC Nakuru. Theme: Commissioning for the Global Mission. Speakers, programme and official registration.",
-f"""
-<section class="cf-hero" style="background-image:linear-gradient(180deg,rgba(14,11,9,.55),rgba(14,11,9,.88)),url({photo_url('worship-team-cross', 1920)})"><div class="wrap">
- <span class="eyebrow">{e(conf['dates'])} · Nakuru</span>
- <h1>Cutting Edge <span>Conference</span> <em>2027</em></h1>
- <p class="lead">Theme: <b>{e(conf['theme'])}</b> ({e(conf['anchor'])}). Hosted by Deliverance Church – Life Celebration Centre and convened by Rev. Elijah Mwangi.</p>
- <p class="cf-cta"><a class="btn btn-sun" href="{e(conf['register'])}" rel="noopener" target="_blank">Register as a delegate</a></p>
-</div>
-<div class="cf-bar"><div class="wrap cf-bar-in">
- <div><small>Dates</small><b>{e(conf['dates'])}</b></div>
- <div><small>Venue</small><b>LCC, Kariba Road, Freehold, Nakuru</b></div>
- <div><small>Delegates</small><b>{e(' · '.join(conf['options']))}</b></div>
- <div class="countdown cf-count" data-countdown="2027-03-30T08:00:00+03:00" aria-label="Time until Cutting Edge Conference 2027"><div><b data-cd="d">--</b><small>Days</small></div><div><b data-cd="h">--</b><small>Hours</small></div><div><b data-cd="m">--</b><small>Minutes</small></div><div><b data-cd="s">--</b><small>Seconds</small></div></div>
-</div></div></section>
-<section class="cf-speakers"><div class="cf-marq" aria-hidden="true"><div>{'<span>Speakers ✦ </span>' * 12}</div></div>
-<div class="wrap"><h2 class="sr-only">Speakers</h2><ul class="cf-sp">{''.join(f'<li>{f'<img class="cf-mono" src="{photo_url("rev-elijah-mwangi", 600)}" alt="" width="600" height="600" loading="lazy">' if s["name"] == "Rev. Elijah Mwangi" else f'<span class="cf-mono" aria-hidden="true">{e(initials(s["name"]))}</span>'}<b>{e(s["name"])}</b><small>{e(s["from"])}</small></li>' for s in conf['speakers'])}</ul>
-<p class="muted center">Photographs of our guest speakers will be added once supplied by the conference team.</p></div></section>
-<section class="sec cf-week"><div class="wrap"><div class="cf-week-box">
- <p class="cf-week-tag"><i></i>Week at a glance</p><h2 class="sr-only">Programme</h2>
- <ol>{''.join(f'<li><div class="cf-day"><b>{d.day:02d}</b><span><em class="k{min(i,2) if i<5 else 3}">{d:%a}</em>{d:%B %Y}</span></div><div class="cf-what"><b>{e(p["what"])}</b><small>{e(p["time"])}</small></div></li>' for i, (d, p) in enumerate(CONF_DAYS))}</ol>
- <p class="muted">See the <a href="{e(conf['site'])}" rel="noopener" target="_blank">official conference website</a> for fees and the full session list.</p>
-</div></div></section>
-<section class="sec cf-pass"><div class="wrap"><div class="center"><span class="eyebrow">Take part</span><h2>Choose how you'll join</h2><p class="muted">All registration is handled on the official conference website, cuttingedgeconference.co.ke.</p></div>
- <div class="cf-cards">
-  <article><small>Delegate</small><h3>{e(conf['options'][0])}</h3><p>Register on the official site, where fees and details are listed.</p><a class="btn btn-clay" href="{e(conf['register'])}" rel="noopener" target="_blank">Register</a></article>
-  <article class="hot"><small>Delegate</small><h3>{e(conf['options'][1])}</h3><p>Register on the official site, where fees and details are listed.</p><a class="btn btn-sun" href="{e(conf['register'])}" rel="noopener" target="_blank">Register</a></article>
-  <article><small>Serve</small><h3>Volunteer</h3><p>Send a volunteer inquiry through the official conference website.</p><a class="btn" href="{e(conf['volunteer'])}" rel="noopener" target="_blank">Volunteer</a></article>
-  <article><small>Support</small><h3>Partner</h3><p>Apply to partner with the conference on the official website.</p><a class="btn" href="{e(conf['partner'])}" rel="noopener" target="_blank">Partner</a></article>
- </div></div></section>
-<section class="sec band-night"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">From past conferences</span><h2>Being on the cutting edge</h2></div></div>
-<p class="lead">{e(conf['edition_note'])}</p>
-<div class="videos">{''.join(video_card(v) for v in vids(conf['archive_2026'][:3] + conf['videos']))}</div>
-<details class="cf-all"><summary>Speakers over the years</summary><p>{e(' · '.join(conf['all_speakers']))}</p></details></div></section>
-<section class="sec"><div class="wrap prose"><span class="eyebrow">Questions</span><h2>Contact the conference team</h2>
-<p>Email <a href="mailto:{e(conf['email'])}">{e(conf['email'])}</a> or call <a href="tel:+254722864864">{e(conf['phone'])}</a>.</p></div></section>
-""", current="events.html", extra_ld=ev_ld[:1])
+    conference_page.render(C, CONF_START, "".join(video_card(v) for v in vids(conf["videos"]))), current="events.html", extra_ld=ev_ld[:1])
 
 GAL_CATS = [("photo", "Church life"), ("worship", "Worship"), ("special", "Special services"), ("conference", "Conference"), ("sermon", "Messages")]
 GAL_PHOTOS = [p for p in PHOTOS.values() if p["cat"] != "leadership"]
@@ -637,13 +621,13 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():
             src = src.replace(f'"{a}"', f'"{a}?v={v}"')
         if name == "404.html":  # served for any missing address, so its links must not be relative
-            src = re.sub(r'\b(href|src)="(?!https?:|#|/|tel:|mailto:)(?:\./)?', lambda m: f'{m[1]}="{ROOT_PATH}', src)
+            src = re.sub(r'\b(href|src|data-pic)="(?!https?:|#|/|tel:|mailto:)(?:\./)?', lambda m: f'{m[1]}="{ROOT_PATH}', src)
         (ROOT / name).write_text(src, encoding="utf-8", newline="\n")
     urls = [n for n in P if n != "404.html"]
     sm = "".join(f"<url><loc>{BASE if u == 'index.html' else BASE + u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls)

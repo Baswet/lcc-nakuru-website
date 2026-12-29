@@ -73,6 +73,9 @@
 .oy .oy-dest p{color:#DCE2FA;max-width:calc(360*var(--u))}.oy-dest span{position:absolute;left:calc(104*var(--u));bottom:calc(44*var(--u));background:var(--paper2);color:#535B75;padding:calc(16*var(--u)) calc(24*var(--u));font-size:max(14px,calc(17*var(--u)))}.oy-dest span i{font:italic 400 calc(26*var(--u))/1 var(--serif);color:var(--night);margin-left:10px}
 .oy-store{grid-column:9/13;grid-row:3/4;align-self:end}.oy-store svg{display:block;width:calc(300*var(--u));height:auto}.oy .oy-store h3{font-size:calc(42*var(--u))}
 .oy-reh{position:relative;background:var(--sun);min-height:calc(560*var(--u));padding:calc(80*var(--u)) var(--x)}.oy-reh svg{position:absolute;inset:0;width:100%;height:100%}.oy-reh div{position:relative;width:calc(760*var(--u))}
+/* The photograph sits inside the staircase: the same steps, set in from the edge, so the navy stairs stay whole in front of it. */
+.oy-hold{position:absolute;inset:0;overflow:hidden;clip-path:polygon(53.89% 100%,53.89% 54.23%,70.56% 54.23%,70.56% 35%,87.22% 35%,87.22% 10%,100% 10%,100% 100%)}
+.oy-hold img{position:absolute;left:50.64%;top:9.7%;width:68.06%;height:116.7%;max-width:none;object-fit:cover;object-position:46% 50%}
 .sv .oy-reh h2{font-size:calc(84*var(--u));line-height:.96;margin:0 0 calc(18*var(--u))}.oy-reh a{color:inherit;text-decoration:none}.oy-reh a:hover{text-decoration:underline;text-decoration-thickness:3px}.oy-reh p{width:calc(420*var(--u));margin:0;color:var(--night);font-size:max(16px,calc(21*var(--u)))}
 .oy-end{position:relative;color:#fff;background:var(--night)}.oy-end>img{width:100%;height:calc(660*var(--u));object-fit:cover}.oy-end>div{position:absolute;right:0;bottom:0;width:calc(var(--x) + 540*var(--u));background:#CC1B2D;padding:calc(50*var(--u)) var(--x) calc(50*var(--u)) calc(56*var(--u))}
 .sv .oy-end h2{color:#fff;font-size:calc(76*var(--u));line-height:.95;margin:0 0 12px}.oy-end p{margin:0 0 20px}.sv .oy-end .btn{background:#fff;color:var(--night);border-color:#fff}.oy-end .oy-call{color:#fff;font-weight:600}
@@ -115,6 +118,7 @@
 .mn blockquote{margin:0 0 calc(26*var(--u))}.mn blockquote p{font:italic 400 calc(40*var(--u))/1.15 var(--serif);color:#F6A55B;margin:0}.mn cite{font:400 15px/2 var(--sans);color:#F3CDB4}.mn-t>p{max-width:calc(600*var(--u));margin:0 0 14px;font-size:max(16px,calc(19*var(--u)))}.mn-next{font-weight:600}.mn a{color:#fff}
 .mn-b{width:calc(430*var(--u));margin-top:calc(34*var(--u))!important;justify-self:end}
 
+@media(min-width:761px) and (max-width:1000px){.oy-reh{padding-top:calc(52*var(--u))}.oy-reh p{line-height:1.36}}
 @media(max-width:760px){
 .up{--u:calc(100vw / 390);--x:20px}
 .up p,.up li{overflow-wrap:break-word}
@@ -130,7 +134,7 @@
 .oy{display:block;padding:56px 20px}.sv .oy h2{font-size:calc(50*var(--u));margin-bottom:34px}.oy h3{font-size:calc(42*var(--u));margin:18px 0 8px}.oy article p{max-width:none;font-size:17px}.oy-care img{height:calc(290*var(--u));width:calc(100% + 20px);margin-left:-20px;max-width:none}
 .oy-dest{margin:48px -20px 48px 0}.oy-dest a{height:calc(400*var(--u));padding:32px 30px 0 58px}.oy-dest a::before{width:26px}.oy .oy-dest h3{font-size:calc(66*var(--u))}.oy .oy-dest p{max-width:260px}.oy-dest span{left:58px;bottom:30px;padding:12px 18px}.oy-dest span i{font-size:20px}
 .oy-store svg{width:calc(230*var(--u))}.oy .oy-store h3{font-size:calc(34*var(--u))}
-.oy-reh{min-height:0;padding:54px 20px calc(190*var(--u))}.oy-reh svg{top:auto;height:calc(230*var(--u))}.oy-reh div{width:auto}.sv .oy-reh h2{font-size:calc(50*var(--u))}.oy-reh p{width:auto}
+.oy-reh{min-height:0;padding:54px 20px calc(190*var(--u))}.oy-reh svg{top:auto;height:calc(230*var(--u))}.oy-hold{top:auto;height:calc(230*var(--u))}.oy-reh div{width:auto}.sv .oy-reh h2{font-size:calc(50*var(--u))}.oy-reh p{width:auto}
 .oy-end>img{height:calc(270*var(--u))}.oy-end>div{position:static;width:auto;padding:34px 20px 44px}.sv .oy-end h2{font-size:calc(54*var(--u))}
 .bx-table{height:calc(690*var(--u))}.sv .bx-table h1{left:20px;top:28px;font-size:calc(58*var(--u));width:330px}.bx-table>p{top:calc(150*var(--u));left:20px;width:270px;font-size:17px}.bx-table ul{width:100vw;margin-left:-50vw}
 .ta{--l:22;--t:236;--w:160;--r:-5deg}.tb{--l:276;--t:466;--w:128;--r:7deg}.tc{--l:196;--t:262;--w:140;--r:4deg}.td{--l:330;--t:196;--w:112;--r:-9deg}.te{--l:156;--t:480;--w:124;--r:-6deg}.tf{--l:18;--t:470;--w:122;--r:6deg}.tg{--l:88;--t:622;--w:120;--r:-4deg}.th{--l:-62;--t:596;--w:112;--r:-8deg}
@@ -139,5 +143,6 @@
 .yr{padding:56px 20px}.yr-top{display:block}.yr h2{font-size:calc(52*var(--u))}.yr-top p{margin-top:16px}.yr-strip{margin:26px 0 18px}.yr-strip text{display:none}.yr li{display:block;padding:12px 0 14px}.yr time b{font-size:calc(34*var(--u))}.yr h3{font-size:calc(23*var(--u));margin:4px 0 3px}.yr .at time b{font-size:calc(64*var(--u))}.yr .at h3{font-size:calc(34*var(--u))}
 .mn{display:block;padding:54px 20px}.mn h2{font-size:calc(66*var(--u));margin-top:34px}.mn blockquote p{font-size:calc(29*var(--u))}.mn-b{width:auto}
 }
+@media(min-width:431px) and (max-width:760px){.oy-reh p{max-width:18.5em}}
 @media(prefers-reduced-motion:reduce){.up *,.up *::before{animation:none!important;transition:none!important}}
 @media print{.cx-give,.bx-ask{break-inside:avoid}}

@@ -17,6 +17,26 @@ def css():
     s = re.sub(r"\[([\d.]+),([\d.]+)\]", r"max(\1px,calc(\2*var(--u)))", s)
     s = re.sub(r"\[(-?[\d.]+)\]", r"calc(\1*var(--u))", s)
     (ROOT / "assets/css/found.css").write_text(s, encoding="utf-8", newline="\n")
+    home_css(s)
+
+
+def home_css(s):
+    """The homepage keeps its own original type (site.css). It takes from found.css only the header, the phone text sizes and the footer."""
+    part = lambda a, b: s[s.index(a):s.index(b)]
+    footer = lambda block: "\n".join(r for r in re.findall(r"[^{}\n]+\{[^{}]*\}", block) if ".fz" in r.split("{")[0])
+    media = lambda head, block: head + "{\n" + footer(block) + "\n}\n"
+    typ = part("/* ================ 1.", "/* ================ 2.")
+    phone = typ[typ.index("/* nothing below 12px"):]
+    out = ("/* Homepage: header, phone text sizes and footer. Generated from tools/found.src.css by tools/found_pages.py; do not edit. */\n"
+           ":root{--gold:#FFC94D}\n.brand small,.site-header .brand small{font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}\n"
+           ".nav a{font-size:15.5px}.nav .btn{font-size:16px;letter-spacing:-.005em}\n@media(max-width:760px){.brand small{font-size:12.5px}}\n"
+           + phone + "@media(max-width:760px){.countdown small{letter-spacing:0;text-transform:none}.home-news .btn{white-space:nowrap;width:max-content;min-width:max-content}}@media(max-width:359px){.countdown{gap:7px}.countdown small{font-size:10.5px!important}}\n"
+           "h1,h2,h3{text-wrap:balance}.fz p,.fz li,.fz address{text-wrap:pretty}.fz .btn{font-size:16px;letter-spacing:-.005em}\n"
+           + footer(part("/* ================ 2.", "/* ================ 3.")) + "\n"
+           + footer(part("/* ================ 9.", "/* very wide")) + "\n"
+           + media("@media(min-width:761px) and (max-width:1080px)", part("/* ================ 10.", "/* ================ 11.").split("{", 1)[1])
+           + media("@media(max-width:760px)", s[s.index("/* ================ 11."):].split("{", 1)[1].split("@media", 1)[0]))
+    (ROOT / "assets/css/home.css").write_text(out, encoding="utf-8", newline="\n")
 
 
 def pic(stem, a, b, w, h, alt, sizes, pos="", cls="", lazy=True):
