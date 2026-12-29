@@ -7,7 +7,7 @@ import datetime
 import html
 import json
 import pathlib
-import random
+import destiny_page
 from departments_page import img, field, GO
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -35,76 +35,8 @@ def form(kind, by, inner, button):
  <div class="sv-done" hidden><h2 tabindex="-1">Thank you<span data-who></span>.</h2><p data-msg></p></div></div>"""
 
 
-# ---------------------------------------------------------------- Child of Destiny: a school exercise book
-def tile():
-    """One hundred pen marks, in twenty groups of five. Repeated, it draws every number on the page to the same scale."""
-    r, d = random.Random(7), ""
-    for g in range(20):
-        x, y = 4 + (g % 10) * 20, 5 + (g // 10) * 21
-        for j in range(4):
-            d += f"M{x + j * 3.6 + r.uniform(-.4, .4):.1f} {y + r.uniform(-1, 1):.1f}l{r.uniform(-.8, .8):.1f} {13 + r.uniform(-.8, .8):.1f}"
-        d += f"M{x - 2.4} {y + 10 + r.uniform(-1, 1):.1f}L{x + 13.4} {y + 3 + r.uniform(-1, 1):.1f}"
-    return d
-
-
-def marks(n, id_, label):
-    """The same marks laid out twice: five hundred to a row on wide screens, two hundred to a row on phones."""
-    out = ""
-    for k, per in (("w", 5), ("n", 2)):
-        t, rows = n // 100, -(-n // (per * 100))
-        full, rest = divmod(t, per)
-        area = (f'<rect width="{per * 200}" height="{full * 42}" fill="url(#{id_}{k})"/>' if full else "") + (f'<rect y="{full * 42}" width="{rest * 200}" height="42" fill="url(#{id_}{k})"/>' if rest else "")
-        out += (f'<svg class="cx-marks cx-{k}" viewBox="0 0 {per * 200} {rows * 42}" role="img" aria-label="{label}"><defs><pattern id="{id_}{k}" width="200" height="42" patternUnits="userSpaceOnUse"><path d="{tile()}" fill="none" stroke="#24338A" stroke-width="1.5" stroke-linecap="round"/></pattern></defs>{area}</svg>')
-    return out
-
-
-def few(n):
-    d = "".join(f"M{6 + (i % 5) * 7 + (i // 5) * 44} 4l{(i % 3) - 1} 26" for i in range(n) if i % 5 != 4) + "".join(f"M{1 + (i // 5) * 44} 24l32-13" for i in range(n) if i % 5 == 4)
-    return f'<svg viewBox="0 0 80 34" aria-hidden="true"><path d="{d}" fill="none" stroke="#CC1B2D" stroke-width="2.6" stroke-linecap="round"/></svg>'
-
-
 def destiny(C, back):
-    CT = C["contact"]
-    values = ["Integrity", "Excellence", "Service", "Accountability", "Teamwork", "Respect for one another", "People participation and local ownership", "The Great Commission"]
-    subjects = [("Faith", "Spiritual growth and discipleship", ["Camps", "Vacation Bible School", "A Bible of their own", "Bible trivia"]),
-                ("Learning", "Education", ["Entry level", "Primary and secondary", "College", "University"]),
-                ("Health", "Body and wellbeing", ["Hospital bills", "Health screenings", "Health talks"]),
-                ("Talent", "Gifts worth training", ["Football", "Music", "Drama", "Computers", "Volleyball", "Athletics"])]
-    rows = "".join(f'<li class="cxs{i}"><h3>{a}<small>{b}</small></h3><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></li>' for i, (a, b, xs) in enumerate(subjects))
-    kinds = [("financial", "Financial support"), ("education", "Education"), ("health", "Health"), ("materials", "Learning materials"), ("talent", "Coaching or talent"), ("partner", "Partnership"), ("other", "Something else")]
-    fields = f"""<div class="sv-two">{field("s-name", "name", "Full name", req=1, auto="name", mx=100)}{field("s-phone", "phone", "Phone number", req=1, auto="tel", typ="tel", mx=20)}{field("s-email", "email", "Email", auto="email", typ="email", mx=120)}{select("s-kind", "support", "How you would like to help", kinds)}</div>
- {field("s-msg", "message", "Your message", req=1, mx=800, area=3, hint="Please do not include a child’s name, school or photograph.")}
- {consent("s-ok", "The church office may keep these details and contact me.")}
- <p class="sv-priv">Kept privately for the church office. <a href="privacy.html">Privacy</a></p>"""
-    pay = lambda k, v: f'<div><dt>{k}</dt><dd><b>{v}</b><button type="button" data-copy="{v}" hidden>Copy<span class="sr-only"> {k.lower()} {v}</span></button></dd></div>'
-    return f"""<div class="sv up up-cd">
-<section class="cx-cover" aria-labelledby="h"><div class="cx-book"><h1 id="h">Child of Destiny</h1>
- <p class="cx-line">Two hundred children, three workers and a church that said yes.</p>
- <dl class="cx-label"><div><dt>Started</dt><dd>December 2003</dd></div><div><dt>Church</dt><dd>LCC Nakuru</dd></div><div><dt>Subject</dt><dd>The whole child</dd></div></dl>
- <a class="cx-help" href="#support">Support a child’s future</a></div></section>
-<section class="cx-page" aria-labelledby="c"><h2 id="c">One mark for every child</h2>
- <p class="cx-in">Child of Destiny began under LCC’s We Care Programme, in partnership with Compassion International Kenya. This is how the register filled.</p>
- <ol class="cx-count">
- <li><p><b>200</b> children in the first intake, December 2003</p>{marks(200, "m2", "Two hundred pen marks, one for each child in the first intake")}<ul class="cx-few"><li>{few(3)}three workers</li><li>{few(7)}seven on the management team</li></ul></li>
- <li><p><b>500</b> and more children served directly as the project grew</p>{marks(500, "m5", "Five hundred pen marks")}</li>
- <li><p><b>2,500</b> and more people reached, once caregivers, brothers and sisters are counted</p>{marks(2500, "m25", "Two thousand five hundred pen marks")}</li></ol>
- <p class="cx-src">Figures from the church’s own account of the programme since 2003.</p></section>
-<section class="cx-verse" aria-label="Jeremiah 1:5"><blockquote><p>Before I formed thee in the belly <span class="cx-mk">I knew thee<svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 26C120 12 300 8 594 18M40 35C200 24 380 22 560 30"/></svg></span>; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.</p><cite>Jeremiah 1:5, KJV</cite></blockquote></section>
-<section class="cx-why" aria-labelledby="w"><h2 id="w">What we are raising them for</h2><p class="cx-vision">To be the leading center of modeling holistic development of children and youth to the glory of God.</p>
- <div class="cx-miss"><h3>Our mission</h3><p>To nurture, reconcile and equip less fortunate children, give them hope, develop their lives holistically, and release them into the community as resourceful and fulfilled Christian adults, to the glory of God.</p></div>
- <div class="cx-val"><h3>What we hold to</h3><ul>{"".join(f"<li>{v}</li>" for v in values)}</ul></div></section>
-<section class="cx-table" aria-labelledby="t"><h2 id="t">The timetable</h2><p>Four subjects. No child takes only one.</p><ol>{rows}</ol></section>
-<section class="cx-years"><figure>{img("w-one", "The LCC congregation standing together in the sanctuary, seen from above", "100vw", pos="50% 40%")}<figcaption>The congregation at LCC Nakuru</figcaption></figure><div><p><b>Over KSh 200 million</b> invested in children across the life of the programme, by the church’s account.</p></div></section>
-<section class="cx-back" aria-labelledby="b"><h2 id="b">They come back</h2><div><p class="dq-lead">Young adults who grew up in the project still gather in Nakuru. They have held a homecoming at the church and gone out together to serve other people.</p>
- <ul><li><a href="https://www.youtube.com/watch?v=7dB3TQ5fYdY" rel="noopener" target="_blank"><b>The 2024 homecoming</b><span>Former students’ film, YouTube</span></a></li><li><a href="https://www.youtube.com/watch?v=4BerLoBzask" rel="noopener" target="_blank"><b>A day with the elderly at Makuti</b><span>Former students’ film, YouTube</span></a></li></ul></div></section>
-<section class="cx-give" id="support" aria-labelledby="g"><div class="cx-slip"><h2 id="g">Help nurture a child’s future</h2><p>Gifts for children go through LCC WeCare Welfare by M‑Pesa.</p>
- <dl>{pay("Business number", WELFARE[0])}{pay("Account number", WELFARE[1])}</dl>
- <ol><li>Open M‑Pesa and choose Lipa na M‑Pesa, then Pay Bill.</li><li>Enter the business number and the account number above.</li><li>Enter the amount. Check the name M‑Pesa shows before you enter your PIN.</li></ol>
- <p class="cx-note">For welfare only. Tithes and offerings are on the <a href="give.html">Give page</a>. Questions? Call <a href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a>.</p><p class="sr-only" role="status" data-copied></p></div>
- <div class="cx-ask"><h2 id="q">Help another way</h2><p>School materials, a health talk, coaching, a partnership. Tell us and the office will call you.</p>{form("support", "q", fields, "Send to the church office")}</div></section>
-<section class="cx-safe"><p><b>Children come first.</b> A child’s name, face and story belong to them, so you will not find them here. Anyone who serves with children meets the church first.</p></section>
-{back("child-of-destiny.html")}
-</div>"""
+    return destiny_page.render(C, back, WELFARE, select, form, consent)
 
 
 # ---------------------------------------------------------------- Community Outreach: an uneven spread, one programme each
