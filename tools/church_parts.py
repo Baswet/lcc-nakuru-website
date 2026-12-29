@@ -66,5 +66,5 @@ def week(C):
 
 
 def phones():
-    li = "".join(f'<li><span>{e(n)}</span><a href="tel:{tel(p)}">{e(p)}</a></li>' for n, p in PHONES)
+    li = "".join(f'<li><span>{e(n)}</span><a href="tel:{tel(p)}">{e(p)}</a></li>' for n, p in PHONES if n != "Front office")  # taken off Contact at the church's request, 29 December 2026
     return f'<div class="sv ch"><section class="ch-tel" aria-label="Other church numbers"><ul>{li}</ul></section></div>'
