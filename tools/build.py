@@ -452,7 +452,7 @@ def initials(n):
 
 
 P["leadership.html"] = page("leadership.html", "Meet our leadership", "Meet the pastors who lead, preach and teach at Life Celebration Centre (LCC) Nakuru, led by Lead Pastor Rev. Elijah Mwangi, and find your place in its departments, ministries and small groups.",
-    found_pages.leadership(C, video_card, departments_page.TEAMS, prayer_page.when(C, "home-churches"), church_parts.PHONES[1][1]), current="leadership.html")
+    found_pages.leadership(C, video_card, departments_page.TEAMS, prayer_page.when(C, "home-churches"), church_parts.PHONES[0][1]), current="leadership.html")
 
 LOOP_MORE = {
     "encounter": ("A crowd of worshippers raises hands in praise at LCC", "A woman worships with arms wide open",

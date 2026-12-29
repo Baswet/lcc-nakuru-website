@@ -7,7 +7,7 @@ import prayer_page
 e = lambda s: html.escape(str(s), quote=True)
 tel = lambda n: "+254" + n.replace(" ", "")[1:]
 
-PHONES = [("Front office", "0784 613 898"), ("Pastor in charge of small groups", "0721 723 924"), ("Truth TV", "0722 487 121")]
+PHONES = [("Pastor in charge of small groups", "0721 723 924"), ("Truth TV", "0722 487 121")]
 
 DEPTS = [("ushering", "Ushering"), ("one-accord", "One Accord Ministers"), ("protocols", "Protocol"), ("security", "Security"), ("media", "Media"), ("intercession", "Intercession")]
 MINS = [("eagles", "Eagles", "Men"), ("daughters-of-faith", "Daughters of Faith", "Women"), ("youth-ablaze", "Youth Ablaze", "Youth"), ("kingdom-kids", "Kingdom Kids", "Sunday school"), ("mission-and-discipleship", "Evangelism, Mission and Discipleship", "EDM")]
@@ -56,15 +56,14 @@ def week(C):
     wk = sorted((p for p in prayer_page.progs(C) if p["kind"] == "weekly" and p["day"] in days), key=lambda p: days.index(p["day"]))
     am = "".join(_slot(p) for p in wk if p["sessions"][0][0] < "12:00")
     pm = "".join(_slot(p) for p in wk if p["sessions"][0][0] >= "12:00")
-    front = PHONES[0][1]
     return f"""<div class="sv ch"><section class="ch-week" id="week" aria-labelledby="ch-w" data-week>
  <div class="ch-wh"><h2 id="ch-w">Our week <em>together</em></h2><p>Sunday is only the beginning. There is a place to pray, learn and be with others on most days.</p></div>
  <div class="ch-days"><ul class="ch-am" aria-label="Sunday, and weekday mornings"><li data-day="Sunday"><h3>Sunday</h3>{big}</li>{am}</ul>
  <ul class="ch-pm" aria-label="Evenings">{pm}</ul></div>
- <p class="dq-small">Midweek times can change. Coming for the first time? Call the front office on <a href="tel:{tel(front)}">{front}</a>.</p>
+ <p class="dq-small">Midweek times can change.</p>
 </section></div>"""
 
 
 def phones():
-    li = "".join(f'<li><span>{e(n)}</span><a href="tel:{tel(p)}">{e(p)}</a></li>' for n, p in PHONES if n != "Front office")  # taken off Contact at the church's request, 29 December 2026
+    li = "".join(f'<li><span>{e(n)}</span><a href="tel:{tel(p)}">{e(p)}</a></li>' for n, p in PHONES)
     return f'<div class="sv ch"><section class="ch-tel" aria-label="Other church numbers"><ul>{li}</ul></section></div>'
