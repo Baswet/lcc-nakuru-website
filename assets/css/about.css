@@ -111,7 +111,7 @@ html:not(.js) .ah-names{display:none}
 .rb a:focus-visible{outline:0}.rb a:focus-visible::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(var(--brass),var(--brass)) 0 100%/100% 8px no-repeat}
 @media(prefers-reduced-motion:no-preference){
 .rb-track{animation:rb-go 84s 1.6s infinite both}.rb img{animation:rb-in 84s 1.6s infinite both}
-.js [data-rb]:not(.go) :is(.rb-track,img),[data-rb] .rb-win:hover :is(.rb-track,img),[data-rb].hold :is(.rb-track,img){animation-play-state:paused}
+.js [data-rb]:not(.go) :is(.rb-track,img),[data-rb].hold :is(.rb-track,img){animation-play-state:paused}
 @keyframes rb-go{0%{transform:translate3d(var(--home),0,0);animation-timing-function:cubic-bezier(.45,.0,.55,1)}26%{transform:translate3d(var(--right),0,0);animation-timing-function:cubic-bezier(.45,.02,.55,.98)}76%{transform:translate3d(var(--left),0,0);animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{transform:translate3d(var(--home),0,0)}}
 @keyframes rb-in{0%,100%{transform:none;animation-timing-function:cubic-bezier(.45,0,.55,1)}26%{transform:translate3d(-5%,0,0);animation-timing-function:cubic-bezier(.45,.02,.55,.98)}76%{transform:translate3d(5%,0,0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
 }}

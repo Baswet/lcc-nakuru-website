@@ -1,18 +1,19 @@
 """The Momentum feature on the Ministries page: a strip of film that climbs one long arc, the sign of Momentum's own page.
 Styles: tools/about.src.css (section 5). Movement: assets/js/about.js. Photographs, sources and wording: research/momentum-feature/RECORD.md.
-The people pictured are the wider LCC family. Do not caption them as members of Momentum."""
+The people pictured came to the LCC Singles Dinner. Do not caption them as members of Momentum."""
 from found_pages import GO, e
 
 D = "assets/img/momentum/"
 # name, small and large width, width in film heights, focus, alt, film-edge print
+# The client's own album, "Singles Dinner", April 2025. 1.3986 shows the whole 3:2 photograph once the arc widens it.
 FILM = [
-    ("friends", 460, 900, 1.42, "40% 20%", "Two women laugh together as they walk, one carrying books under her arm", "Friendship"),
-    ("cups", 320, 600, .92, "60% 50%", "A hand holds a mug of tea at a shared table", ""),
-    ("greeting", 460, 900, 1.36, "55% 40%", "A man and a woman shake hands warmly after a service", ""),
-    ("reading", 300, 560, .84, "50% 45%", "Two women follow a sermon, one writing in a notebook with a small open book beside it", "Scripture"),
-    ("notes", 360, 700, 1.06, "60% 50%", "Three men in suits write notes during a sermon", ""),
-    ("prayer", 460, 900, 1.5, "56% 30%", "A man and a woman stand side by side with their heads bowed in prayer", "Prayer"),
-    ("hands", 300, 560, .86, "50% 30%", "A woman prays with her eyes closed and her hands clasped", ""),
+    ("dinner-friends", 460, 1000, 1.3986, "50% 50%", "Four friends eat and talk around a table with flowers", "Friendship"),
+    ("dinner-above", 460, 1000, 1.3986, "50% 50%", "Five people share a meal at a round table, seen from above", ""),
+    ("dinner-company", 460, 1000, 1.3986, "50% 50%", "Friends eat together at a long evening table, with more tables behind them", ""),
+    ("dinner-hall", 460, 1000, 1.3986, "50% 50%", "The hall from above, with groups of people eating at white tables", "One table after another"),
+    ("dinner-talk", 460, 1000, 1.3986, "50% 50%", "Three women sit together at a table and listen, one smiling", "Good conversation"),
+    ("dinner-table", 460, 1000, 1.3986, "50% 50%", "Four people eat together under violet light", ""),
+    ("dinner-shared", 460, 1000, 1.3986, "50% 50%", "A table of friends shares a meal, with flowers and water between them", ""),
 ]
 GAP = .035  # in film heights
 
@@ -37,7 +38,7 @@ def feature():
                                     + "".join(f'<circle class="h" r="{q:.0f}" style="--q:{q:.0f}px"/>' for q in (r + h * .578, r - h * .578)) + "</g></svg>")
     return f"""<section class="mm" id="momentum" aria-labelledby="mm-h" data-mm style="--len:{p - GAP:.3f}">
  <div class="mm-h"><p>LCC community, adult fellowship</p><h2 id="mm-h">Momentum</h2></div>
- <div class="mm-film">{ring(1250, 2290, 2000, 290, "l")}{ring(350, 1062, 820, 180, "s")}<ul aria-label="Friendship, Scripture and prayer at LCC">{li}</ul></div>
+ <div class="mm-film">{ring(1250, 2290, 2000, 290, "l")}{ring(350, 1062, 820, 180, "s")}<ul aria-label="People share a meal at an LCC dinner">{li}</ul></div>
  <div class="mm-t"><p class="mm-who">Adults aged 31 and above who are not married.</p>
- <div><p>Good company, open Bibles and honest prayer, for the life you are living now.</p><p><a class="mm-go" href="momentum.html">Discover Momentum{GO}</a></p><p class="mm-n">Photographs from across the LCC family.</p></div></div>
+ <div><p>Good company, open Bibles and honest prayer, for the life you are living now.</p><p><a class="mm-go" href="momentum.html">Discover Momentum{GO}</a></p><p class="mm-n">Photographs from an LCC dinner, April 2025.</p></div></div>
 </section>"""
