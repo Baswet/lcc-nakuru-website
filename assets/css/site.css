@@ -2440,3 +2440,13 @@ input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px !imp
 @media(hover:hover){.hs-y:hover img{transform:scale(1.04)}}.hs-y:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 @media(max-width:1000px) and (min-width:761px){.hs{grid-template-columns:1fr;gap:18px}.hs h2 em{display:inline}.hs h2{margin:0;font-size:46px}.hs li b{font-size:56px}.hs-y{height:250px}.hs ol{grid-template-columns:1fr 1fr calc(660*var(--u))}}
 @media(max-width:760px){.hs{display:block;padding:44px 0 0}.hs h2{font-size:42px;margin:0 20px 18px}.hs h2 em{display:inline}.hs ol{grid-template-columns:1fr 1fr;gap:0 20px}.hs li:not(.hs-li){padding:12px 0 22px}.hs li:first-child{margin-left:20px}.hs li:nth-child(2){margin-right:20px}.hs li b{font-size:52px}.hs-li{grid-column:1/-1}.hs-y{height:66vw;clip-path:polygon(0 24px,100% 0,100% 100%,0 100%)}.hs-t{left:20px;bottom:18px}.hs-t strong{font-size:26px}.hs li .hs-t b{font-size:34px}}
+
+/* The original welcome strip, restored as it was on 24 December 2026. The words need the dark foot they always stood on. */
+.wc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(230*var(--u));background:linear-gradient(transparent,rgba(6,5,20,.62) 62%,rgba(6,5,20,.88));pointer-events:none}
+.welcome-marquee{position:absolute;left:0;right:0;bottom:3%;z-index:4;overflow:hidden;white-space:nowrap;
+  font:600 clamp(11px,1.3vw,19px)/1 var(--sans);letter-spacing:.42em;color:rgba(240,243,248,.9)}
+.welcome-marquee>div{display:inline-flex;animation:welcome-marquee 38s linear infinite}
+.welcome-marquee span{padding-right:.42em}
+@keyframes welcome-marquee{to{transform:translateX(-50%)}}
+@media(max-width:1000px){.welcome-marquee{font-size:max(10.4px,10.92px + .306vw);bottom:1.6%}.wc::after{height:150px}}
+@media(prefers-reduced-motion:reduce){.welcome-marquee>div{animation:none}}

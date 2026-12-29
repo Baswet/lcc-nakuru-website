@@ -60,13 +60,13 @@ def destiny(C):
     g = C["giving_child_of_destiny"]
     row = lambda k, v, w: f'<div><dt>{k}</dt><dd><b>{e(v)}</b><button type="button" data-gcopy="{e(v)}">Copy {w}<span class="sr-only"> {e(v)}</span></button></dd></div>'
     return f"""<section class="gd" id="child-of-destiny" aria-labelledby="gd-h">
- <figure><img src="assets/img/cod/hands-800.webp" alt="A young footballer in a blue shirt, hands clasped, with a white and a yellow wristband" width="800" height="624" loading="lazy" decoding="async"></figure>
- <div class="gd-say"><p class="gd-k">Community Outreach</p><h2 id="gd-h">Child of Destiny</h2><p>Help a child in Nakuru to learn, stay well, play and grow in faith. Gifts made here support Child of Destiny’s Community Outreach.</p><p><a class="gd-l" href="child-of-destiny.html">Meet the children’s programme{GO}</a></p></div>
- <div class="gd-pay"><h3>Give by M-Pesa</h3><dl>{row("M-Pesa PayBill", g["mpesa_paybill"], "PayBill")}{row("Account Number", g["mpesa_account"], "account number")}</dl>
-  <h4>Or use this PayBill</h4><dl class="gd-two">{row("M-Pesa PayBill", g["second_paybill"], "PayBill")}{row("Account Number", g["second_account"], "account number")}</dl>
-  <ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter one PayBill, then the account number shown with it. Each PayBill has its own account number.</li><li>Enter the amount. Check the name M-Pesa shows you before you enter your PIN.</li></ol><p class="gp-said" role="status"></p></div>
- <div class="gd-chq"><h3>Give by Cheque</h3><p>Write the cheque to</p><p class="gd-to">{e(g["cheque"])}</p></div>
-</section>"""
+   <figure><img src="assets/img/cod/hands-800.webp" alt="A young footballer in a blue shirt, hands clasped, with a white and a yellow wristband" width="800" height="624" loading="lazy" decoding="async"></figure>
+   <div class="gd-in"><p class="gd-k">Community Outreach</p><h3 class="gd-t" id="gd-h">Child of Destiny</h3><p>Gifts made with these details support Child of Destiny’s Community Outreach. They are separate from tithes and offerings. <a href="child-of-destiny.html">Meet the children’s programme</a></p>
+    <h4>Give by M-Pesa</h4><dl>{row("M-Pesa PayBill", g["mpesa_paybill"], "PayBill")}{row("Account Number", g["mpesa_account"], "account number")}</dl>
+    <p class="gd-or">Or use this PayBill</p><dl class="gd-two">{row("M-Pesa PayBill", g["second_paybill"], "PayBill")}{row("Account Number", g["second_account"], "account number")}</dl>
+    <ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter one PayBill, then the account number shown with it. Each PayBill has its own account number.</li><li>Enter the amount. Check the name M-Pesa shows you before you enter your PIN.</li></ol><p class="gp-said" role="status"></p>
+    <div class="gd-chq"><h4>Give by Cheque</h4><p>Write the cheque to</p><p class="gd-to">{e(g["cheque"])}</p></div></div>
+  </section>"""
 
 
 def render(C):
@@ -94,12 +94,12 @@ def render(C):
   <div role="tabpanel" id="in-person" aria-labelledby="gt-in-person">{pic("w-one", 800, 1900, 1900, 1267, "The congregation stands together in worship at Life Celebration Centre", "50% 50%")}
    <div><h3>Give during any of our Sunday services.</h3><ul class="gp-times">{times}</ul><ol><li>Come on a Sunday.</li><li>Join us for worship.</li><li>Give your tithes and offerings during the service.</li></ol><p class="gp-at">{e(CT["street"])}, {e(CT["city"])}</p><p><a class="gp-b" href="visit.html">Plan your visit</a></p></div></div>
   <div role="tabpanel" id="mobile" aria-labelledby="gt-mobile"><svg class="gp-draw" viewBox="0 0 380 460" aria-hidden="true" focusable="false"><circle cx="190" cy="210" r="150"/><circle cx="190" cy="210" r="104"/><rect x="118" y="70" width="144" height="300" rx="22"/><path d="M168 344h44M118 108h144M118 318h144"/><path class="t" d="m154 212 26 26 48-54"/></svg>
-   {mpesa(C)}</div>
+   {mpesa(C)}
+  {destiny(C)}</div>
   <div role="tabpanel" id="office" aria-labelledby="gt-office">{pic("d-ushers", 700, 1400, 1400, 933, "A woman gives her details to two members seated at a church desk", "50% 40%")}
    <div><h3>Talk to the church office.</h3><p>Call to confirm giving details or to ask for help. The office can also help with pledges, projects and receipts.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p class="gp-two"><a class="gp-b" href="{tel}">Call the church office</a><button type="button" class="gp-l" data-gcopy="{ph}">Copy number</button></p><p class="gp-said" role="status"></p></div></div>
  </div>
 </section>
-{destiny(C)}
 <section class="gp-safe" aria-labelledby="gp-s">
  <svg viewBox="0 0 420 480" aria-hidden="true" focusable="false"><path pathLength="1" d="M210 14C268 58 330 76 402 78V230C402 340 326 424 210 466C94 424 18 340 18 230V78C90 76 152 58 210 14Z"/><path pathLength="1" d="M210 58C262 94 312 108 362 111V230C362 318 302 386 210 423C118 386 58 318 58 230V111C108 108 158 94 210 58Z"/><path class="t" pathLength="1" d="m136 238 52 52 98-110"/></svg>
  <div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p></div>

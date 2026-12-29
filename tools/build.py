@@ -265,6 +265,8 @@ def welcome_hero():
     """Homepage welcome. The words sit in the light of the hall's own ceiling, so the photograph needs no overlay.
     Record: research/welcome-to-church/."""
     d = "assets/img/events/sanctuary-service"
+    # the original moving strip (19 to 24 December 2026), brought back as it was. Record: research/welcome-strip/RECORD.md
+    marquee = " · ".join(["TRANSFORMING NATIONS FOR CHRIST", "LIFE CELEBRATION CENTRE", "GENERAL KARIBA STREET, NAKURU"])
     return f"""<section class="wc" aria-labelledby="welcome-h">
  <img class="wc-pic" src="{d}-1400.webp" srcset="{d}-800.webp 800w, {d}-1400.webp 1400w, {d}-2000.webp 2000w" sizes="(max-width:760px) 740px, 100vw" width="2000" height="1333" fetchpriority="high" alt="A Sunday service at LCC, seen from the back of the hall: the congregation stands facing the choir and a white cross">
  <div class="wc-in">
@@ -272,6 +274,7 @@ def welcome_hero():
   <p>There is room for you at Life Celebration Centre, on General Kariba Street in Nakuru.</p>
   <div class="wc-act"><a class="btn btn-clay" href="visit.html">Plan your visit</a><a class="wc-link" href="sermons.html">Watch a message</a></div>
  </div>
+ <div class="welcome-marquee" aria-hidden="true"><div><span>{marquee} · </span><span>{marquee} · </span><span>{marquee} · </span><span>{marquee} · </span></div></div>
 </section>
 """
 

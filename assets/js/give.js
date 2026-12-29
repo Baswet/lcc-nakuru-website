@@ -11,8 +11,10 @@
     t.addEventListener('click', function () { go(i, 'click'); });
     t.addEventListener('keydown', function (ev) { var k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[ev.key]; if (k === undefined) return; ev.preventDefault(); go((k + tabs.length) % tabs.length, 'key'); });
   });
-  var hash = function () { var i = panels.findIndex(function (p) { return '#' + p.id === location.hash; }); if (i >= 0) { go(i); w.scrollIntoView(); } return i; };
+  /* an address may name a way to give, or a part inside one, such as #child-of-destiny in M-Pesa */
+  var hash = function () { var x = location.hash.length > 1 && d.getElementById(location.hash.slice(1)), i = x ? panels.findIndex(function (p) { return p.contains(x); }) : -1; if (i >= 0) { go(i); (x === panels[i] ? w : x).scrollIntoView(); } return i; };
   if (hash() < 0) go(0); addEventListener('hashchange', hash);
+  d.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) setTimeout(hash); });
 
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-gcopy]'); if (!b) return;
