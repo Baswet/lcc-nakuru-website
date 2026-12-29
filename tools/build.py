@@ -73,7 +73,7 @@ def ev_slug(ev):
 
 KIND = {"sermon": "Message", "worship": "Worship", "conference": "Conference", "story": "Story",
         "service": "Sunday service", "praise": "Praise Express", "special": "Special service"}
-import family_pages, more_pages, upgrade_pages, kings_page, rites_page
+import family_pages, more_pages, upgrade_pages, kings_page, rites_page, news_page
 import prayer_page as _pr  # nights of prayer are kept once, in content.json "prayer", and shown on Events too
 C["events"] += [_pr.as_event(x) for x in C["prayer"]["events"] if x.get("published") and x["date"] and not x.get("done")]
 C["past_events"] += [dict(title=x["title"], when=_pr.long_date(x["date"]), category="Prayer", summary=x["text"], video=x.get("video", "")) for x in _pr.finished(C)]
@@ -216,7 +216,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="apple-touch-icon" href="assets/img/brand/lcc-icon-192.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}
+<link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
 <link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}
 <script>document.documentElement.classList.add('js')</script>
@@ -237,10 +237,10 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <main id="main" tabindex="-1">
 {body}
 </main>
-{"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body else pre_footer()}
+{"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body or 'class="st jr ' in body else pre_footer()}
 {site_footer()}
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
 </body>
 </html>
 """
@@ -573,14 +573,14 @@ GAL_PHOTOS = [p for p in PHOTOS.values() if p["cat"] != "leadership"]
 # curated frames from LCC's own videos (content.json -> library): real moments rather than repeated poster thumbnails
 _FRAMES = {p["slug"]: p for p in C["library"] if p.get("yt")}
 _FCAT = {"worship": "worship", "team": "worship", "conference": "conference", "events": "special", "youth": "special", "teaching": "sermon"}
-GAL_VIDEOS = [{"id": _FRAMES[k]["yt"], "frame": _FRAMES[k]["frame"], "title": _FRAMES[k]["short"], "alt": _FRAMES[k]["alt"],
+GAL_VIDEOS = [{"key": k, "id": _FRAMES[k]["yt"], "frame": _FRAMES[k]["frame"], "title": _FRAMES[k]["short"], "alt": _FRAMES[k]["alt"],
                "category": "special" if k == "team-kesha" else _FCAT[_FRAMES[k]["cat"]]}
               for k in ("praise-oct-hand-raised", "cec26-final-day", "word-raised-hand", "intervarsity-student", "team-white-second-service",
                         "cec26-delegates-hands", "summit-session3", "praise-jul-joy", "cec26-preaching", "team-kesha", "worship-smile",
                         "cec26-team-maracas", "word-pulpit", "pastors-spouses", "team-rejesha-green")]
 GALLERY = [x for pair in itertools.zip_longest(GAL_PHOTOS, GAL_VIDEOS) for x in pair if x]
 P["news.html"] = page("news.html", "News & gallery", "News, stories and a gallery of moments from Life Celebration Centre (LCC) Nakuru.",
-    story_pages.news(C, photo_url, GALLERY, GAL_CATS), current=None)
+    news_page.render(C, photo_url, GALLERY, GAL_CATS, watch_live.URL), current=None)
 
 P["give.html"] = page("give.html", "Give", "Give to Life Celebration Centre (LCC) Nakuru. Verified giving details are published after confirmation by the church office.",
     give_page.render(C), current="give.html")
@@ -621,7 +621,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():

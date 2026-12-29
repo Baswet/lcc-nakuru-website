@@ -42,7 +42,7 @@
     } else { el = d.createElement('img'); el.src = a.href; el.alt = im.alt; el.draggable = false; }
     el.style.setProperty('--way', way || 0);
     old.forEach(function (o) { if (o.tagName === 'IFRAME' || still) o.remove(); else { o.classList.add('bye'); setTimeout(function () { o.remove(); }, 320); } });
-    stage.appendChild(el); say.textContent = t; out.hidden = !id; if (id) out.href = 'https://www.youtube.com/watch?v=' + id;
+    stage.appendChild(el); say.textContent = t; var note = a.getAttribute('data-note'); if (note && note !== t) { var sm = d.createElement('small'); sm.textContent = note; say.appendChild(sm); } out.hidden = !id; if (id) out.href = 'https://www.youtube.com/watch?v=' + id;
     count.textContent = set.length > 1 ? (at + 1) + ' / ' + set.length : ''; prev.parentNode.hidden = set.length < 2;
   }
   function open(a, list) { if (!box) make(); opener = a; set = list || [a]; d.documentElement.classList.add('vb-on'); box.showModal(); show(Math.max(0, set.indexOf(a)), 0); $('.vb-x', box).focus(); }
@@ -50,7 +50,9 @@
     var a = ev.target.closest && ev.target.closest('.st [data-film], .st [data-photo], .st button.play[data-yt]');
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
     ev.preventDefault(); ev.stopPropagation();
-    var w = a.closest('[data-ng]'); open(a, w ? all('.ng-i', w).filter(function (x) { return !x.hidden; }) : null);
+    var w = a.closest('[data-set]'), l = w ? all('[data-film],[data-photo]', w).filter(function (x) { return !x.hasAttribute('data-out') && !x.closest('[aria-hidden]'); }) : null, k = a.getAttribute('data-k');
+    if (l && l.indexOf(a) < 0) a = l.filter(function (x) { return x.getAttribute('data-k') === k; })[0] || a; /* a tile in the strip's second round */
+    open(a, l);
   }, true);
 
   /* Church family: one photograph opens, the others stay beside it */
@@ -68,33 +70,6 @@
     wall.addEventListener('keydown', function (ev) { var s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key]; if (s) { ev.preventDefault(); fGo(fa + s, true); } });
     wall.addEventListener('touchstart', function (ev) { fs = [ev.touches[0].clientX, ev.touches[0].clientY]; }, { passive: true });
     wall.addEventListener('touchend', function (ev) { if (!fs) return; var t = ev.changedTouches[0], dx = t.clientX - fs[0], dy = t.clientY - fs[1]; fs = null; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { fw._drag = true; setTimeout(function () { fw._drag = false; }, 60); fGo(fa + (dx < 0 ? 1 : -1)); } }, { passive: true });
-  }
-
-  /* Gallery: hang the chosen album in rows, every picture at its own shape */
-  var ng = $('[data-ng]');
-  if (ng) {
-    var pics = all('.ng-i', ng), album = 'all', cols = 0;
-    var hang = function () {
-      var w = innerWidth; cols = w < 761 ? 1 : w < 1100 ? 2 : 3;
-      var beat = cols === 1 ? [1, 2, 1, 2, 2] : cols === 2 ? [2, 3, 2, 2] : [2, 3, 2, 4, 3], frag = d.createDocumentFragment(), row, n = 0, left = 0, sum = 0;
-      var on = pics.filter(function (p) { return album === 'all' || p.getAttribute('data-album') === album; });
-      on.forEach(function (p, i) {
-        if (!left) { left = beat[n % beat.length]; if (on.length - i === left + 1) left++; row = d.createElement('div'); row.className = 'ng-r r' + (n % 5); frag.appendChild(row); n++; sum = 0; }
-        p.hidden = false; row.appendChild(p); left--; sum += parseFloat(p.style.getPropertyValue('--r')); row.style.setProperty('--sum', sum.toFixed(3)); row.style.setProperty('--gaps', row.children.length - 1);
-      });
-      var rest = d.createElement('div'); rest.hidden = true; pics.forEach(function (p) { if (on.indexOf(p) < 0) { p.hidden = true; rest.appendChild(p); } }); frag.appendChild(rest);
-      ng.textContent = ''; ng.appendChild(frag); ng.classList.add('is-hung');
-    };
-    hang(); addEventListener('resize', function () { var w = innerWidth, c = w < 761 ? 1 : w < 1100 ? 2 : 3; if (c !== cols) hang(); });
-    var name = $('[data-album-name]');
-    all('[data-album-btn]').forEach(function (b, _, bs) {
-      b.addEventListener('click', function () {
-        if (b.getAttribute('aria-pressed') === 'true') return;
-        bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        ng.classList.add('is-off'); name.classList.add('is-off');
-        setTimeout(function () { album = b.getAttribute('data-album-btn'); hang(); name.textContent = album === 'all' ? 'all albums' : b.firstChild.textContent; ng.classList.remove('is-off'); name.classList.remove('is-off'); }, still ? 0 : 160);
-      });
-    });
   }
 
   /* Sermons: the picture follows the collection you point at */
