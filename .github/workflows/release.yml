@@ -16,6 +16,6 @@ jobs:
       - name: Form scripts
         run: find api admin private -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Nothing private
-        run: test ! -e private/config.php && ! ls private/submissions/*.json 2>/dev/null
+        run: "! git ls-files | grep -E '^private/(config\\.php|mc\\.sqlite|forms\\.json|store-|originals/|backups/|submissions/.*\\.json)'"
       - name: Send to live
         run: git push origin HEAD:refs/heads/live

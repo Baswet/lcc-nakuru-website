@@ -6,16 +6,17 @@
   var ah = d.querySelector('[data-ah]');
   if (ah) (function () {
     var f = [].slice.call(ah.querySelectorAll('.ah-f')), b = [].slice.call(ah.querySelectorAll('.ah-names button')), hand = ah.querySelector('.ah-hand');
-    var at = 0, busy = false, timer = 0, turns = 0, chosen = false, p = 0, lite = navigator.connection && navigator.connection.saveData;
+    var at = 0, want = -1, busy = false, timer = 0, turns = 0, chosen = false, p = 0, lite = navigator.connection && navigator.connection.saveData;
     function load(i) { var m = f[i].querySelector('img'); if (m.dataset.src) { m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } return m.decode ? m.decode().catch(function () {}) : Promise.resolve(); }
+    function free() { busy = false; if (want >= 0) { var n = want; want = -1; show(n); } } // a choice made mid-turn is kept
     function show(i) {
-      if (i === at || busy) return; busy = true;
+      if (busy) { want = i; return; } if (i === at) return; busy = true;
       load(i).then(function () {
         f.forEach(function (x) { x.classList.remove('was', 'go'); }); f[at].classList.add('was'); f[at].classList.remove('on'); f[i].classList.add('on');
         b.forEach(function (x, n) { x.setAttribute('aria-pressed', n === i); }); at = i;
-        if (still) { busy = false; return; }
+        if (still) { free(); return; }
         f[i].classList.add('go'); hand.classList.remove('go'); void hand.getBoundingClientRect(); hand.classList.add('go');
-        setTimeout(function () { f.forEach(function (x) { x.classList.remove('was', 'go'); }); busy = false; }, 2500);
+        setTimeout(function () { f.forEach(function (x) { x.classList.remove('was', 'go'); }); free(); }, 2500);
       });
     }
     /* once round the four and home to the worship team, then it rests; a choice or a scroll ends it sooner */

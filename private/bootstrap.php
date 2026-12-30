@@ -191,10 +191,30 @@ function lcc_phone_key(string $phone): string {
     return strlen($d) === 9 ? '254' . $d : $d;
 }
 
+/** Changes to the forms made in the Management Centre: which are closed, which answers are needed, extra questions. */
+function lcc_form_changes(string $id): array {
+    static $j = null; if ($j === null) { $j = json_decode((string)@file_get_contents(LCC_PRIVATE . '/forms.json'), true) ?: []; }
+    return ['closed' => in_array($id, $j['closed'] ?? [], true), 'set' => $j['fields'][$id]['set'] ?? [], 'extra' => $j['fields'][$id]['extra'] ?? []];
+}
+/** The form a visitor used: its type, and for questions also the page. */
+function lcc_form_id(string $kind): string { $f = (string)(is_string($_POST['form'] ?? null) ? $_POST['form'] : ''); return $kind === 'ask' && preg_match('~^ask:[a-z0-9-]{1,60}$~', $f) ? $f : $kind; }
+/** Answers to extra questions, as label => answer, and what is missing. */
+function lcc_form_extra(string $id, array $post): array {
+    $out = []; $bad = [];
+    foreach (lcc_form_changes($id)['extra'] as $e) {
+        $v = isset($post[$e['name']]) && is_string($post[$e['name']]) ? lcc_clean($post[$e['name']], $e['type'] === 'long' ? 800 : 200) : '';
+        if ($v === '') { if (!empty($e['req'])) { $bad[$e['name']] = 'Please fill this in.'; } continue; }
+        if (($e['type'] === 'choice' && !in_array($v, $e['options'], true)) || ($e['type'] === 'date' && !lcc_is_date($v)) || ($e['type'] === 'number' && !is_numeric($v))) { $bad[$e['name']] = 'Please check this answer.'; continue; }
+        $out[$e['label']] = $v;
+    }
+    return [$out, $bad];
+}
+
 /** Returns [clean values, errors by field]. Unknown fields are ignored; choices must be on the list. */
 function lcc_form_read(string $kind, array $post): array {
-    $data = []; $bad = [];
+    $data = []; $bad = []; $set = lcc_form_changes(lcc_form_id($kind))['set'];
     foreach (lcc_forms()[$kind]['fields'] as $k => $f) {
+        if (isset($set[$k]['req'])) { $f[2] = $set[$k]['req']; }
         $v = isset($post[$k]) && is_string($post[$k]) ? lcc_clean($post[$k], $f[1]) : '';
         if ($v === '') { if ($f[2]) { $bad[$k] = 'Please fill this in.'; } $data[$k] = ''; continue; }
         if (is_array($f[3]) && !isset($f[3][$v])) { $bad[$k] = 'Please choose one from the list.'; }
@@ -211,7 +231,7 @@ function lcc_form_read(string $kind, array $post): array {
  * is added to the first record as a repeat (newest answers kept), so the office sees one person once. The visitor gets
  * the same reply either way: the form never reveals whether a number is already registered.
  */
-function lcc_form_store(string $kind, array $data): bool {
+function lcc_form_store(string $kind, array $data, array $extra = []): bool {
     $dir = LCC_PRIVATE . '/submissions';
     if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) { return false; }
     $lock = fopen($dir . '/.lock', 'c');
@@ -223,6 +243,7 @@ function lcc_form_store(string $kind, array $data): bool {
         if ($made && $made->getTimestamp() < $now - 60 * 86400) { break; }
         $old = json_decode((string)file_get_contents($file), true);
         if (!is_array($old) || ($old['key'] ?? '') !== $key) { continue; }
+        if ($extra) { $old['extra'] = $extra; }
         if (($old['data'] ?? []) != $data) {
             $old['earlier'] = array_slice(array_merge([['at' => $old['updated'] ?? $old['received'], 'data' => $old['data'] ?? []]], $old['earlier'] ?? []), 0, 3);
             $old['data'] = $data; $old['read'] = false;
@@ -233,7 +254,7 @@ function lcc_form_store(string $kind, array $data): bool {
         return $ok;
     }
     $id = bin2hex(random_bytes(8));
-    $ok = lcc_put_json($dir . '/' . date('Ymd-His') . '-' . $id . '.json', ['id' => $id, 'type' => $kind, 'received' => date('c'), 'key' => $key, 'data' => $data, 'read' => false]);
+    $ok = lcc_put_json($dir . '/' . date('Ymd-His') . '-' . $id . '.json', ['id' => $id, 'type' => $kind, 'received' => date('c'), 'key' => $key, 'form' => lcc_form_id($kind), 'data' => $data, 'read' => false] + ($extra ? ['extra' => $extra] : []));
     flock($lock, LOCK_UN); fclose($lock);
     return $ok;
 }

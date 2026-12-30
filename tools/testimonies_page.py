@@ -102,21 +102,24 @@ def page(C, S):
     <h3>What has God done for you?</h3>
     <p>Write it in your own words. You can stay anonymous.</p>
     <h4>Steps:</h4>
-    <ol><li>Write your testimony on this card.</li><li>Press the button. Your own email app opens with it ready to send.</li><li>The church office reads it and contacts you before anything is published.</li></ol>
+    <ol><li>Write your testimony on this card.</li><li>Press the button. It goes privately to the church office.</li><li>The church office reads it and contacts you before anything is published.</li></ol>
     <h4>Tips:</h4>
-    <ul><li>Say what life was like before, what happened, and what changed.</li><li>Leave out other people’s names unless they have agreed.</li><li>To add a photo or video, attach it to the email.</li></ul>
+    <ul><li>Say what life was like before, what happened, and what changed.</li><li>Leave out other people’s names unless they have agreed.</li><li>If you have a photo or video, mention it and we will ask you for it.</li></ul>
     <p class="tq-call">Rather talk? <a href="tel:{tel_i}">{tel}</a></p>
    </div>
    <div class="tq-addr">
     <svg class="tq-stamp" viewBox="0 0 170 104" aria-hidden="true" focusable="false"><g fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".55"><circle cx="38" cy="52" r="30"/><circle cx="38" cy="52" r="20"/><path d="M70 36c12-8 20 8 32 0s20 8 32 0M70 50c12-8 20 8 32 0s20 8 32 0M70 64c12-8 20 8 32 0s20 8 32 0"/></g><g transform="rotate(5 128 50)"><rect x="92" y="6" width="70" height="88" fill="var(--paper-2)" stroke="var(--brand)" stroke-width="3" stroke-dasharray="5 4"/><rect x="99" y="13" width="56" height="74" fill="var(--brand)"/><path d="M127 24v44M113 38h28" stroke="var(--tint)" stroke-width="6"/><text x="127" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--paper-2)" font-family="sans-serif">LCC</text></g></svg>
-    <form class="form tq-form" data-tq-form data-mail="{mail}" novalidate>
+    <form class="form tq-form" action="api/submit.php" method="post" data-form="testimony" data-tq-form data-mail="{mail}" novalidate>
+     <input type="hidden" name="type" value="testimony">
      <div class="tq-two"><div class="field"><label for="t-title">Title</label><input id="t-title" name="title" required maxlength="120" autocomplete="off"></div>
      <div class="field"><label for="t-cat">Theme</label><select id="t-cat" name="category" required><option value="">Choose a theme</option>{opts}</select></div></div>
-     <div class="field"><label for="t-story">Your testimony</label><textarea id="t-story" name="message" required maxlength="4000" rows="6"></textarea></div>
-     <div class="field"><label for="t-name">Your name <span>(optional)</span></label><input id="t-name" name="name" autocomplete="name" maxlength="100"></div>
+     <div class="field"><label for="t-story">Your testimony</label><textarea id="t-story" name="message" required maxlength="6000" rows="6"></textarea></div>
+     <div class="tq-two"><div class="field"><label for="t-name">Your name <span>(optional)</span></label><input id="t-name" name="name" autocomplete="name" maxlength="100"></div>
+     <div class="field"><label for="t-reply">Phone or email (private)</label><input id="t-reply" name="reply" required maxlength="120"></div></div>
      <div class="check"><input type="checkbox" id="t-anon" name="anonymous" value="1"><label for="t-anon">If it is published, show me as “Anonymous”</label></div>
      <div class="check"><input type="checkbox" id="t-ok" name="consent" value="1" required><label for="t-ok">I allow LCC to read this and, if approved, to publish it on this website. It may be shortened.</label></div>
-     <p class="tq-act"><button class="btn btn-clay" type="submit">Continue in email</button><button class="btn" type="button" data-tq-copy>Copy my text</button></p>
+     <p class="tq-act"><button class="btn btn-clay" type="submit">Send my testimony</button><button class="btn" type="button" data-tq-copy>Copy my text</button></p>
+     <div class="hp" aria-hidden="true"><label for="t-web">Website</label><input id="t-web" name="website" tabindex="-1" autocomplete="off"></div>
      <div class="form-status" role="status" aria-live="polite"></div>
     </form>
    </div>

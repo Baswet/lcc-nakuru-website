@@ -10,4 +10,4 @@ if (isset($_GET['preview'])) { // a draft, for a signed-in administrator only
     foreach ($all as $b) { if ($b['id'] === (string)$_GET['preview']) { lcc_json(200, ['items' => [lcc_banner_public($b)], 'preview' => lcc_banner_state($b)]); } }
     lcc_json(404, ['error' => 'No such banner.']);
 }
-lcc_feed(['items' => array_values(array_map('lcc_banner_public', lcc_banner_sort(array_filter($all, function ($b) { return lcc_banner_state($b) === 'published'; }))))]);
+lcc_feed(['items' => array_values(array_map('lcc_banner_public', lcc_banner_sort(array_filter($all, function ($b) { return lcc_banner_state($b) === 'published' && empty($b['off_home']); }))))]);

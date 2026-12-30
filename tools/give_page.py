@@ -40,8 +40,8 @@ def ico(k):
 
 def numbers(rows):
     """rows: (kind, number, account)"""
-    li = "".join(f'<dl><div class="n"><dt>{e(k)} number</dt><dd>{e(n)}</dd><button type="button" data-gcopy="{e(n)}">Copy number<span class="sr-only"> {e(n)}</span></button></div>'
-                 f'<div><dt>{"Account number" if a.isdigit() else "Account"}</dt><dd>{e(a)}</dd><button type="button" data-gcopy="{e(a)}">{"Copy account number" if a.isdigit() else "Copy account"}</button></div></dl>' for k, n, a in rows)
+    li = "".join(f'<dl><div class="n"><dt>{e(k)} number</dt><dd>{e(n)}</dd><dd class="b"><button type="button" data-gcopy="{e(n)}">Copy number<span class="sr-only"> {e(n)}</span></button></dd></div>'
+                 f'<div><dt>{"Account number" if a.isdigit() else "Account"}</dt><dd>{e(a)}</dd><dd class="b"><button type="button" data-gcopy="{e(a)}">{"Copy account number" if a.isdigit() else "Copy account"}</button></dd></div></dl>' for k, n, a in rows)
     return (f'<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos">{li}</div>'
             '<ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the PayBill number, then type the account exactly as it is written here.</li><li><span>Enter the amount. Check the name <span class="nw">M-Pesa</span> shows before you confirm.</span></li></ol>'
             '<p class="gp-wel">For welfare giving, please use the <a class="nw" href="we-care.html">We-Care</a> details.</p><p class="gp-said" role="status"></p></div>')

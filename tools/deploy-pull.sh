@@ -1,11 +1,15 @@
 #!/bin/bash
 # Runs on the web server from cron. Brings the live site up to the last release that passed every check on GitHub (branch "live").
-# Only files that changed between the two releases are touched, so form entries, uploads, passwords and edits made in the admin stay.
+# Only files that changed between the two releases are touched, so form entries, uploads and passwords stay. Edits made in the Management Centre live in its database and are put back on top of every release.
 # Undo the last release:  bash ~/lcc-release/tools/deploy-pull.sh undo     Log: ~/lcc-backups/releases/log.txt
 set -euo pipefail
 SITE="$HOME/lcc.germaineinstitute.ac.ke"; REPO="$HOME/lcc-release"; KEEP="$HOME/lcc-backups/releases"
 mkdir -p "$KEEP"; exec 9>"$KEEP/.lock"; flock -n 9 || exit 0
 say(){ echo "$(date '+%F %T') $*" | tee -a "$KEEP/log.txt"; }
+# Whatever happens below, the pages are then brought in line with the Management Centre (announcements on time, church edits kept, a backup a day).
+tick(){ for p in /opt/cpanel/ea-php8{4,3,2,1}/root/usr/bin/php /usr/local/bin/php /usr/bin/php; do
+  if [ -x "$p" ] && "$p" -r 'exit(PHP_VERSION_ID>=80000&&extension_loaded("pdo_sqlite")?0:1);' >/dev/null 2>&1; then "$p" "$SITE/tools/mc-tick.php" >> "$KEEP/management-centre.txt" 2>&1 || true; return 0; fi; done; }
+[ -f "$SITE/tools/mc-tick.php" ] && trap tick EXIT
 cd "$REPO"
 if [ "${1:-}" = undo ]; then
   B=$(ls -t "$KEEP"/before-*.tar.gz | head -1); tar xzf "$B" -C "$SITE"
@@ -22,7 +26,6 @@ S=$(date +%Y%m%d-%H%M%S); : > "$KEEP/$S.save"; : > "$KEEP/before-$S.new"; PUT=()
 git -c core.quotepath=off diff --no-renames --name-status "$OLD" "$NEW" > "$KEEP/$S.list"   # a file, because this host has no /dev/fd
 while IFS=$'\t' read -r st f; do
   mine "$f" || continue
-  if [ "$f" = data/content.json ] && [ -f "$SITE/$f" ] && ! git show "$OLD:$f" | cmp -s - "$SITE/$f"; then say "KEPT $f: it was edited in the admin. Merge it by hand."; continue; fi
   [ -f "$SITE/$f" ] && echo "$f" >> "$KEEP/$S.save" || echo "$f" >> "$KEEP/before-$S.new"
   if [ "$st" = D ]; then DEL+=("$f"); else PUT+=("$f"); fi
 done < "$KEEP/$S.list"; rm "$KEEP/$S.list"

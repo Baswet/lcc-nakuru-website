@@ -80,7 +80,7 @@ def values(names):
 # ------------------------------------------------------------------ history
 ERAS = [("1983", "Bishop Dr. Mark Kariuki founds the church in Nakuru. The first home is the Old Town Hall."),
         ("1991", "The church buys its own land and makes its home in Freehold."),
-        ("Today", "The Life Celebration family gathers on Kariba Road: a place of growth, care and transformation, led by Rev. Elijah Mwangi.")]
+        ("Today", "The Life Celebration family gathers on General Kariba Street: a place of growth, care and transformation, led by Rev. Elijah Mwangi.")]
 
 
 def history():

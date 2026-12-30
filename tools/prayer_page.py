@@ -12,7 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = lambda s: html.escape(str(s or ""), quote=True)
 D = "assets/img/pray/"
 GO = '<span aria-hidden="true">→</span>'
-MAP = "https://www.google.com/maps/search/?api=1&query=Life+Celebration+Centre+Nakuru+Kariba+Road"
+MAP = "https://www.google.com/maps/search/?api=1&query=Deliverance+Church+Nakuru+Kariba+Street"
 NAIROBI = datetime.timezone(datetime.timedelta(hours=3))
 SIZE = {"bowed": ((800, 1900), 1.579), "cry": ((700, 1500), 1.381), "hand": ((600, 1200), .725), "clasped": ((600, 1100), .724), "lift": ((600, 1200), .709),
         "monday": ((700, 1150), 1.926), "week-kneel": ((700, 1280), 1.778), "cross-choir": ((700, 1240), 1.816),

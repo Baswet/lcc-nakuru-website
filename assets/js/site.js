@@ -60,6 +60,7 @@
 
   /* Forms: POST to api/submit.php when the site runs on PHP hosting.
      On static hosting (GitHub Pages) nothing is sent anywhere; we show the phone/email instead. */
+  var telA = d.querySelector('.site-footer a[href^="tel:"]'), telW = telA ? '<a href="' + telA.getAttribute('href') + '">' + telA.textContent + '</a>' : 'the church office', mailA = d.querySelector('.site-footer a[href^="mailto:"]'), mailW = mailA ? '<a href="' + mailA.getAttribute('href') + '">' + mailA.textContent + '</a>' : 'the church office';
   [].forEach.call(d.querySelectorAll('form[data-form]'), function (form) {
     var status = form.querySelector('.form-status');
     var show = function (cls, msg) { status.className = 'form-status show ' + cls; status.innerHTML = msg; };
@@ -71,8 +72,8 @@
         el.setAttribute('aria-invalid', String(!ok)); if (!ok) bad.push(el);
       });
       if (bad.length) { show('err', 'Please complete the highlighted fields.'); bad[0].focus(); return; }
-      var fallback = 'Online forms are not active on this preview site yet, so <b>nothing was sent</b>. Please call <a href="tel:+254722864864">0722 864 864</a> or email <a href="mailto:lccnakuru@yahoo.com">lccnakuru@yahoo.com</a>.';
-      var failed = 'Sorry, we could not send this just now. Please call <a href="tel:+254722864864">0722 864 864</a> or email <a href="mailto:lccnakuru@yahoo.com">lccnakuru@yahoo.com</a>.';
+      var fallback = 'Online forms are not active on this preview site yet, so <b>nothing was sent</b>. Please call ' + telW + ' or email ' + mailW + '.';
+      var failed = 'Sorry, we could not send this just now. Please call ' + telW + ' or email ' + mailW + '.';
       if (/github\.io$/.test(location.hostname) || location.protocol === 'file:') { show('info', fallback); return; }
       var submit = form.querySelector('[type=submit]'); submit.disabled = true;
       fetch('api/csrf.php', { credentials: 'same-origin' })
@@ -82,7 +83,7 @@
           return fetch(form.getAttribute('action'), { method: 'POST', body: fd, credentials: 'same-origin' });
         })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
-        .then(function () { form.reset(); show('ok', form.dataset.form === 'prayer' ? 'Thank you. Your prayer request was sent privately to the pastoral team.' : 'Thank you. Your message was sent to the church office.'); })
+        .then(function () { form.reset(); show('ok', form.dataset.form === 'prayer' ? 'Thank you. Your prayer request was sent privately.' : form.dataset.form === 'testimony' ? 'Thank you. Your testimony was sent to the church office. We will contact you before anything is published.' : 'Thank you. Your message was sent to the church office.'); })
         .catch(function (j) { show(j && j.error ? 'err' : 'info', j && j.error ? esc(j.error) : failed); })
         .then(function () { submit.disabled = false; });
     });
@@ -239,17 +240,6 @@
       var g = function (n) { return tf.elements[n].value.trim(); }, s = tf.elements.category;
       return 'Title: ' + g('title') + '\nTheme: ' + s.options[s.selectedIndex].text + '\nName: ' + (g('name') || 'Not given') + '\nShow as Anonymous: ' + (tf.elements.anonymous.checked ? 'Yes' : 'No') + '\nPermission to review and publish: ' + (tf.elements.consent.checked ? 'Yes' : 'No') + '\n\n' + g('message') + '\n';
     };
-    tf.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var bad = [].filter.call(tf.querySelectorAll('[required]'), function (el) { var ok = el.type === 'checkbox' ? el.checked : el.value.trim() !== ''; el.setAttribute('aria-invalid', String(!ok)); return !ok; });
-      if (bad.length) { say('err', 'Please complete the highlighted fields.'); bad[0].focus(); return; }
-      var to = tf.getAttribute('data-mail'), sub = encodeURIComponent('Testimony: ' + tf.elements.title.value.trim()), body = letter(), long = encodeURIComponent(body).length > 1700;
-      var open = function (b) { location.href = 'mailto:' + to + '?subject=' + sub + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n')); };
-      var tail = ' <b>It is not sent until you press Send there.</b> If no email app opens, press “Copy my text” and send it to ' + esc(to) + '.';
-      if (!long) { open(body); say('info', 'Your email app should now open with your testimony ready.' + tail); return; }
-      clip(body).then(function () { open('My testimony is copied. Paste it here:\n\n'); say('info', 'Your testimony is long, so we copied it. Paste it into the email that opens.' + tail); },
-        function () { say('info', 'Your testimony is too long to place in an email automatically. Please select and copy it, then send it to ' + esc(to) + '.'); });
-    });
     tf.querySelector('[data-tq-copy]').addEventListener('click', function () {
       if (!tf.elements.message.value.trim()) { say('err', 'Write your testimony first.'); tf.elements.message.focus(); return; }
       clip(letter()).then(function () { say('info', 'Copied. Paste it into an email to ' + esc(tf.getAttribute('data-mail')) + '. Nothing has been sent yet.'); }, function () { say('err', 'Your browser did not allow copying. Please select the text and copy it yourself.'); });
@@ -312,14 +302,14 @@
   }
 
   /* Events: an announced night leaves the list by itself once it has ended. */
-  [].forEach.call(d.querySelectorAll('.ex-rows [data-until]'), function (x) { if (Date.parse(x.getAttribute('data-until')) <= Date.now()) x.hidden = true; });
+  [].forEach.call(d.querySelectorAll('.ex-rows [data-until],.noticebar[data-until]'), function (x) { if (Date.parse(x.getAttribute('data-until')) <= Date.now()) x.hidden = true; });
 
   /* CMS hydration: when admin edits data/content.json on PHP hosting, dynamic regions refresh without a rebuild. */
   if (location.protocol !== 'file:' && d.querySelector('[data-cms]')) {
     fetch('data/content.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
       if (!c) return;
       var n = d.querySelector('[data-cms=notice]');
-      if (n) { if (c.notice && c.notice.show) n.innerHTML = '<a href="' + esc(c.notice.link) + '">' + esc(c.notice.text) + ' →</a>'; else n.remove(); }
+      if (n) { if (c.notice && c.notice.show && !c.notice.link) n.textContent = c.notice.text; else if (c.notice && c.notice.show) n.innerHTML = '<a href="' + esc(c.notice.link) + '">' + esc(c.notice.text) + ' →</a>'; else n.remove(); }
       if (c.testimonies) tqDraw(c.testimonies.items);
       var g = d.querySelector('[data-cms=giving]');
       if (g && c.giving && c.giving.verified && c.giving.mpesa_paybill) {

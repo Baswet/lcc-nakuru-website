@@ -52,7 +52,7 @@ function lcc_banner_state(array $b, ?DateTime $now = null): string {
     $from = lcc_when($b['show_from'] ?? ''); return $from && $from > $now ? 'scheduled' : 'published';
 }
 function lcc_banner_sort(array $a): array { usort($a, function ($x, $y) { return [empty($x['featured']) ? 1 : 0, $x['order'] ?? 99, $x['start']] <=> [empty($y['featured']) ? 1 : 0, $y['order'] ?? 99, $y['start']]; }); return $a; }
-function lcc_banner_public(array $b): array { return array_diff_key($b, array_flip(['created', 'updated', 'created_by', 'updated_by', 'status', 'artwork', 'show_from'])); }
+function lcc_banner_public(array $b): array { if (($b['info_url'] ?? '') === '' && is_file(LCC_ROOT . '/whats-on-' . $b['id'] . '.html')) { $b['info_url'] = 'whats-on-' . $b['id'] . '.html'; } return array_diff_key($b, array_flip(['created', 'updated', 'created_by', 'updated_by', 'status', 'artwork', 'show_from', 'programme', 'speakers', 'details', 'off_home'])); }
 function lcc_sermon_sort(array $a): array { $a = array_values($a); foreach ($a as $k => $v) { $a[$k]['_k'] = $k; } usort($a, function ($x, $y) { return [$y['date'] ?? '', $y['order'] ?? 0, $x['_k']] <=> [$x['date'] ?? '', $x['order'] ?? 0, $y['_k']]; }); return array_map(function ($v) { unset($v['_k']); return $v; }, $a); }
 
 /** A public feed. The browser asks each time and gets "304 not changed" until something is saved, starts or ends. */

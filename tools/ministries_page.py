@@ -101,7 +101,7 @@ def render(C, SO):
  <div class="ms-t"><p class="ms-lead">You do not have to wait until you are older for God to use you.</p>
  <p>Youth Ablaze is LCC’s youth ministry. Come with your questions about faith, friendship, school, work and calling, and find people your age who are asking them too. Their service is part of every Sunday at LCC.</p>
  <p class="ms-do"><a class="ms-ask" href="youth-ablaze.html">Step into Youth Ablaze&nbsp;{GO}</a><a class="ms-link" href="youth-ablaze.html#dynamites">Meet The Dynamites, ages 20 to 30</a></p></div>
- <dl><div><dt>When</dt><dd>Every Sunday, 1:00 pm – 2:30 pm</dd></div><div><dt>Where</dt><dd>LCC Youth Chapel, along Kariba Road</dd></div></dl></div>
+ <dl><div><dt>When</dt><dd>Every Sunday, 1:00 pm – 2:30 pm</dd></div><div><dt>Where</dt><dd>LCC Youth Chapel, along General Kariba Street</dd></div></dl></div>
 </section>
 
 <section class="ms-kids" id="kingdom-kids" data-ms>

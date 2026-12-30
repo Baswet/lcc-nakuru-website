@@ -9,7 +9,7 @@ $pw = trim((string)fgets(STDIN));
 if (DIRECTORY_SEPARATOR === '/') { system('stty echo'); }
 fwrite(STDOUT, "\n");
 if (strlen($pw) < 12) { fwrite(STDERR, "Password too short.\n"); exit(1); }
-$algo = defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT;
+$algo = PASSWORD_DEFAULT; // the kind every PHP version on the server can read
 $cfgFile = dirname(__DIR__) . '/private/config.php';
 $cfg = is_file($cfgFile) ? (require $cfgFile) : (require dirname(__DIR__) . '/private/config.sample.php');
 $cfg['admin_user'] = $user;

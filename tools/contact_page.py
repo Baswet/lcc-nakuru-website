@@ -18,12 +18,13 @@ MESSAGE = """<form class="form" id="message" action="api/submit.php" method="pos
   </form>"""
 PRAYER = """<form class="form" id="prayer" action="api/submit.php" method="post" data-form="prayer" novalidate>
    <h2>Ask us to pray</h2>
-   <p class="cq-note">Your request is private. It is never published on this website and is seen only by the LCC pastoral team.</p>
+   <p class="cq-note">Your request is private. It is never published. You choose who may read it.</p>
    <input type="hidden" name="type" value="prayer">
    <div class="field"><label for="p-name">Your name <span>(optional)</span></label><input id="p-name" name="name" autocomplete="name" maxlength="100"></div>
    <div class="field"><label for="p-reply">Email or phone <span>(optional, if you'd like a call back)</span></label><input id="p-reply" name="reply" maxlength="120"></div>
    <div class="field"><label for="p-msg">How can we pray for you?</label><textarea id="p-msg" name="message" required maxlength="3000"></textarea></div>
-   <div class="check"><input type="checkbox" id="p-ok" name="consent" value="1" required><label for="p-ok">I agree that the LCC pastoral team may read this request and contact me if I gave my details.</label></div>
+   <div class="field"><label for="p-share">Who may read it?</label><select id="p-share" name="share"><option value="pastors">Only the pastors</option><option value="team">The pastors and the prayer team</option></select></div>
+   <div class="check"><input type="checkbox" id="p-ok" name="consent" value="1" required><label for="p-ok">I agree that the people I chose may read this request and contact me if I gave my details.</label></div>
    <div class="hp" aria-hidden="true"><label for="p-web">Website</label><input id="p-web" name="website" tabindex="-1" autocomplete="off"></div>
    <button class="btn btn-clay" type="submit">Send prayer request</button>
    <div class="form-status" role="status" aria-live="polite"></div>

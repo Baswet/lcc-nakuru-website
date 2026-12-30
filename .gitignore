@@ -7,3 +7,7 @@ assets/uploads/*
 __pycache__/
 private/store-*.json
 private/store.lock
+private/mc.sqlite*
+private/originals/
+private/forms.json
+private/publish.lock

@@ -1,0 +1,2248 @@
+{
+  "_note": "Single source of truth for the LCC website. Edit via /admin (PHP hosting) or by hand, then run tools/build.py. Only publish verified facts.",
+  "site": {
+    "name": "Life Celebration Centre",
+    "short": "LCC Nakuru",
+    "org": "Deliverance Church International – Life Celebration Centre (LCC), Nakuru",
+    "url": "https://lcc.germaineinstitute.ac.ke/",
+    "vision": "Church of Choice Transforming Nations for Christ",
+    "vision_short": "Transforming Nations for Christ",
+    "mission": "To bring individuals to Christ, empower them for ministry to God, and commission them as ambassadors of His love in their community.",
+    "locale": "en_KE",
+    "values": [
+      "Hospitality",
+      "Integrity",
+      "Servanthood",
+      "Fellowship",
+      "Commitment",
+      "Excellence"
+    ],
+    "values_source": "https://cuttingedgeconference.co.ke/about/"
+  },
+  "contact": {
+    "phone": "0722 864 864",
+    "phone_intl": "+254722864864",
+    "email": "lccnakuru@yahoo.com",
+    "street": "General Kariba Street, Freehold",
+    "city": "Nakuru",
+    "postal": "P.O. Box 2758-20100, Nakuru",
+    "country": "KE",
+    "maps_query": "Deliverance Church Nakuru Kariba Street"
+  },
+  "social": {
+    "youtube": "https://www.youtube.com/@DeliveranceChurchLCC",
+    "youtube_live": "https://www.youtube.com/@DeliveranceChurchLCC/streams",
+    "facebook": "https://www.facebook.com/LifeCelebrationCentre",
+    "instagram": "https://www.instagram.com/lccnakuru/"
+  },
+  "services": {
+    "verified": true,
+    "times_note": "Times as published on the church's official Sunday Services posters (November 2026). Special services may differ, so check the Facebook page or call 0722 864 864.",
+    "items": [
+      {
+        "name": "First Service",
+        "day": "Sunday",
+        "time": "7:30 am – 9:00 am",
+        "status": "confirmed",
+        "detail": "The first service of the day, streamed live on YouTube every week.",
+        "watch": "https://www.youtube.com/watch?v=co-4DGlDzXQ",
+        "source": "Official LCC Sunday Services posters for 8 Nov 2026 and 15 Nov 2026 (facebook.com/LifeCelebrationCentre)"
+      },
+      {
+        "name": "Second Service",
+        "day": "Sunday",
+        "time": "10:00 am – 12:00 noon",
+        "status": "confirmed",
+        "detail": "The church gathers again mid-morning. Also streamed live every week.",
+        "watch": "https://www.youtube.com/watch?v=iHh3K3p36Y8",
+        "source": "Official LCC Sunday Services posters for 8 Nov 2026 and 15 Nov 2026 (facebook.com/LifeCelebrationCentre)"
+      },
+      {
+        "name": "Youth Ablaze",
+        "day": "Sunday",
+        "time": "1:00 pm – 2:30 pm",
+        "status": "confirmed",
+        "detail": "The Sunday service of LCC’s youth ministry: worship, the Bible and fellowship for young people.",
+        "link": "youth-ablaze.html",
+        "source": "Confirmed by the site owner, 29 December 2026: every Sunday, 1:00 pm to 2:30 pm"
+      },
+      {
+        "name": "Connection Time",
+        "day": "After service",
+        "time": "Times vary",
+        "status": "confirmed",
+        "detail": "Fellowship moments that bring the church family closer together.",
+        "source": "facebook.com/LifeCelebrationCentre (post: #connectiontime)"
+      },
+      {
+        "name": "Praise Express Service",
+        "day": "Periodic Sunday",
+        "time": "Dates announced",
+        "status": "confirmed",
+        "detail": "A full service of praise and worship, held every few months (most recently in October 2026).",
+        "watch": "https://www.youtube.com/watch?v=I-Zw0aavDF4",
+        "source": "https://www.youtube.com/@DeliveranceChurchLCC/streams"
+      },
+      {
+        "name": "Kesha (night of prayer)",
+        "day": "Every month",
+        "time": "Dates announced",
+        "status": "confirmed",
+        "detail": "A whole night of prayer and worship, once a month, and the Crossover on 31 December.",
+        "watch": "https://www.youtube.com/watch?v=dSnGjBfdnkI",
+        "source": "https://www.youtube.com/@DeliveranceChurchLCC/streams"
+      }
+    ]
+  },
+  "giving": {
+    "verified": true,
+    "mpesa_paybill": "882784",
+    "mpesa_account": "Tithes & Offering",
+    "second_paybill": "247247",
+    "second_account": "722722",
+    "cheque": "Deliverance Ministry Team",
+    "note": ""
+  },
+  "giving_child_of_destiny": {
+    "purpose": "The only approved payment channels for Child of Destiny (KCB payment notice, 29 December 2026). Never mix with general giving or We-Care.",
+    "mpesa_paybill": "522533",
+    "mpesa_account": "8041076",
+    "kcb_app": "*522#",
+    "vooma_app": "*844#"
+  },
+  "leadership": [
+    {
+      "name": "Rev. Elijah Mwangi",
+      "role": "Lead Pastor",
+      "bio": "Rev. Elijah Mwangi is the Lead Pastor at Life Celebration Centre of Deliverance Church International, Nakuru. With a deep passion for planting and strengthening churches, he has raised and equipped leaders locally and internationally through preaching, teaching and intentional discipleship.",
+      "verified": true,
+      "bio_more": "He holds a Master’s Degree in Theology from Beacon University College of Ministry (USA), a Master’s Degree in Urban and Regional Planning from the University of Nairobi, and a Bachelor’s Degree in Engineering from Egerton University. He is also an author whose writings focus on biblical truth, leadership development and the Great Commission. He is married to Mary Wambui Maina.",
+      "source": "https://cuttingedgeconference.co.ke/about/",
+      "portrait": "rev-elijah-mwangi"
+    }
+  ],
+  "ministries": [
+    {
+      "slug": "worship",
+      "name": "Praise & Worship",
+      "kind": "Worship",
+      "tag": "One Accord Ministers",
+      "text": "LCC’s worship ministers lead the church in praise every Sunday and at Praise Express services. Their recordings — from “Adonai” to “U Mwema” — are shared on our YouTube channel.",
+      "video": "2zIbRK7eDNw",
+      "activities": [
+        "Sunday worship",
+        "Praise Express Service",
+        "Worship recordings"
+      ],
+      "verified": true
+    },
+    {
+      "slug": "youth",
+      "name": "Youth & Students",
+      "kind": "Next generation",
+      "tag": "Youth Ablaze · InterVarsity Worship",
+      "text": "Youth Ablaze meets every Sunday from 1:00 pm to 2:30 pm, and InterVarsity Worship Experiences that bring university students together for worship and fellowship.",
+      "video": "fgq2wgHKiW8",
+      "activities": [
+        "Youth Ablaze, every Sunday 1:00 pm – 2:30 pm",
+        "InterVarsity Worship Experience"
+      ],
+      "verified": true
+    },
+    {
+      "slug": "prayer",
+      "name": "Prayer",
+      "kind": "Prayer",
+      "tag": "Kesha",
+      "text": "Nights of prayer and worship — including the annual Crossover Kesha — and private prayer support from the pastoral team.",
+      "video": "dSnGjBfdnkI",
+      "activities": [
+        "Kesha nights",
+        "Crossover Kesha (31 Dec)",
+        "Prayer requests"
+      ],
+      "verified": true
+    },
+    {
+      "slug": "leaders",
+      "name": "Leadership Development",
+      "kind": "Equipping",
+      "tag": "Leaders' Summit",
+      "text": "Leaders' Summits that equip, empower and inspire leaders to serve with excellence, wisdom and purpose.",
+      "video": "3DJ4vriLyvo",
+      "activities": [
+        "Leaders' Summit",
+        "Pastors' and Spouses Conference"
+      ],
+      "verified": true
+    },
+    {
+      "slug": "fellowship",
+      "name": "Fellowship",
+      "kind": "Community",
+      "tag": "Connection Time",
+      "text": "Moments beyond the service filled with love, laughter, fellowship and beautiful connections.",
+      "activities": [
+        "Connection time",
+        "Church celebrations"
+      ],
+      "verified": true
+    },
+    {
+      "slug": "conference",
+      "name": "Cutting Edge Conference",
+      "kind": "Conference",
+      "tag": "Every April",
+      "text": "Our annual conference to equip the saints for the work of the ministry.",
+      "link": "conference.html",
+      "verified": true
+    }
+  ],
+  "events": [
+    {
+      "slug": "prayer-fasting-week-2027",
+      "title": "Prayer and Fasting Week",
+      "start": "2027-01-04",
+      "end": "2027-01-08",
+      "place": "Deliverance Church LCC, General Kariba Street, Freehold, Nakuru",
+      "summary": "Commanding the year: the church begins 2027 with five days of prayer and fasting.",
+      "url": "events.html#calendar",
+      "featured": false,
+      "category": "Prayer",
+      "source": "2027 Calendar of Events, Deliverance Church"
+    },
+    {
+      "slug": "cutting-edge-2027",
+      "title": "Cutting Edge Conference 2027",
+      "start": "2027-03-30",
+      "end": "2027-04-04",
+      "place": "Deliverance Church LCC, General Kariba Street, Freehold, Nakuru",
+      "summary": "Theme: Commissioning for the Global Mission. With Rev. Elijah Mwangi (convener), Bishop Steve Kamau (USA), Bishop Darnell Williams (USA) and Rev. George Macharia (Kenya).",
+      "url": "conference.html",
+      "external": "https://cuttingedgeconference.co.ke/form/conference-delegates-registration-2027/",
+      "featured": true,
+      "category": "Conference",
+      "anchor": "John 4:35"
+    },
+    {
+      "slug": "thanksgiving-sunday-2026",
+      "title": "Thanksgiving Sunday",
+      "start": "2026-12-06",
+      "end": "2026-12-06",
+      "time": "9:00 am – 12:30 pm",
+      "place": "Deliverance Church Nakuru – LCC, General Kariba Street, Freehold",
+      "summary": "Thanksgiving Sunday with Rev. Elijah & Mary Maina (as named on the church's poster). “The LORD hath done great things for us; whereof we are glad.” — Psalms 126:3",
+      "url": "events.html",
+      "featured": false,
+      "category": "Special service",
+      "source": "Official LCC Thanksgiving Sunday poster (facebook.com/LifeCelebrationCentre)"
+    }
+  ],
+  "conference": {
+    "name": "Cutting Edge Conference 2027",
+    "dates": "30 March – 4 April 2027",
+    "theme": "Commissioning for the Global Mission",
+    "site": "https://cuttingedgeconference.co.ke/",
+    "register": "https://cuttingedgeconference.co.ke/form/conference-delegates-registration-2027/",
+    "volunteer": "https://cuttingedgeconference.co.ke/form/volunteer-inquiry-form-for-the-cutting-edge-conference-2027/",
+    "partner": "https://cuttingedgeconference.co.ke/form/partner-application-for-church-conference/",
+    "email": "inquiry@cuttingedgeconference.co.ke",
+    "phone": "+254 722 864 864",
+    "speakers": [
+      {
+        "name": "Rev. Elijah Mwangi",
+        "from": "Convener · Kenya"
+      },
+      {
+        "name": "Bishop Steve Kamau",
+        "from": "USA"
+      },
+      {
+        "name": "Bishop Darnell Williams",
+        "from": "USA"
+      },
+      {
+        "name": "Rev. George Macharia",
+        "from": "Kenya"
+      }
+    ],
+    "programme": [
+      {
+        "day": "Day 1 · Tuesday",
+        "time": "9:00am – 4:00pm",
+        "what": "Evangelism"
+      },
+      {
+        "day": "Days 2–5 · Wednesday – Saturday",
+        "time": "Session 1, 9:00 – 10:30am",
+        "what": "Teaching and preaching"
+      },
+      {
+        "day": "Day 6 · Sunday",
+        "time": "9:00am – 2:00pm",
+        "what": "Closing Sunday"
+      }
+    ],
+    "options": [
+      "Day delegate",
+      "Boarding delegate"
+    ],
+    "videos": [
+      "65xaXc3ghw8",
+      "ghcoCshX5V4",
+      "DGPS3RwhIGM"
+    ],
+    "anchor": "John 4:35",
+    "edition_note": "Held every April since 2018 (not held 2020–2022 due to COVID-19).",
+    "all_speakers": [
+      "Apostle Patrick Muriithi (Kenya)",
+      "Apostle Moses Kariuki (Kenya)",
+      "Apostle Jesse Karanja (Kenya)",
+      "Prophet Paul Mwaniki (Kenya)",
+      "Rev. George Macharia (Kenya)",
+      "Min. Njoki Munyi (Kenya)",
+      "Bishop Designate Alvin “Iz-Real” Motley (USA)",
+      "Bishop Dr. Townsend (USA)",
+      "Bishop Darnell Williams (USA)",
+      "Bishop Steve Kamau (USA)",
+      "Pastor Triss Horwood (UK)",
+      "Bishop Dr. Mark Kariuki (Kenya)",
+      "Bishop Isaakah Wawire (Kenya)"
+    ],
+    "start_iso": "2027-03-30T09:00:00+03:00",
+    "archive_2026": [
+      "GOjZxrPfljE",
+      "WV2eA46Ie68",
+      "wqtcWhcuyZ4",
+      "Ulq8Lgy2EEo",
+      "qAgs0VqDNuc",
+      "5uGdOfLn0gw",
+      "gyi3RTLNO-s",
+      "DG72JnhcCkM",
+      "628ibWuqK_s"
+    ]
+  },
+  "news": [
+    {
+      "slug": "55-trees",
+      "date": "2025-11",
+      "title": "55 Trees for 55 Years",
+      "summary": "Deliverance Church marked its anniversary by planting 55 trees, one for every year. Watch the celebration on YouTube.",
+      "video": "rGfE1rDVY2M"
+    },
+    {
+      "slug": "rejesha-live",
+      "date": "2025",
+      "title": "“Rejesha” — Njoki Munyi live at LCC",
+      "summary": "Gospel artist Njoki Munyi's live performance of “Rejesha” at LCC Nakuru, one of the most-watched videos on our channel.",
+      "video": "sX7Zg6QeATU"
+    },
+    {
+      "slug": "cutting-edge-2027-announced",
+      "date": "2026",
+      "title": "Cutting Edge Conference 2027 dates announced",
+      "summary": "The conference returns 30 March – 4 April 2027 under the theme “Commissioning for the Global Mission”. Registration is open on the official conference website.",
+      "link": "conference.html"
+    }
+  ],
+  "notice": {
+    "show": true,
+    "text": "Cutting Edge Conference 2027 · 30 Mar – 4 Apr · Registration open",
+    "link": "conference.html"
+  },
+  "videos": [
+    {
+      "id": "QAI5YFk3EUs",
+      "title": "Leave It Behind – The Triumph Is Ahead!",
+      "full_title": "Leave It Behind – The Triumph Is Ahead! | Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "27 Dec 2026",
+      "date": "2026-12-27",
+      "minutes": 147,
+      "featured": true,
+      "moment": 3
+    },
+    {
+      "id": "G42rnliv3qs",
+      "title": "Sunday Service with Rev. Elijah Mwangi",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "20 Dec 2026",
+      "date": "2026-12-20",
+      "minutes": 156,
+      "moment": 1
+    },
+    {
+      "id": "sz27eu5Ikhs",
+      "title": "Sunday Service with Rev. Elijah Mwangi · Second Service",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "13 Dec 2026",
+      "date": "2026-12-13",
+      "minutes": 144,
+      "moment": 1
+    },
+    {
+      "id": "xJFThJWE4Jo",
+      "title": "Sunday Service with Rev. Elijah Mwangi · First Service",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "13 Dec 2026",
+      "date": "2026-12-13",
+      "minutes": 100
+    },
+    {
+      "id": "6i60nu_Ilbo",
+      "title": "Thanksgiving Sunday 2026",
+      "full_title": "Thanksgiving sunday 2026",
+      "speaker": "",
+      "category": "service",
+      "published": "6 Dec 2026",
+      "date": "2026-12-06",
+      "minutes": 245,
+      "moment": 3
+    },
+    {
+      "id": "VGk3LhuTbck",
+      "title": "Sunday Service with Rev. Elijah Mwangi · Second Service",
+      "full_title": "Sunday Service with Rev. Elijah Mwangi | Second Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "29 Nov 2026",
+      "date": "2026-11-29",
+      "minutes": 152,
+      "moment": 2
+    },
+    {
+      "id": "VC1nkB3GVdI",
+      "title": "Sunday Service with Rev. Elijah Mwangi · First Service",
+      "full_title": "Sunday Service with Recv. Elijah Mwangi | First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "29 Nov 2026",
+      "date": "2026-11-29",
+      "minutes": 112
+    },
+    {
+      "id": "iHh3K3p36Y8",
+      "title": "Sunday Service · Second Service",
+      "full_title": "Sunday Service · Second Service",
+      "speaker": "",
+      "category": "service",
+      "published": "22 Nov 2026",
+      "date": "2026-11-22",
+      "minutes": 159,
+      "moment": 1
+    },
+    {
+      "id": "co-4DGlDzXQ",
+      "title": "Sunday Service · First Service",
+      "full_title": "Sunday Service · First Service",
+      "speaker": "",
+      "category": "service",
+      "published": "22 Nov 2026",
+      "date": "2026-11-22",
+      "minutes": 88
+    },
+    {
+      "id": "3DJ4vriLyvo",
+      "title": "Leaders' Summit · Session 3",
+      "full_title": "Leaders' Summit · Session 3",
+      "speaker": "Bishop Jimmy Kimani",
+      "category": "special",
+      "published": "21 Nov 2026",
+      "date": "2026-11-21",
+      "minutes": 90
+    },
+    {
+      "id": "E-mv4PqqOhY",
+      "title": "Leaders' Summit · Session 2",
+      "full_title": "Leaders' Summit · Session 2",
+      "speaker": "",
+      "category": "special",
+      "published": "21 Nov 2026",
+      "date": "2026-11-21",
+      "minutes": 25
+    },
+    {
+      "id": "acHsLMhjjHU",
+      "title": "The Secret of Sustainable Prosperity · Second Service",
+      "full_title": "The Secret of Sustainable Prosperity · Second Service",
+      "speaker": "",
+      "category": "service",
+      "published": "15 Nov 2026",
+      "date": "2026-11-15",
+      "minutes": 148,
+      "moment": 2
+    },
+    {
+      "id": "aXyp3cKPtCA",
+      "title": "The Secret of Sustainable Prosperity · First Service",
+      "full_title": "The Secret of Sustainable Prosperity · First Service",
+      "speaker": "",
+      "category": "service",
+      "published": "15 Nov 2026",
+      "date": "2026-11-15",
+      "minutes": 102
+    },
+    {
+      "id": "bN0jxYMPqn4",
+      "title": "Sunday Service · Second Service",
+      "full_title": "Sunday Service · Second Service",
+      "speaker": "",
+      "category": "service",
+      "published": "8 Nov 2026",
+      "date": "2026-11-08",
+      "minutes": 146,
+      "moment": 2
+    },
+    {
+      "id": "1CLkl02BWuc",
+      "title": "Sunday Service · First Service",
+      "full_title": "Sunday Service · First Service",
+      "speaker": "",
+      "category": "service",
+      "published": "8 Nov 2026",
+      "date": "2026-11-08",
+      "minutes": 107
+    },
+    {
+      "id": "I-Zw0aavDF4",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "25 Oct 2026",
+      "date": "2026-10-25",
+      "minutes": 183
+    },
+    {
+      "id": "ObF54lSqEnA",
+      "title": "Overcoming Spiritual Weariness · First Service",
+      "full_title": "Overcoming Spiritual Weariness · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "4 Oct 2026",
+      "date": "2026-10-04",
+      "minutes": 102,
+      "moment": 2
+    },
+    {
+      "id": "ajtVtIPGHdQ",
+      "title": "Understanding the Nature of God's Word · First Service",
+      "full_title": "Understanding the Nature of God's Word · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "30 Aug 2026",
+      "date": "2026-08-30",
+      "minutes": 87,
+      "moment": 3
+    },
+    {
+      "id": "gZ1vW5RiIjw",
+      "title": "The True Disciple · First Service",
+      "full_title": "The True Disciple · First Service",
+      "speaker": "Rev. Gabriel Ngugi",
+      "category": "service",
+      "published": "23 Aug 2026",
+      "date": "2026-08-23",
+      "minutes": 98,
+      "moment": 3
+    },
+    {
+      "id": "adrrFrOKE90",
+      "title": "Challenging your Mountain · First Service",
+      "full_title": "Challenging your Mountain · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "16 Aug 2026",
+      "date": "2026-08-16",
+      "minutes": 90,
+      "moment": 3
+    },
+    {
+      "id": "xYOvwzOSPeE",
+      "title": "The Assignment after the Miracles · First Service",
+      "full_title": "The Assignment after the Miracles · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "9 Aug 2026",
+      "date": "2026-08-09",
+      "minutes": 96,
+      "moment": 3
+    },
+    {
+      "id": "HOfFQw-D36g",
+      "title": "Who are you in the Multitude? · First Service",
+      "full_title": "Who are you in the Multitude? · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "2 Aug 2026",
+      "date": "2026-08-02",
+      "minutes": 100
+    },
+    {
+      "id": "dDq2cVR3hFA",
+      "title": "The Baptism of Compassion · First Service",
+      "full_title": "The Baptism of Compassion · First Service",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "service",
+      "published": "26 Jul 2026",
+      "date": "2026-07-26",
+      "minutes": 100
+    },
+    {
+      "id": "vttJO-PLggk",
+      "title": "The River of God",
+      "full_title": "The River of God | Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "24 Jul 2026",
+      "date": "2026-07-24",
+      "minutes": 40
+    },
+    {
+      "id": "s1Dg15B0b40",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "19 Jul 2026",
+      "date": "2026-07-19",
+      "minutes": 220
+    },
+    {
+      "id": "Qey-QWMEqL0",
+      "title": "Pastors' and Spouses Conference · Day 4",
+      "full_title": "Pastors' and Spouses Conference · Day 4",
+      "speaker": "",
+      "category": "special",
+      "published": "25 Jun 2026",
+      "date": "2026-06-25",
+      "minutes": 243
+    },
+    {
+      "id": "2zIbRK7eDNw",
+      "title": "Adonai by VVC Tanzania Ft Herman Mchome | Cover by One Accord Ministers",
+      "full_title": "Adonai by VVC Tanzania Ft Herman Mchome | Cover by One Accord Ministers",
+      "speaker": "One Accord Ministers",
+      "category": "worship",
+      "published": "19 May 2026",
+      "date": "2026-05-19",
+      "minutes": 11
+    },
+    {
+      "id": "qOhe1RXXToc",
+      "title": "U Mwema by Jane Aller | Cover by One Accord Ministers",
+      "full_title": "U Mwema by Jane Aller | Cover by One Accord Ministers",
+      "speaker": "One Accord Ministers",
+      "category": "worship",
+      "published": "18 May 2026",
+      "date": "2026-05-18",
+      "minutes": 11
+    },
+    {
+      "id": "dg01jGVFoII",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "17 May 2026",
+      "date": "2026-05-17",
+      "minutes": 195
+    },
+    {
+      "id": "GOjZxrPfljE",
+      "title": "Cutting Edge Conference 2026 · Day 6 Sunday Service",
+      "full_title": "Cutting Edge Conference 2026 · Day 6 Sunday Service",
+      "speaker": "",
+      "category": "conference",
+      "published": "12 Apr 2026",
+      "date": "2026-04-12",
+      "minutes": 324
+    },
+    {
+      "id": "WV2eA46Ie68",
+      "title": "Cutting Edge Conference 2026 · Day 5 Session 3",
+      "full_title": "Cutting Edge Conference 2026 · Day 5 Session 3",
+      "speaker": "",
+      "category": "conference",
+      "published": "11 Apr 2026",
+      "date": "2026-04-11",
+      "minutes": 188
+    },
+    {
+      "id": "wqtcWhcuyZ4",
+      "title": "Cutting Edge Conference 2026 · Day 5 Session 1",
+      "full_title": "Cutting Edge Conference 2026 · Day 5 Session 1",
+      "speaker": "",
+      "category": "conference",
+      "published": "11 Apr 2026",
+      "date": "2026-04-11",
+      "minutes": 257
+    },
+    {
+      "id": "Ulq8Lgy2EEo",
+      "title": "Cutting Edge Conference 2026 · Day 4 Session 4",
+      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 4",
+      "speaker": "",
+      "category": "conference",
+      "published": "10 Apr 2026",
+      "date": "2026-04-10",
+      "minutes": 172
+    },
+    {
+      "id": "qAgs0VqDNuc",
+      "title": "Cutting Edge Conference 2026 · Day 4 Session 3",
+      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 3",
+      "speaker": "",
+      "category": "conference",
+      "published": "10 Apr 2026",
+      "date": "2026-04-10",
+      "minutes": 151
+    },
+    {
+      "id": "5uGdOfLn0gw",
+      "title": "Cutting Edge Conference 2026 · Day 4 Session 2",
+      "full_title": "Cutting Edge Conference 2026 · Day 4 Session 2",
+      "speaker": "",
+      "category": "conference",
+      "published": "10 Apr 2026",
+      "date": "2026-04-10",
+      "minutes": 117
+    },
+    {
+      "id": "gyi3RTLNO-s",
+      "title": "Cutting Edge Conference 2026 · Day 3 Session 3",
+      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 3",
+      "speaker": "",
+      "category": "conference",
+      "published": "9 Apr 2026",
+      "date": "2026-04-09",
+      "minutes": 308
+    },
+    {
+      "id": "DG72JnhcCkM",
+      "title": "Cutting Edge Conference 2026 · Day 3 Session 2",
+      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 2",
+      "speaker": "",
+      "category": "conference",
+      "published": "9 Apr 2026",
+      "date": "2026-04-09",
+      "minutes": 143
+    },
+    {
+      "id": "628ibWuqK_s",
+      "title": "Cutting Edge Conference 2026 · Day 3 Session 1",
+      "full_title": "Cutting Edge Conference 2026 · Day 3 Session 1",
+      "speaker": "",
+      "category": "conference",
+      "published": "9 Apr 2026",
+      "date": "2026-04-09",
+      "minutes": 103
+    },
+    {
+      "id": "CabTVey6QQg",
+      "title": "Praise Express Service",
+      "full_title": "Praise Express Service",
+      "speaker": "",
+      "category": "praise",
+      "published": "15 Mar 2026",
+      "date": "2026-03-15",
+      "minutes": 216
+    },
+    {
+      "id": "3OSTueEP-Gw",
+      "title": "Sijaona kama wewe by Patrick Kubuya || Cover by One Accord Ministers",
+      "full_title": "Sijaona kama wewe by Patrick Kubuya || Cover by One Accord Ministers",
+      "speaker": "One Accord Ministers",
+      "category": "worship",
+      "published": "2 Mar 2026",
+      "date": "2026-03-02",
+      "minutes": 5
+    },
+    {
+      "id": "cccPkZoCXbo",
+      "title": "Worthy is the lamb- Cover by One Accord Ministers",
+      "full_title": "Worthy is the lamb- Cover by One Accord Ministers",
+      "speaker": "One Accord Ministers",
+      "category": "worship",
+      "published": "16 Feb 2026",
+      "date": "2026-02-16",
+      "minutes": 6
+    },
+    {
+      "id": "vOY1KQTa7A0",
+      "title": "Embracing the Call, Advancing the Mission",
+      "full_title": "Embracing the Call, Advancing the Mission || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "20 Jan 2026",
+      "date": "2026-01-20",
+      "minutes": 39
+    },
+    {
+      "id": "tgqyS7zYU_c",
+      "title": "Prisoner of Hope by a Better a Covenant",
+      "full_title": "Prisoner of Hope by a Better a Covenant",
+      "speaker": "",
+      "category": "worship",
+      "published": "13 Jan 2026",
+      "date": "2026-01-13",
+      "minutes": 43
+    },
+    {
+      "id": "oUJJW5hbbJo",
+      "title": "Holy Forever by Jenn Johnson | Cover by Shalom",
+      "full_title": "Holy Forever by Jenn Johnson | Cover by Shalom",
+      "speaker": "Shalom",
+      "category": "worship",
+      "published": "12 Jan 2026",
+      "date": "2026-01-12",
+      "minutes": 16
+    },
+    {
+      "id": "dSnGjBfdnkI",
+      "title": "Crossover Kesha 2025–2026",
+      "full_title": "Crossover Kesha 2025–2026",
+      "speaker": "",
+      "category": "special",
+      "published": "31 Dec 2025",
+      "date": "2025-12-31",
+      "minutes": 465
+    },
+    {
+      "id": "rGfE1rDVY2M",
+      "title": "55 Trees for 55 Years! | Deliverance Church Anniversary Celebration",
+      "full_title": "55 Trees for 55 Years! | Deliverance Church Anniversary Celebration",
+      "speaker": "",
+      "category": "story",
+      "published": "24 Nov 2025",
+      "date": "2025-11-24",
+      "minutes": 7
+    },
+    {
+      "id": "fgq2wgHKiW8",
+      "title": "InterVarsity Worship Experience 2025 · Season 2",
+      "full_title": "InterVarsity Worship Experience 2025 · Season 2",
+      "speaker": "",
+      "category": "special",
+      "published": "24 Oct 2025",
+      "date": "2025-10-24",
+      "minutes": 499
+    },
+    {
+      "id": "TuJcg0iC5sQ",
+      "title": "The Help of God",
+      "full_title": "The Help of God || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "29 Sep 2025",
+      "date": "2025-09-29",
+      "minutes": 29
+    },
+    {
+      "id": "ZvREFuip7hA",
+      "title": "The Pathway to your Destiny Helpers",
+      "full_title": "The Pathway to your Destiny Helpers || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "28 Jul 2025",
+      "date": "2025-07-28",
+      "minutes": 60
+    },
+    {
+      "id": "AitUH2CcbnE",
+      "title": "Do not Be Drunk with Wine!",
+      "full_title": "Do not Be Drunk with Wine! Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "25 Jul 2025",
+      "date": "2025-07-25",
+      "minutes": 35
+    },
+    {
+      "id": "eE_rz1OSs_s",
+      "title": "Do Not Despise your Birthright",
+      "full_title": "Do Not Despise your Birthright | Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "24 Jul 2025",
+      "date": "2025-07-24",
+      "minutes": 29
+    },
+    {
+      "id": "ltp300rJmnM",
+      "title": "Enough is Enough!",
+      "full_title": "Enough is Enough! Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "24 Jul 2025",
+      "date": "2025-07-24",
+      "minutes": 33
+    },
+    {
+      "id": "sX7Zg6QeATU",
+      "title": "REJESHA - Njoki Munyi | Live Performance at LCC- Nakuru",
+      "full_title": "REJESHA - Njoki Munyi | Live Performance at LCC- Nakuru",
+      "speaker": "Njoki Munyi",
+      "category": "worship",
+      "published": "1 Jul 2025",
+      "date": "2025-07-01",
+      "minutes": 21
+    },
+    {
+      "id": "DGPS3RwhIGM",
+      "title": "Being on the Cutting Edge Part 2",
+      "full_title": "Being on the Cutting Edge Part 2 Pastor George Macharia",
+      "speaker": "Pastor George Macharia",
+      "category": "conference",
+      "published": "17 Sep 2024",
+      "date": "2024-09-17",
+      "minutes": 54
+    },
+    {
+      "id": "ghcoCshX5V4",
+      "title": "Being on the Cutting Edge | Part 1",
+      "full_title": "Being on the Cutting Edge | Part 1 | Pastor George Macharia",
+      "speaker": "Pastor George Macharia",
+      "category": "conference",
+      "published": "28 Aug 2024",
+      "date": "2024-08-28",
+      "minutes": 43
+    },
+    {
+      "id": "65xaXc3ghw8",
+      "title": "Cutting Edge Conference 2024 | Opening Session",
+      "full_title": "Cutting Edge Conference 2024 | Opening Session | Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "conference",
+      "published": "11 Jul 2024",
+      "date": "2024-07-11",
+      "minutes": 38
+    },
+    {
+      "id": "1f_BBA3b684",
+      "title": "God's Love",
+      "full_title": "God's Love | Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "25 Apr 2024",
+      "date": "2024-04-25",
+      "minutes": 32
+    },
+    {
+      "id": "BDFK7m58EBA",
+      "title": "The Christ Who Took Our Place and Shared His Place",
+      "full_title": "The Christ Who Took Our Place and Shared His Place | Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "15 Feb 2024",
+      "date": "2024-02-15",
+      "minutes": 47
+    },
+    {
+      "id": "XlCoUxsN6Dg",
+      "title": "Strengthened to Conquer",
+      "full_title": "Strengthened to Conquer with Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "14 Feb 2024",
+      "date": "2024-02-14",
+      "minutes": 38
+    },
+    {
+      "id": "6ZqHtyQV9pA",
+      "title": "Faith to Action",
+      "full_title": "Faith to Action || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "16 Jan 2024",
+      "date": "2024-01-16",
+      "minutes": 28
+    },
+    {
+      "id": "TkoVW73yBrg",
+      "title": "Reasons for Everything",
+      "full_title": "Reasons for Everything | Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "11 Jan 2024",
+      "date": "2024-01-11",
+      "minutes": 28
+    },
+    {
+      "id": "-JAiC8nYsDA",
+      "title": "The God of Miracles, Signs & Wonders",
+      "full_title": "The God of Miracles, Signs & Wonders || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "15 Sep 2023",
+      "date": "2023-09-15",
+      "minutes": 75
+    },
+    {
+      "id": "UuLhgFCbiQM",
+      "title": "Times of Being at the Crossroad",
+      "full_title": "Times of Being at the Crossroad || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "21 Aug 2023",
+      "date": "2023-08-21",
+      "minutes": 32
+    },
+    {
+      "id": "OBXrRvD6cVk",
+      "title": "Overcoming the Spirit of Fear",
+      "full_title": "Overcoming the Spirit of Fear || Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "20 Aug 2023",
+      "date": "2023-08-20",
+      "minutes": 38
+    },
+    {
+      "id": "vBVXP3gDoG4",
+      "title": "Come to Me All that Labor",
+      "full_title": "Come to Me All that Labor || Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "16 Aug 2023",
+      "date": "2023-08-16",
+      "minutes": 2
+    },
+    {
+      "id": "VwAcz4RNStg",
+      "title": "The God of Increase",
+      "full_title": "The God of Increase || Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "15 Aug 2023",
+      "date": "2023-08-15",
+      "minutes": 19
+    },
+    {
+      "id": "Bm5xRJfGcLo",
+      "title": "Do not Settle for a Life Without Favor",
+      "full_title": "Do not Settle for a Life Without Favor || Rev Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "8 Aug 2023",
+      "date": "2023-08-08",
+      "minutes": 47
+    },
+    {
+      "id": "am7hxyJ8Ahc",
+      "title": "Know your Grace",
+      "full_title": "Know your Grace || Pastor Gabriel Ngugi",
+      "speaker": "Pastor Gabriel Ngugi",
+      "category": "sermon",
+      "published": "14 Jul 2023",
+      "date": "2023-07-14",
+      "minutes": 9
+    },
+    {
+      "id": "20Fv5KWwnww",
+      "title": "Rehema Simfukwe – Neema Yako - Cover by One Accord Ministers",
+      "full_title": "Rehema Simfukwe – Neema Yako - Cover by One Accord Ministers",
+      "speaker": "One Accord Ministers",
+      "category": "worship",
+      "published": "17 May 2023",
+      "date": "2023-05-17",
+      "minutes": 9
+    },
+    {
+      "id": "E5UT3fJ7N5M",
+      "title": "Crossing Over Gilgal a Place of Circumcisions",
+      "full_title": "Crossing Over Gilgal a Place of Circumcisions Bruce Oliver",
+      "speaker": "Bruce Oliver",
+      "category": "sermon",
+      "published": "10 May 2023",
+      "date": "2023-05-10",
+      "minutes": 6
+    },
+    {
+      "id": "VKZc-8WNaCA",
+      "title": "Walking in the Light",
+      "full_title": "Walking in the Light- Bishop Todd TownSend",
+      "speaker": "Bishop Todd TownSend",
+      "category": "sermon",
+      "published": "9 May 2023",
+      "date": "2023-05-09",
+      "minutes": 33
+    },
+    {
+      "id": "SmBnQ3R7WYE",
+      "title": "Three Dimensions of Mercy",
+      "full_title": "Three Dimensions of Mercy || Rev. Elijah Mwangi",
+      "speaker": "Rev. Elijah Mwangi",
+      "category": "sermon",
+      "published": "3 May 2023",
+      "date": "2023-05-03",
+      "minutes": 7
+    }
+  ],
+  "sources": {
+    "vision": "LCC Information Brochure, page 1 (received 29 Dec 2026)",
+    "mission": "LCC Information Brochure, page 1 (received 29 Dec 2026)",
+    "values": "https://cuttingedgeconference.co.ke/about/",
+    "pastor_bio": "https://cuttingedgeconference.co.ke/about/",
+    "conference": "https://cuttingedgeconference.co.ke/",
+    "services": "https://www.youtube.com/@DeliveranceChurchLCC/streams",
+    "address": "facebook.com/LifeCelebrationCentre (About)",
+    "phone": "Facebook About; cuttingedgeconference.co.ke"
+  },
+  "about": {
+    "intro": "We are the Life Celebration family: a place of growth, care and transformation on General Kariba Street in Freehold, Nakuru. Led by Rev. Elijah Mwangi, LCC gathers every Sunday for three services, streams its worship online, and hosts the annual Cutting Edge Conference for believers from Nakuru and beyond.",
+    "family": "Beyond the Sunday service, LCC makes room for connection time — moments of fellowship, laughter and friendship that turn a congregation into a family.",
+    "timeline": [
+      {
+        "year": "2018",
+        "title": "Cutting Edge Conference begins",
+        "text": "LCC hosts the first Cutting Edge Conference, built on Ephesians 4:12: “equipping the saints for the work of the ministry.”",
+        "source": "https://cuttingedgeconference.co.ke/about/"
+      },
+      {
+        "year": "2020 – 2022",
+        "title": "A pause, not an end",
+        "text": "The conference was not held for three years because of COVID-19 restrictions on gatherings.",
+        "source": "https://cuttingedgeconference.co.ke/about/"
+      },
+      {
+        "year": "2024",
+        "title": "Cutting Edge Conference 2024",
+        "text": "Rev. Elijah Mwangi opens the conference; sessions are streamed on the LCC YouTube channel.",
+        "source": "https://www.youtube.com/watch?v=65xaXc3ghw8"
+      },
+      {
+        "year": "2025",
+        "title": "InterVarsity Worship Experience",
+        "text": "University students gather at LCC for nights of worship and fellowship.",
+        "source": "https://www.youtube.com/watch?v=fgq2wgHKiW8 ; Nation (local.nation.co.ke)"
+      },
+      {
+        "year": "31 Dec 2025",
+        "title": "Crossover Kesha",
+        "text": "The church crosses into 2026 together in an all-night service of worship and prayer.",
+        "source": "https://www.youtube.com/watch?v=dSnGjBfdnkI"
+      },
+      {
+        "year": "April 2026",
+        "title": "6th Cutting Edge Conference",
+        "text": "Six days of evangelism, teaching and preaching — the sixth edition since 2018.",
+        "source": "https://cuttingedgeconference.co.ke/about/"
+      },
+      {
+        "year": "November 2026",
+        "title": "Leaders' Summit",
+        "text": "Leaders gather to be equipped and inspired, with guest speaker Bishop Jimmy Kimani.",
+        "source": "https://www.youtube.com/@DeliveranceChurchLCC/streams"
+      },
+      {
+        "year": "30 Mar – 4 Apr 2027",
+        "title": "Cutting Edge Conference 2027",
+        "text": "“Commissioning for the Global Mission” — anchor scripture John 4:35.",
+        "source": "https://cuttingedgeconference.co.ke/"
+      }
+    ]
+  },
+  "pulpit": [
+    {
+      "name": "Rev. Elijah Mwangi",
+      "note": "Lead Pastor"
+    },
+    {
+      "name": "Rev. Gabriel Ngugi",
+      "note": "Associate Pastor, small groups"
+    },
+    {
+      "name": "Rev. George Macharia",
+      "note": "Cutting Edge Conference speaker"
+    },
+    {
+      "name": "Bishop Jimmy Kimani",
+      "note": "Guest speaker, Leaders' Summit 2026"
+    }
+  ],
+  "ministries_note": "Children's, teens', women's and men's ministries will be listed here once the church office confirms the details. Until then, ask the welcome team on Sunday or contact the church office.",
+  "past_events": [
+    {
+      "title": "Leaders' Summit 2026",
+      "when": "November 2026",
+      "category": "Leadership",
+      "summary": "Guest speaker Bishop Jimmy Kimani. A day of vision, purpose, growth and divine alignment.",
+      "video": "3DJ4vriLyvo"
+    },
+    {
+      "title": "Praise Express Service",
+      "when": "October 2026",
+      "category": "Worship",
+      "summary": "A full service of praise and worship at LCC.",
+      "video": "I-Zw0aavDF4"
+    },
+    {
+      "title": "Pastors' and Spouses Conference",
+      "when": "June 2026",
+      "category": "Leadership",
+      "summary": "Four days of sessions for pastors and their spouses, streamed on the LCC channel.",
+      "video": "Qey-QWMEqL0"
+    },
+    {
+      "title": "Cutting Edge Conference 2026",
+      "when": "April 2026",
+      "category": "Conference",
+      "summary": "The sixth edition of LCC’s annual conference — six days of evangelism, teaching and preaching.",
+      "video": "GOjZxrPfljE"
+    },
+    {
+      "title": "Crossover Kesha 2025–2026",
+      "when": "31 December 2025",
+      "category": "Prayer",
+      "summary": "The church crossed into the new year in worship and prayer.",
+      "video": "dSnGjBfdnkI"
+    },
+    {
+      "title": "InterVarsity Worship Experience 2025",
+      "when": "2025",
+      "category": "Youth",
+      "summary": "University students gathered for a night of worship and fellowship.",
+      "video": "fgq2wgHKiW8"
+    },
+    {
+      "title": "Cutting Edge Conference 2024",
+      "when": "2024",
+      "category": "Conference",
+      "summary": "Opening session with Rev. Elijah Mwangi.",
+      "video": "65xaXc3ghw8"
+    }
+  ],
+  "photos": [
+    {
+      "slot": "about-hero-1",
+      "fb": "1430313902585288",
+      "desc": "Praise Express Service: joyful worship",
+      "approved": true,
+      "src": "assets/photos/praise-express-worshipper-938.jpg",
+      "fallback_video": "I-Zw0aavDF4",
+      "frame": 1,
+      "slug": "praise-express-worshipper"
+    },
+    {
+      "slot": "about-hero-2",
+      "fb": "1430314335918578",
+      "desc": "The worship team beneath the cross",
+      "approved": true,
+      "src": "assets/photos/worship-team-cross-1280.jpg",
+      "fallback_video": "GOjZxrPfljE",
+      "frame": 2,
+      "slug": "worship-team-cross"
+    },
+    {
+      "slot": "about-hero-3",
+      "fb": "1436970718586273",
+      "desc": "The LCC courtyard after service",
+      "approved": true,
+      "src": "assets/photos/conquerors-entrance-1280.jpg",
+      "fallback_video": "iHh3K3p36Y8",
+      "frame": 2,
+      "slug": "conquerors-entrance"
+    },
+    {
+      "slot": "about-hero-4",
+      "fb": "1377404094542936",
+      "desc": "A fellowship day on the field",
+      "approved": true,
+      "src": "assets/photos/fellowship-circle-1280.jpg",
+      "fallback_video": "dSnGjBfdnkI",
+      "frame": 2,
+      "slug": "fellowship-circle"
+    },
+    {
+      "slot": "about-hero-5",
+      "fb": "1376606151289397",
+      "desc": "Baptism at LCC",
+      "approved": true,
+      "src": "assets/photos/baptism-1280.jpg",
+      "fallback_video": "co-4DGlDzXQ",
+      "frame": 2,
+      "slug": "baptism"
+    },
+    {
+      "slot": "story-a",
+      "fb": "1430140825935929",
+      "desc": "Members leaving the sanctuary after a Sunday service",
+      "approved": true,
+      "src": "assets/photos/courtyard-after-service-1280.jpg",
+      "fallback_video": "GOjZxrPfljE",
+      "frame": 2,
+      "slug": "courtyard-after-service"
+    },
+    {
+      "slot": "story-b",
+      "fb": "1458372736446071",
+      "desc": "Two members greet each other in the courtyard",
+      "approved": true,
+      "src": "assets/photos/courtyard-greeting-1280.jpg",
+      "fallback_video": "I-Zw0aavDF4",
+      "frame": 2,
+      "slug": "courtyard-greeting"
+    }
+  ],
+  "photos_note": "Photo slots used on the About page. Each shows a church-approved photograph; upload a replacement in the admin, tick Approved, then rebuild.",
+  "library": [
+    {
+      "slug": "praise-express-worshipper",
+      "src": "assets/photos/praise-express-worshipper",
+      "sizes": [
+        640,
+        938
+      ],
+      "w": 938,
+      "h": 1173,
+      "approved": true,
+      "cat": "worship",
+      "alt": "A young man lifts his arms in joyful worship during a Praise Express Service at LCC",
+      "short": "Praise Express Service",
+      "fbid": "1430313902585288",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1430313902585288",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "worship-team-cross",
+      "src": "assets/photos/worship-team-cross",
+      "sizes": [
+        640,
+        1280,
+        1920
+      ],
+      "w": 1921,
+      "h": 1201,
+      "approved": true,
+      "cat": "team",
+      "alt": "The worship team sings and dances on the LCC stage beneath the cross",
+      "short": "Worship team · Praise Express",
+      "fbid": "1430314335918578",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1430314335918578",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "worship-open-hands",
+      "src": "assets/photos/worship-open-hands",
+      "sizes": [
+        640,
+        938
+      ],
+      "w": 938,
+      "h": 1173,
+      "approved": true,
+      "cat": "worship",
+      "alt": "A woman worships with eyes closed and hands open during Praise Express",
+      "short": "Praise Express Service",
+      "fbid": "1430314235918588",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1430314235918588",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "worship-gold",
+      "src": "assets/photos/worship-gold",
+      "sizes": [
+        640,
+        938
+      ],
+      "w": 938,
+      "h": 1173,
+      "approved": true,
+      "cat": "worship",
+      "alt": "A woman in gold sings in worship during Praise Express",
+      "short": "Praise Express Service",
+      "fbid": "1430314389251906",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1430314389251906",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "conquerors-entrance",
+      "src": "assets/photos/conquerors-entrance",
+      "sizes": [
+        640,
+        1280,
+        1920
+      ],
+      "w": 2048,
+      "h": 1365,
+      "approved": true,
+      "cat": "church",
+      "alt": "The LCC courtyard fills after service beside the sanctuary's Conquerors Entrance",
+      "short": "After the service · LCC courtyard",
+      "fbid": "1436970718586273",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1436970718586273",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "courtyard-after-service",
+      "src": "assets/photos/courtyard-after-service",
+      "sizes": [
+        640,
+        1280,
+        1920
+      ],
+      "w": 2048,
+      "h": 1365,
+      "approved": true,
+      "cat": "church",
+      "alt": "Members stream out of the sanctuary into the courtyard after a Sunday service",
+      "short": "Sunday at LCC",
+      "fbid": "1430140825935929",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1430140825935929",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "fellowship-circle",
+      "src": "assets/photos/fellowship-circle",
+      "sizes": [
+        640,
+        1280,
+        1920
+      ],
+      "w": 2048,
+      "h": 1365,
+      "approved": true,
+      "cat": "fellowship",
+      "alt": "Members join hands in a large circle on the grass during a fellowship day",
+      "short": "Fellowship day",
+      "fbid": "1377404094542936",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1377404094542936",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "courtyard-greeting",
+      "src": "assets/photos/courtyard-greeting",
+      "sizes": [
+        640,
+        1280,
+        1920
+      ],
+      "w": 2048,
+      "h": 1365,
+      "approved": true,
+      "cat": "fellowship",
+      "alt": "Two women greet each other warmly in the LCC courtyard",
+      "short": "Life together",
+      "fbid": "1458372736446071",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1458372736446071",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "handshake-welcome",
+      "src": "assets/photos/handshake-welcome",
+      "sizes": [
+        640,
+        1280,
+        1920
+      ],
+      "w": 2048,
+      "h": 1365,
+      "approved": true,
+      "cat": "fellowship",
+      "alt": "A church member is welcomed with a handshake outside the sanctuary",
+      "short": "Welcome",
+      "fbid": "1458372976446047",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1458372976446047",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "baptism",
+      "src": "assets/photos/baptism",
+      "sizes": [
+        640,
+        1280,
+        1600
+      ],
+      "w": 1600,
+      "h": 1066,
+      "approved": true,
+      "cat": "baptism",
+      "alt": "Two ministers baptise a believer in the baptism pool at LCC",
+      "short": "Baptism",
+      "fbid": "1376606151289397",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1376606151289397",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "outreach-stage",
+      "src": "assets/photos/outreach-stage",
+      "sizes": [
+        640,
+        1280,
+        1600
+      ],
+      "w": 1600,
+      "h": 1066,
+      "approved": true,
+      "cat": "outreach",
+      "alt": "Ministers and singers lead worship from the Life Celebration Centre mobile stage",
+      "short": "Outreach · LCC mobile stage",
+      "fbid": "1375730991376913",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1375730991376913",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "youth-group",
+      "src": "assets/photos/youth-group",
+      "sizes": [
+        640,
+        1280,
+        1833
+      ],
+      "w": 1833,
+      "h": 1146,
+      "approved": true,
+      "cat": "youth",
+      "alt": "A group of LCC young adults stand together outside the church",
+      "short": "LCC youth",
+      "fbid": "1430318442584834",
+      "source": "LCC official Facebook page",
+      "source_url": "https://www.facebook.com/photo/?fbid=1430318442584834",
+      "status": "Approved for the website by the church (26 Nov 2026)"
+    },
+    {
+      "slug": "rev-elijah-mwangi",
+      "src": "assets/photos/rev-elijah-mwangi",
+      "sizes": [
+        480,
+        600
+      ],
+      "w": 690,
+      "h": 690,
+      "approved": true,
+      "cat": "leadership",
+      "alt": "Rev. Elijah Mwangi, Lead Pastor of LCC",
+      "short": "Rev. Elijah Mwangi",
+      "fbid": "1443574871259191",
+      "source": "Official LCC poster captioned “Rev. Elijah Mwangi” (Youth Ablaze, 8 Nov 2026); same portrait on the Sunday Services poster tagged to his profile",
+      "source_url": "https://www.facebook.com/photo/?fbid=1443574871259191",
+      "status": "Identity verified by official captioned posters"
+    },
+    {
+      "slug": "praise-oct-clapping",
+      "yt": "I-Zw0aavDF4",
+      "frame": 1,
+      "cat": "worship",
+      "alt": "Worshippers clap and sing during a Praise Express Service at LCC",
+      "short": "Praise Express · October 2026",
+      "focus": "45% 35%",
+      "source": "Frame from LCC's YouTube stream “Praise Express Service”",
+      "video": "https://www.youtube.com/watch?v=I-Zw0aavDF4",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "praise-oct-hand-raised",
+      "yt": "I-Zw0aavDF4",
+      "frame": 2,
+      "cat": "worship",
+      "alt": "A worshipper sings with her hand raised during a Praise Express Service",
+      "short": "Praise Express · October 2026",
+      "focus": "55% 30%",
+      "source": "Frame from LCC's YouTube stream “Praise Express Service”",
+      "video": "https://www.youtube.com/watch?v=I-Zw0aavDF4",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "praise-oct-arms-raised",
+      "yt": "I-Zw0aavDF4",
+      "frame": 3,
+      "cat": "worship",
+      "alt": "A worshipper lifts her arms during a Praise Express Service",
+      "short": "Praise Express · October 2026",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “Praise Express Service”",
+      "video": "https://www.youtube.com/watch?v=I-Zw0aavDF4",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "praise-jul-joy",
+      "yt": "s1Dg15B0b40",
+      "frame": 2,
+      "cat": "worship",
+      "alt": "A worshipper laughs with joy during the Praise Express Service",
+      "short": "Praise Express · July 2026",
+      "focus": "45% 30%",
+      "source": "Frame from LCC's YouTube stream “Praise Express Service”",
+      "video": "https://www.youtube.com/watch?v=s1Dg15B0b40",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "worship-eyes-closed",
+      "yt": "3OSTueEP-Gw",
+      "frame": 3,
+      "cat": "worship",
+      "alt": "A young man worships with eyes closed",
+      "short": "One Accord Ministers recording",
+      "focus": "55% 30%",
+      "source": "Frame from LCC's YouTube stream “Sijaona kama wewe by Patrick Kubuya || Cover by One Accord Ministers”",
+      "video": "https://www.youtube.com/watch?v=3OSTueEP-Gw",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "worship-smile",
+      "yt": "qOhe1RXXToc",
+      "frame": 3,
+      "cat": "worship",
+      "alt": "A worshipper smiles during praise",
+      "short": "One Accord Ministers recording",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “U Mwema by Jane Aller | Cover by One Accord Ministers”",
+      "video": "https://www.youtube.com/watch?v=qOhe1RXXToc",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-white-second-service",
+      "yt": "iHh3K3p36Y8",
+      "frame": 2,
+      "cat": "team",
+      "alt": "The worship team in white leads the Sunday Second Service",
+      "short": "Sunday Second Service · 22 Nov 2026",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “Sunday Service · Second Service”",
+      "video": "https://www.youtube.com/watch?v=iHh3K3p36Y8",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-red-first-service",
+      "yt": "aXyp3cKPtCA",
+      "frame": 3,
+      "cat": "team",
+      "alt": "Singers in red lead worship during the Sunday First Service",
+      "short": "Sunday First Service · 15 Nov 2026",
+      "focus": "50% 25%",
+      "source": "Frame from LCC's YouTube stream “The Secret of Sustainable Prosperity · First Service”",
+      "video": "https://www.youtube.com/watch?v=aXyp3cKPtCA",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-rejesha-green",
+      "yt": "sX7Zg6QeATU",
+      "frame": 2,
+      "cat": "team",
+      "alt": "Singers during the live performance of “Rejesha” at LCC",
+      "short": "“Rejesha” live at LCC",
+      "focus": "55% 30%",
+      "source": "Frame from LCC's YouTube stream “REJESHA - Njoki Munyi | Live Performance at LCC- Nakuru”",
+      "video": "https://www.youtube.com/watch?v=sX7Zg6QeATU",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-rejesha-smiles",
+      "yt": "sX7Zg6QeATU",
+      "frame": 3,
+      "cat": "team",
+      "alt": "Two singers smile during the live performance at LCC",
+      "short": "“Rejesha” live at LCC",
+      "focus": "40% 30%",
+      "source": "Frame from LCC's YouTube stream “REJESHA - Njoki Munyi | Live Performance at LCC- Nakuru”",
+      "video": "https://www.youtube.com/watch?v=sX7Zg6QeATU",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-one-accord-solo",
+      "yt": "20Fv5KWwnww",
+      "frame": 1,
+      "cat": "team",
+      "alt": "A singer with One Accord Ministers",
+      "short": "One Accord Ministers",
+      "focus": "40% 40%",
+      "source": "Frame from LCC's YouTube stream “Rehema Simfukwe – Neema Yako - Cover by One Accord Ministers”",
+      "video": "https://www.youtube.com/watch?v=20Fv5KWwnww",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-one-accord-purple",
+      "yt": "20Fv5KWwnww",
+      "frame": 2,
+      "cat": "team",
+      "alt": "One Accord Ministers singers in purple",
+      "short": "One Accord Ministers",
+      "focus": "45% 35%",
+      "source": "Frame from LCC's YouTube stream “Rehema Simfukwe – Neema Yako - Cover by One Accord Ministers”",
+      "video": "https://www.youtube.com/watch?v=20Fv5KWwnww",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-kesha",
+      "yt": "dSnGjBfdnkI",
+      "frame": 2,
+      "cat": "team",
+      "alt": "Leading worship at Crossover Kesha 2025–2026",
+      "short": "Crossover Kesha · 31 Dec 2025",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “Crossover Kesha 2025–2026”",
+      "video": "https://www.youtube.com/watch?v=dSnGjBfdnkI",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-first-service-lead",
+      "yt": "co-4DGlDzXQ",
+      "frame": 3,
+      "cat": "team",
+      "alt": "A worship leader sings during the Sunday First Service",
+      "short": "Sunday First Service · 22 Nov 2026",
+      "focus": "55% 30%",
+      "source": "Frame from LCC's YouTube stream “Sunday Service · First Service”",
+      "video": "https://www.youtube.com/watch?v=co-4DGlDzXQ",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "team-hand-raised",
+      "yt": "adrrFrOKE90",
+      "frame": 2,
+      "cat": "team",
+      "alt": "A worship leader sings with her hand raised",
+      "short": "Sunday First Service · Aug 2026",
+      "focus": "40% 30%",
+      "source": "Frame from LCC's YouTube stream “Challenging your Mountain · First Service”",
+      "video": "https://www.youtube.com/watch?v=adrrFrOKE90",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-final-day",
+      "yt": "GOjZxrPfljE",
+      "frame": 2,
+      "cat": "conference",
+      "alt": "Worship on the final day of the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 6",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 6 Sunday Service”",
+      "video": "https://www.youtube.com/watch?v=GOjZxrPfljE",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-delegate-worship",
+      "yt": "628ibWuqK_s",
+      "frame": 2,
+      "cat": "conference",
+      "alt": "A delegate worships at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 3",
+      "focus": "60% 30%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 3 Session 1”",
+      "video": "https://www.youtube.com/watch?v=628ibWuqK_s",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-delegates-hands",
+      "yt": "628ibWuqK_s",
+      "frame": 3,
+      "cat": "conference",
+      "alt": "Delegates worship with hands raised at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 3",
+      "focus": "40% 30%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 3 Session 1”",
+      "video": "https://www.youtube.com/watch?v=628ibWuqK_s",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-team-maracas",
+      "yt": "5uGdOfLn0gw",
+      "frame": 2,
+      "cat": "conference",
+      "alt": "The worship team at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 4",
+      "focus": "40% 35%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 4 Session 2”",
+      "video": "https://www.youtube.com/watch?v=5uGdOfLn0gw",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-team-joy",
+      "yt": "5uGdOfLn0gw",
+      "frame": 3,
+      "cat": "conference",
+      "alt": "A worship leader smiles at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 4",
+      "focus": "50% 35%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 4 Session 2”",
+      "video": "https://www.youtube.com/watch?v=5uGdOfLn0gw",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-duet",
+      "yt": "Ulq8Lgy2EEo",
+      "frame": 3,
+      "cat": "conference",
+      "alt": "Two singers at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 4",
+      "focus": "50% 35%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 4 Session 4”",
+      "video": "https://www.youtube.com/watch?v=Ulq8Lgy2EEo",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-singer",
+      "yt": "Ulq8Lgy2EEo",
+      "frame": 2,
+      "cat": "conference",
+      "alt": "A singer at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 4",
+      "focus": "45% 30%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 4 Session 4”",
+      "video": "https://www.youtube.com/watch?v=Ulq8Lgy2EEo",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-voices",
+      "yt": "WV2eA46Ie68",
+      "frame": 2,
+      "cat": "conference",
+      "alt": "Singers at the microphones during the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 5",
+      "focus": "45% 30%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 5 Session 3”",
+      "video": "https://www.youtube.com/watch?v=WV2eA46Ie68",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "cec26-preaching",
+      "yt": "qAgs0VqDNuc",
+      "frame": 3,
+      "cat": "conference",
+      "alt": "A speaker preaches at the Cutting Edge Conference 2026",
+      "short": "Cutting Edge 2026 · Day 4",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “Cutting Edge Conference 2026 · Day 4 Session 3”",
+      "video": "https://www.youtube.com/watch?v=qAgs0VqDNuc",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "word-raised-hand",
+      "yt": "ObF54lSqEnA",
+      "frame": 2,
+      "cat": "teaching",
+      "alt": "Preaching at the Sunday First Service",
+      "short": "“Overcoming Spiritual Weariness” · Oct 2026",
+      "focus": "50% 25%",
+      "source": "Frame from LCC's YouTube stream “Overcoming Spiritual Weariness · First Service”",
+      "video": "https://www.youtube.com/watch?v=ObF54lSqEnA",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "word-pulpit",
+      "yt": "xYOvwzOSPeE",
+      "frame": 3,
+      "cat": "teaching",
+      "alt": "Preaching from the pulpit at the Sunday First Service",
+      "short": "“The Assignment after the Miracles” · Aug 2026",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “The Assignment after the Miracles · First Service”",
+      "video": "https://www.youtube.com/watch?v=xYOvwzOSPeE",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "word-second-service",
+      "yt": "acHsLMhjjHU",
+      "frame": 2,
+      "cat": "teaching",
+      "alt": "Preaching at the Sunday Second Service",
+      "short": "“The Secret of Sustainable Prosperity” · Nov 2026",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “The Secret of Sustainable Prosperity · Second Service”",
+      "video": "https://www.youtube.com/watch?v=acHsLMhjjHU",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "summit-session3",
+      "yt": "3DJ4vriLyvo",
+      "frame": 2,
+      "cat": "events",
+      "alt": "Preaching during the Leaders’ Summit 2026",
+      "short": "Leaders’ Summit 2026 · Session 3",
+      "focus": "40% 30%",
+      "source": "Frame from LCC's YouTube stream “Leaders' Summit · Session 3”",
+      "video": "https://www.youtube.com/watch?v=3DJ4vriLyvo",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "summit-session3-b",
+      "yt": "3DJ4vriLyvo",
+      "frame": 3,
+      "cat": "events",
+      "alt": "A speaker during the Leaders’ Summit 2026",
+      "short": "Leaders’ Summit 2026 · Session 3",
+      "focus": "50% 30%",
+      "source": "Frame from LCC's YouTube stream “Leaders' Summit · Session 3”",
+      "video": "https://www.youtube.com/watch?v=3DJ4vriLyvo",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "pastors-spouses",
+      "yt": "Qey-QWMEqL0",
+      "frame": 2,
+      "cat": "events",
+      "alt": "Two ministers on stage at the Pastors’ and Spouses Conference 2026",
+      "short": "Pastors’ & Spouses Conference · Jun 2026",
+      "focus": "50% 35%",
+      "source": "Frame from LCC's YouTube stream “Pastors' and Spouses Conference · Day 4”",
+      "video": "https://www.youtube.com/watch?v=Qey-QWMEqL0",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "pastors-spouses-b",
+      "yt": "Qey-QWMEqL0",
+      "frame": 3,
+      "cat": "events",
+      "alt": "Ministers at the pulpit during the Pastors’ and Spouses Conference 2026",
+      "short": "Pastors’ & Spouses Conference · Jun 2026",
+      "focus": "50% 35%",
+      "source": "Frame from LCC's YouTube stream “Pastors' and Spouses Conference · Day 4”",
+      "video": "https://www.youtube.com/watch?v=Qey-QWMEqL0",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    },
+    {
+      "slug": "intervarsity-student",
+      "yt": "fgq2wgHKiW8",
+      "frame": 2,
+      "cat": "youth",
+      "alt": "A student worships at the InterVarsity Worship Experience at LCC",
+      "short": "InterVarsity Worship Experience 2025",
+      "focus": "55% 30%",
+      "source": "Frame from LCC's YouTube stream “InterVarsity Worship Experience 2025 · Season 2”",
+      "video": "https://www.youtube.com/watch?v=fgq2wgHKiW8",
+      "status": "Frame of LCC's own public YouTube video, shown via YouTube's image service (same basis as the existing site)."
+    }
+  ],
+  "library_note": "Church-approved photographs (Facebook originals, approved 26 Nov 2026) have src assets/photos/<slug>; other entries are frames from LCC's own YouTube videos.",
+  "testimonies": {
+    "_note": "A testimony appears on the website only when its record here has both \"approved\": true (church office) and \"consent\": true (written permission from the person). Keys: id, title, category (salvation|healing|provision|family|deliverance|prayer|other), story, excerpt, name, anonymous, photo (assets/uploads/...), video (YouTube id), date, approved, consent. While empty, the site shows Scripture, themes and an invitation; never sample stories.",
+    "items": []
+  },
+  "pastors": [
+    {
+      "slug": "gabriel-ngugi",
+      "name": "Rev. Gabriel Ngugi",
+      "duty": "Associate Pastor, small groups",
+      "bio": "Rev. Gabriel Ngugi preaches at LCC’s Sunday services, calling the church to prayer, fellowship with God and true discipleship.",
+      "messages": [
+        [
+          "The True Disciple",
+          "August 2026",
+          "https://www.youtube.com/watch?v=gZ1vW5RiIjw"
+        ],
+        [
+          "Prayer and Fellowship with God",
+          "March 2026",
+          "https://www.youtube.com/watch?v=ujBIV0zdgRg"
+        ]
+      ]
+    },
+    {
+      "slug": "mary-maina",
+      "name": "Rev. Mary Maina",
+      "duty": "Preaching and teaching",
+      "bio": "Rev. Mary Maina teaches at LCC’s services and Moments of Empowerment, on hearing God, the power of words and staying faithful where you are planted. Mary is married to Rev. Elijah Mwangi.",
+      "messages": [
+        [
+          "Bloom Where You Are Planted",
+          "March 2025",
+          "https://www.youtube.com/watch?v=iFZb0jrQiuY"
+        ],
+        [
+          "The Power of Words",
+          "February 2024",
+          "https://www.youtube.com/watch?v=sDwp-GuXdOU"
+        ]
+      ]
+    },
+    {
+      "slug": "eric-haga",
+      "name": "Rev. Eric Haga",
+      "duty": "Associate Pastor, departments and programmes",
+      "bio": "Rev. Eric Haga preaches at LCC’s Sunday services, on growing into spiritual maturity and the work of the Holy Spirit in every believer.",
+      "messages": [
+        [
+          "Spiritual Maturity",
+          "September 2026",
+          "https://www.youtube.com/watch?v=q0eAWwVPAWQ"
+        ],
+        [
+          "The Holy Spirit and His Works in a Believer",
+          "March 2026",
+          "https://www.youtube.com/watch?v=S6X4GKAuAz8"
+        ]
+      ]
+    }
+  ],
+  "wecare": {
+    "terms_confirmed": false
+  },
+  "prayer": {
+    "_note": "Prayer services and nights of prayer. Edit in the admin under Prayer. 'programmes' is the general timetable; 'events' holds dated announcements only. Times are 24-hour, Nairobi time. An event leaves the upcoming list by itself once it has ended.",
+    "programmes": [
+      {
+        "id": "fallow-ground",
+        "name": "Breaking the Fallow Ground",
+        "kind": "weekly",
+        "day": "Monday",
+        "sessions": [
+          [
+            "06:20",
+            "07:20"
+          ]
+        ],
+        "venue": "LCC, General Kariba Street, Freehold, Nakuru",
+        "line": "An hour of prayer before the working day begins.",
+        "link": "prayer-fallow-ground.html",
+        "published": true,
+        "verified": "2026-12-29",
+        "sources": [
+          "https://www.youtube.com/watch?v=iHh3K3p36Y8",
+          "https://www.youtube.com/watch?v=bN0jxYMPqn4",
+          "https://www.youtube.com/watch?v=pXF2362inF8"
+        ]
+      },
+      {
+        "id": "daughters-of-faith",
+        "name": "Daughters of Faith",
+        "kind": "weekly",
+        "day": "Tuesday",
+        "sessions": [
+          [
+            "17:30",
+            "18:30"
+          ]
+        ],
+        "venue": "LCC, General Kariba Street, Freehold, Nakuru",
+        "line": "The women of LCC meet to pray for one another.",
+        "link": "ministries.html#daughters-of-faith",
+        "published": true,
+        "verified": "2026-12-29",
+        "sources": [
+          "https://www.youtube.com/watch?v=bN0jxYMPqn4"
+        ]
+      },
+      {
+        "id": "home-churches",
+        "name": "Home churches",
+        "kind": "weekly",
+        "day": "Wednesday",
+        "sessions": [
+          [
+            "17:30",
+            "18:30"
+          ]
+        ],
+        "venue": "In homes around Nakuru",
+        "line": "Small groups open the Bible and pray, in homes.",
+        "link": "home-churches.html",
+        "published": true,
+        "verified": "2026-12-29",
+        "sources": [
+          "https://www.youtube.com/watch?v=bN0jxYMPqn4"
+        ]
+      },
+      {
+        "id": "ruach-elohim",
+        "name": "Ruach Elohim",
+        "kind": "weekly",
+        "day": "Friday",
+        "sessions": [
+          [
+            "17:15",
+            "18:30"
+          ],
+          [
+            "19:00",
+            "20:00"
+          ]
+        ],
+        "venue": "LCC, General Kariba Street, Freehold, Nakuru",
+        "line": "Two sessions of prayer at the end of the working week.",
+        "link": "prayer-ruach-elohim.html",
+        "published": true,
+        "verified": "2026-12-29",
+        "sources": [
+          "https://www.youtube.com/watch?v=iHh3K3p36Y8",
+          "https://www.youtube.com/watch?v=bN0jxYMPqn4",
+          "https://www.facebook.com/photo/?fbid=1377688677847811"
+        ]
+      },
+      {
+        "id": "kesha",
+        "name": "Kesha",
+        "kind": "monthly",
+        "day": "",
+        "sessions": [
+          [
+            "21:30",
+            "05:00"
+          ]
+        ],
+        "venue": "LCC, General Kariba Street, Freehold, Nakuru",
+        "line": "A whole night of prayer and worship, once a month. The church announces the date.",
+        "link": "prayer-kesha.html",
+        "published": true,
+        "verified": "2026-12-29",
+        "sources": [
+          "https://www.facebook.com/photo/?fbid=1440980248185320",
+          "https://www.facebook.com/photo/?fbid=1405012501782095",
+          "https://www.facebook.com/photo/?fbid=1360247969591882",
+          "Confirmed by the site owner, 29 December 2026: Kesha is held every month"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "crossover-2026",
+        "programme": "kesha",
+        "title": "Crossover Service",
+        "date": "2026-12-31",
+        "start": "21:30",
+        "end": "",
+        "until": "",
+        "venue": "LCC, General Kariba Street, Freehold, Nakuru",
+        "with": "Rev. Elijah Mwangi",
+        "text": "The church sees the old year out and the new year in with prayer and worship. Holy Communion is shared shortly before midnight.",
+        "poster": "assets/img/pray/poster-crossover-2026-767.webp",
+        "video": "",
+        "done": false,
+        "published": true,
+        "source": "https://www.youtube.com/watch?v=QAI5YFk3EUs"
+      },
+      {
+        "id": "prayer-week-2027",
+        "programme": "",
+        "title": "Commanding the Year",
+        "date": "",
+        "start": "",
+        "end": "",
+        "until": "2027-01-31",
+        "venue": "LCC, General Kariba Street, Freehold, Nakuru",
+        "with": "",
+        "text": "A week of prayer for Deliverance Church International, hosted here at LCC. The dates will be announced on Sunday and on Facebook.",
+        "poster": "",
+        "video": "",
+        "done": false,
+        "published": true,
+        "source": "https://www.youtube.com/watch?v=QAI5YFk3EUs"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "mappers",
+      "ministry": "kingdom-kids",
+      "name": "Mappers",
+      "for": "Ages 3 to 5",
+      "verse": "Suffer little children, and forbid them not, to come unto me: for of such is the kingdom of heaven.",
+      "ref": "Matthew 19:14"
+    },
+    {
+      "id": "kingdom-kids",
+      "ministry": "kingdom-kids",
+      "name": "Kingdom Kids",
+      "for": "",
+      "verse": "Train up a child in the way he should go: and when he is old, he will not depart from it.",
+      "ref": "Proverbs 22:6"
+    },
+    {
+      "id": "grade-7-9",
+      "ministry": "kingdom-kids",
+      "name": "Grade 7–9",
+      "for": "Teens and Junior Secondary",
+      "verse": "Be not conformed to this world: but be ye transformed by the renewing of your mind.",
+      "ref": "Romans 12:2"
+    },
+    {
+      "id": "sprinters",
+      "ministry": "kingdom-kids",
+      "name": "Sprinters",
+      "for": "Form 2 to Form 4",
+      "verse": "I can do all things through Christ which strengtheneth me.",
+      "ref": "Philippians 4:13"
+    },
+    {
+      "id": "dynamites",
+      "ministry": "youth-ablaze",
+      "name": "The Dynamites",
+      "for": "20–30",
+      "verse": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",
+      "ref": "Jeremiah 29:11"
+    },
+    {
+      "id": "momentum",
+      "ministry": "momentum",
+      "name": "Momentum",
+      "for": "31 and above",
+      "verse": "They that wait upon the LORD shall renew their strength.",
+      "ref": "Isaiah 40:31"
+    }
+  ],
+  "truth_tv": [
+    {
+      "name": "Morning Uplift",
+      "with": "Mercy Protas and Abbie Kabita",
+      "line": "A short word to begin the day.",
+      "video": "6zP1oSpXjYM",
+      "list": "PLFUJn4hlg6Lv7JcjOFDI0i6QoTYN1MdlW"
+    },
+    {
+      "name": "Turning Point",
+      "with": "Rev. Elijah Mwangi",
+      "line": "Bible teaching from LCC’s Lead Pastor.",
+      "video": "kiD-3bGNhq0",
+      "list": ""
+    },
+    {
+      "name": "Marriage Unscripted",
+      "with": "Wairimu Gashoya",
+      "line": "Honest conversation about married life.",
+      "video": "PY4jhcuUaLU",
+      "list": "PLFUJn4hlg6LsKggB9jYska3U7FZ1Rhhap"
+    },
+    {
+      "name": "Women of Faith",
+      "with": "Pastor Ruth Odhiambo",
+      "line": "Encouragement for women.",
+      "video": "H3CrtsKISSM",
+      "list": "PLXi6ARcAO32c"
+    },
+    {
+      "name": "Raise Your Game",
+      "with": "Youth conference, December 2026",
+      "line": "Relationships, academics, identity, spirituality and entrepreneurship.",
+      "video": "2FgMcrWufH0",
+      "list": ""
+    }
+  ],
+  "publications": [
+    {
+      "title": "Deliverance Church (LCC) Nakuru",
+      "kind": "Information brochure",
+      "text": "The church at a glance: its history, mission, leaders, ministries and weekly gatherings.",
+      "cover": "assets/img/serve/b-lcc",
+      "link": "about.html",
+      "link_text": "Read our story",
+      "published": true
+    },
+    {
+      "title": "LCC We-Care Welfare Group",
+      "kind": "Welfare brochure",
+      "text": "Why the church’s welfare ministry exists, how it works and how to become a member.",
+      "cover": "assets/img/serve/b-wecare",
+      "link": "we-care.html",
+      "link_text": "Visit We-Care",
+      "published": true
+    }
+  ]
+}

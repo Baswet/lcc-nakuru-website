@@ -53,7 +53,7 @@
       return '<li class="py-night' + (po ? '' : ' no-po') + '"' + u + '>' + (po ? '<figure><img src="' + esc(po) + '" alt="Church poster for ' + esc(ev.title) + ', ' + day + ' ' + q[2] + ' ' + MON[q[1] - 1] + ' ' + q[0] + '"></figure>' : '') +
         '<div class="py-date"><p class="py-num"><time datetime="' + ev.date + '"><b>' + q[2] + '</b><span>' + MON[q[1] - 1] + '</span></time></p><p class="py-at">' + day + (t ? ', ' + t : '') + '</p></div><div class="py-what"><h3>' + esc(ev.title) + '</h3>' +
         (ev.with ? '<p class="py-with">With ' + esc(ev.with) + '</p>' : '') + '<p>' + esc(ev.text) + '</p><p class="py-place">' + esc(ev.venue) + '</p>' +
-        '<p class="sv-act"><a class="btn btn-clay" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=Life+Celebration+Centre+Nakuru+Kariba+Road">Get directions</a>' + (t ? '<a class="sv-go" download="' + esc(ev.id) + '.ics" href="' + ics(ev) + '">Add to my calendar</a>' : '') + '</p></div></li>';
+        '<p class="sv-act"><a class="btn btn-clay" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query=Deliverance+Church+Nakuru+Kariba+Street">Get directions</a>' + (t ? '<a class="sv-go" download="' + esc(ev.id) + '.ics" href="' + ics(ev) + '">Add to my calendar</a>' : '') + '</p></div></li>';
     };
     /* what the office has changed in the admin since the page was built */
     if (location.protocol !== 'file:') fetch('data/content.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
@@ -140,7 +140,7 @@
     var st = form.querySelector('.sv-status'), btn = form.querySelector('[type=submit]'), lab = btn.querySelector('span'), word = lab.textContent, busy = false;
     var fields = all('input,select,textarea', form).filter(function (x) { return x.id; });
     var say = function (t, info) { st.className = 'sv-status' + (t ? ' on' : '') + (info ? ' info' : ''); st.innerHTML = t; if (t) st.scrollIntoView({ block: 'nearest' }); };
-    var call = ' Please call <a href="tel:+254722864864">0722 864 864</a>.';
+    var telA = d.querySelector('.site-footer a[href^="tel:"]'), call = ' Please call ' + (telA ? '<a href="' + telA.getAttribute('href') + '">' + telA.textContent + '</a>' : 'the church office') + '.';
     fields.forEach(function (el) { el.addEventListener('blur', function () { if ((el.type !== 'checkbox' && el.value.trim()) || el.hasAttribute('aria-invalid')) check(el); }); el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) check(el); }); });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault(); if (busy) return;

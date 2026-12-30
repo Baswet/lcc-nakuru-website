@@ -37,6 +37,6 @@ def render(C):
 <section class="wk-join" aria-labelledby="j"><div><h2 id="j">Become a member</h2></div><div><p class="dq-lead">If LCC is your church, there is a place for you here.</p>
  <dl class="wk-mem">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in member)}</dl>
  <p>To register, or if you are going through something now, call or speak to someone at church. What you tell us stays with the people who need to know.</p>
- <p class="sv-act"><a class="btn btn-clay" href="tel:{e(CT['phone_intl'])}">Call {e(CT['phone'])}</a><a class="sv-go" href="contact.html">Contact the church office {GO}</a></p><p class="dq-small">Deliverance Church LCC, Kariba Road, {e(CT['city'])} · {e(CT['postal'])}</p></div></section>
+ <p class="sv-act"><a class="btn btn-clay" href="tel:{e(CT['phone_intl'])}">Call {e(CT['phone'])}</a><a class="sv-go" href="contact.html">Contact the church office {GO}</a></p><p class="dq-small">Deliverance Church LCC, General Kariba Street, {e(CT['city'])} · {e(CT['postal'])}</p></div></section>
 {support.wecare()}
 </div>"""

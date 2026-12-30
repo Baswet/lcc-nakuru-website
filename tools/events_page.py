@@ -140,7 +140,7 @@ def render(C, UPCOMING, CONF, ev_slug):
   <div class="ex-ticket"><p>Cutting Edge Conference</p><p class="ex-tk-d">{D(CONF["start"]).day} {D(CONF["start"]):%b} – {D(CONF["end"]).day} {D(CONF["end"]):%b}</p><p class="ex-tk-y"><span>{CONF["end"][:4]}</span></p><p class="ex-tk-p">Freehold · Nakuru</p><a href="{reg}" rel="noopener" target="_blank">Register{ARROW}<span class="sr-only"> (opens the official conference site)</span></a></div>
  </div>
  <div class="ex-frow"><h3>{e(cf["theme"])}</h3><div><div class="frame ex-film"><img src="https://i.ytimg.com/vi/{film}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><button class="play" type="button" data-yt="{film}" aria-label="Play video: {e(next((v["title"] for v in C["videos"] if v["id"] == film), "Cutting Edge Conference"))}"></button></div>
-  <p>Hosted by LCC at Freehold, Kariba Road. {e(cf["anchor"])}. With {e(", ".join(f"{s['name']} ({s['from'].replace('Convener – ', 'convener, ')})" for s in cf["speakers"]))}.</p>
+  <p>Hosted by LCC on General Kariba Street, Freehold. {e(cf["anchor"])}. With {e(", ".join(f"{s['name']} ({s['from'].replace('Convener – ', 'convener, ')})" for s in cf["speakers"]))}.</p>
   <ul class="ex-prog">{prog}</ul>
   <p class="ex-flinks"><a href="conference.html">Conference page</a><a href="{e(cf["volunteer"])}" rel="noopener" target="_blank">Volunteer<span class="sr-only"> (opens the official conference site)</span></a><a href="mailto:{e(cf["email"])}">Ask a question</a></p></div></div>
 </section>"""
@@ -214,7 +214,7 @@ def render(C, UPCOMING, CONF, ev_slug):
  <ol class="rp-big">{big}</ol>
  <div class="rp-bar" aria-hidden="true">{bar}{hrs}</div>
  <ul class="rp-rest">{rest}</ul>
- <p class="rp-foot">These gatherings are separate from the special events above. Kariba Road, Freehold, Nakuru. <a href="tel:{e(ph["phone_intl"])}">{e(ph["phone"])}</a>, <a href="services.html#week">the midweek meetings</a>.</p>
+ <p class="rp-foot">These gatherings are separate from the special events above. General Kariba Street, Freehold, Nakuru. <a href="tel:{e(ph["phone_intl"])}">{e(ph["phone"])}</a>, <a href="services.html#week">the midweek meetings</a>.</p>
 </section>"""
 
     # G. final invitation -------------------------------------------------

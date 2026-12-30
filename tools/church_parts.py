@@ -16,7 +16,7 @@ MINS = [("eagles", "Eagles", "Men"), ("daughters-of-faith", "Daughters of Faith"
 def history():
     p = "assets/img/events/thanksgiving-hall"
     return f"""<div class="sv ch"><section class="ch-hist" aria-labelledby="ch-h" data-in>
- <div class="ch-say"><h2 id="ch-h">It began in the <em>Old Town Hall</em></h2><p class="dq-lead">Bishop Dr. Mark Kariuki founded the church in Nakuru in 1983. It later moved to Freehold, where the Life Celebration family gathers today on Kariba Road.</p></div>
+ <div class="ch-say"><h2 id="ch-h">It began in the <em>Old Town Hall</em></h2><p class="dq-lead">Bishop Dr. Mark Kariuki founded the church in Nakuru in 1983. It later moved to Freehold, where the Life Celebration family gathers today on General Kariba Street.</p></div>
  <figure><img src="{p}-2000.webp" srcset="{p}-800.webp 800w, {p}-1200.webp 1200w, {p}-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="The congregation fills the hall at Life Celebration Centre on Thanksgiving Sunday 2026" loading="lazy" decoding="async"></figure>
  <ol><li><b>1983</b><span>Founded by Bishop Dr. Mark Kariuki at the Old Town Hall</span></li><li><b>1991</b><span>The church buys its own land in Freehold</span></li><li><b>Today</b><span>A place of growth, care and transformation, led by Rev. Elijah Mwangi</span></li></ol>
 </section></div>"""

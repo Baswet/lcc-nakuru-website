@@ -519,7 +519,7 @@ P["sermons.html"] = page("sermons.html", "Sermons & media", "Watch sermons by Re
 
 ev_ld = [{"@context": "https://schema.org", "@type": "Event", "name": ev["title"], "startDate": ev["start"], "endDate": ev["end"],
           "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "location": {"@type": "Place", "name": "Deliverance Church LCC", "address": {"@type": "PostalAddress", "streetAddress": "Kariba Road, Freehold", "addressLocality": "Nakuru", "addressCountry": "KE"}},
+          "location": {"@type": "Place", "name": "Deliverance Church LCC", "address": {"@type": "PostalAddress", "streetAddress": "General Kariba Street, Freehold", "addressLocality": "Nakuru", "addressCountry": "KE"}},
           "organizer": {"@type": "Organization", "name": S["org"], "url": BASE}, "description": ev["summary"], "url": ev.get("external") or BASE + ev["url"]} for ev in [CONF_EV] + [x for x in UPCOMING if x is not CONF_EV]]
 
 
@@ -606,7 +606,7 @@ P["privacy.html"] = page("privacy.html", "Privacy notice", "How the LCC Nakuru w
 f"""
 <div class="wrap"><header class="page-hero"><span class="eyebrow">Privacy</span><h1>Your privacy.</h1></header></div>
 <section class="sec"><div class="wrap prose">
-<h2>What we collect</h2><p>We collect only what you send through our contact, visit and prayer forms: your name (optional for prayer), how to reach you, and your message. Messages are stored privately on this website’s server and read by the church office. Prayer requests are never published and are read only by the LCC pastoral team.</p>
+<h2>What we collect</h2><p>We collect only what you send through our contact, visit and prayer forms: your name (optional for prayer), how to reach you, and your message. Messages are stored privately on this website’s server and read by the church office. Prayer requests are never published and are read only by the LCC pastors or, if you choose so on the form, by the prayer team as well.</p>
 <h2>Offering to serve, gifts for the Store, and home churches</h2><p>When you register for a department, offer to help with outreach, tell us about a gift, ask about a home church near you, ask a question about a ministry, or ask for a call about the rehabilitation programme, we keep the details on that form: your name, phone number, email if you give it, the area you live in if you ask about a home church, and your answers. They are stored in a private part of this website’s server, read only by the church office and the team concerned, and never shown publicly. We ask nothing about health or money, so please leave those out. Ask us at any time and we will delete them.</p>
 <h2>Cookies and embeds</h2><p>This site sets no tracking cookies. Videos use YouTube's privacy-enhanced mode (youtube-nocookie.com) and only load after you press play. When you play a video, YouTube's own privacy policy applies. Video thumbnails are loaded from YouTube's image servers.</p>
 <h2>Photographs</h2><p>Photographs of church life are published with the church's approval. If you appear in one and would like it removed, please contact the church office.</p>
