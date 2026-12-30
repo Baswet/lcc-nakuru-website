@@ -32,3 +32,17 @@
   setInterval(function () { if (run && seen && !d.hidden && !S[at].querySelector('iframe')) show(n = (n + 1) % 3); }, 2600);
   label(); var h = T.findIndex(function (t) { return t.getAttribute('href') === location.hash; }); pick(h < 0 ? 0 : h);
 })();
+
+/* Keep Truth TV on air: copy the giving details; the needle finds the number once */
+(function () {
+  var d = document, G = d.querySelector('.tt-give'); if (!G) return; var say = G.querySelector('[role=status]');
+  G.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-tcopy]'); if (!b) return; var v = b.getAttribute('data-tcopy'), o = b._o || (b._o = b.textContent);
+    var tell = function (t, y) { b.textContent = t; say.textContent = t; b.classList.toggle('done', y); clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = o; b.classList.remove('done'); say.textContent = ''; }, 3200); };
+    var ok = function () { tell(b.getAttribute('data-ok'), true); };
+    var old = function () { var t = d.createElement('textarea'), y = false; t.value = v; t.style.cssText = 'position:fixed;opacity:0'; d.body.appendChild(t); t.select(); try { y = d.execCommand('copy'); } catch (x) { } t.remove(); b.focus(); if (y) ok(); else tell('Press and hold to copy', false); };
+    if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(v).then(ok, old); else old();
+  });
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion:reduce)').matches || G.getBoundingClientRect().top < innerHeight) return;
+  G.classList.add('wait'); var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { G.classList.remove('wait'); io.disconnect(); } }, { threshold: .4 }); io.observe(G);
+})();

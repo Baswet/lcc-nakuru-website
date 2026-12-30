@@ -1,5 +1,5 @@
 """Truth TV: the page is painted like the station's own studio wall, and its programmes are cut like television."""
-import html
+import math, html
 e = lambda s: html.escape(str(s), quote=True)
 YT = "https://www.youtube.com/"
 CH = YT + "channel/UCjGiHZ6e-NK0b-oPTzij70g"
@@ -43,8 +43,13 @@ def mins(m):
     return f"{m} min" if m < 60 else f"{m // 60} hr {m % 60} min"
 
 
+# the tuning dial: the marks rise like a signal where the needle stops, over the Paybill number
+TICKS = "".join(f'<path d="M{x} 0v{(26 if i % 10 == 0 else 17 if i % 5 == 0 else 10) + 34 * math.exp(-((x - 906) / 74) ** 2):.1f}"/>' for i, x in enumerate(range(6, 1440, 12)))
+
+
 def render(C, img, GO):
     P = C["truth_tv"]
+    n, a = e(C["giving_partner"]["mpesa_paybill"]), e(C["giving_partner"]["mpesa_account"])
     tabs = shows = ""
     for i, p in enumerate(P):
         k, alt, eps = SHOW[p["name"]]
@@ -66,6 +71,9 @@ def render(C, img, GO):
 <div class="tt-mix"><nav class="tt-tabs" aria-label="Truth TV programmes">{tabs}</nav><div class="tt-shows">{shows}</div></div></section>
 <section class="tt-crew" aria-labelledby="c"><figure>{img("g-crew", "An LCC camera operator and a colleague with a headset film an outdoor outreach", "(max-width:760px) 92vw, 46vw", pos="40% 30%")}</figure><svg viewBox="0 0 700 700" aria-hidden="true"><circle cx="350" cy="350" r="330" fill="none" stroke="#17171F" stroke-width="34"/><circle cx="640" cy="92" r="52" fill="#EF8F4E"/><path d="M36 520l92 92-92 92-92-92z" fill="#17171F"/></svg>
 <div><h2 id="c">Someone from church is holding the camera.</h2><p class="tt-lead">Truth TV shares God’s grace through broadcast media, from the studio wall you see here to services and outreaches in the open air.</p><blockquote>“And ye shall know the truth, and the truth shall make you free.” <cite>John 8:32, KJV</cite></blockquote><a class="tt-l" href="https://live.lcc.germaineinstitute.ac.ke/">Sunday services from LCC</a></div></section>
+<section class="tt-give" id="keep-on-air" aria-labelledby="g"><svg class="tt-dial" viewBox="0 0 1440 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g stroke="#17171F" stroke-width="2.5">{TICKS}</g><path class="tt-pin" d="M906 0v84" stroke="#D4141F" stroke-width="6"/></svg>
+<div class="tt-ask"><h2 id="g">Keep Truth TV <span>on air</span></h2><p>When you give, you stand with the people behind the camera and help sustain Truth TV’s television and broadcasting work.</p></div>
+<div class="tt-pay"><div class="tt-num"><span><i>Partner with us through</i> <b>M-Pesa Paybill</b></span><strong>{n}</strong><button type="button" data-tcopy="{n}" data-ok="Paybill copied">Copy Paybill</button></div><div class="tt-acc"><span>Account number</span><strong>{a}</strong><button type="button" data-tcopy="{a}" data-ok="Account number copied">Copy account number</button></div><span class="sr-only" role="status"></span></div></section>
 <section class="tt-conf" aria-labelledby="f"><h2 id="f">Conferences, kept on film</h2><ul tabindex="0" aria-label="Recorded conferences">{discs}</ul></section>
 <section class="tt-out" aria-labelledby="o"><h2 id="o">Stay tuned in</h2><div class="tt-on"><h3>Online, any time</h3><ul><li><a href="{CH}" {EXT}>YouTube <span>Truth TV Kenya</span></a></li><li><a href="https://www.facebook.com/truthtvkenya" {EXT}>Facebook <span>truthtvkenya</span></a></li><li><a href="https://www.instagram.com/truthtvkenya/" {EXT}>Instagram <span>@truthtvkenya</span></a></li><li><a href="tel:+254722487121">Call Truth TV <span>0722 487 121</span></a></li></ul></div>
 <div class="tt-air"><h3>On television</h3><p class="tt-nets"><b>SIGnet</b> <b>StarTimes</b> <b>GOtv</b></p><p>Look for Truth TV on your set. Programme times change, so call the station on <a href="tel:+254722487121">0722 487 121</a> for today’s line-up.</p><p class="tt-lead">Church members and friends keep Truth TV on air.</p><p>To support the station, share a story or ask about a programme, call the Truth TV number or <a href="contact.html#message">write to the church</a>.</p></div></section>

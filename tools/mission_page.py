@@ -1,4 +1,4 @@
-"""Homepage: Our mission, and Partner with us beneath it. The mission sentence comes from data/content.json, word for word."""
+"""Homepage: Our mission. The mission sentence comes from data/content.json, word for word."""
 import html, re
 CSS = '\n<link rel="stylesheet" href="assets/css/mission.css">'
 JS = '\n<script src="assets/js/mission.js" defer></script>'
@@ -17,7 +17,6 @@ def pic(n, k, a, b, size, alt):
 
 
 def body(C):
-    g = C["giving_partner"]; n, a = e(g["mpesa_paybill"]), e(g["mpesa_account"])
     return f"""<section class="mi" aria-labelledby="about-h"><div class="mi-s">
  <p class="mi-k">Our mission</p>
  <h2 id="about-h"><span>Who </span><span>we are</span></h2>
@@ -27,12 +26,4 @@ def body(C):
  {pic("commission", 3, 180, 360, "144px", "An LCC outreach volunteer talking with a young man at a market")}
  <p class="mi-q">{sentence(C["site"]["mission"])}</p>
  <p class="mi-a"><a class="btn btn-sun" href="about.html">About LCC</a></p>
-</div></section>
-
-<section class="pw" aria-labelledby="pw-h"><div class="pw-s">
- <svg class="mi-l" viewBox="0 0 1240 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1190 0C1190 40 1180 60 1130 60H4"/></svg>
- <div><h2 id="pw-h">Partner <br>with us</h2><p>Partner with us through</p></div>
- <div class="pw-d"><div class="pw-n"><span class="pw-k">Paybill</span><strong class="pw-v">{n}</strong><button type="button" data-pw="{n}" data-ok="Paybill copied">Copy Paybill</button></div>
- <div class="pw-r"><span class="pw-k">Account number</span><strong class="pw-v">{a}</strong><button type="button" data-pw="{a}" data-ok="Account number copied">Copy account number</button></div></div>
- <span class="pw-say" role="status"></span>
 </div></section>"""

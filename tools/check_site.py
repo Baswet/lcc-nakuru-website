@@ -53,9 +53,9 @@ for n in SUPPORT:
     if got != ["247247", "868989"] or pages[n].text.count('data-cp="247247"') != 1 or pages[n].text.count('data-cp="868989"') != 1: bad.append(f"{n}: payment numbers are {got}")
 cod = pages["child-of-destiny.html"].text
 if re.findall(r"<dd><b>([^<]+)</b>", cod) != ["522533", "8041076", "*522#", "*844#"] or re.search(r"247247|722722|868989|882784|[Cc]heque|Tithes", cod): bad.append("child-of-destiny.html: payment details are not the approved ones")
-home = pages["index.html"].text
-if re.findall(r'data-pw="([^"]+)"', home) != ["972901", "TRUTH – YOUR NAME"] or re.findall(r'<strong class="pw-v">([^<]+)</strong><button', home) != ["972901", "TRUTH – YOUR NAME"]: bad.append("index.html: Partner with us does not show the supplied Paybill and account number")
-if any("972901" in x.text for m, x in pages.items() if m != "index.html"): bad.append("the Partner with us Paybill is on another page")
+tv = pages["truth-tv.html"].text
+if re.findall(r'data-tcopy="([^"]+)"', tv) != ["972901", "TRUTH – YOUR NAME"] or re.findall(r"</span><strong>([^<]+)</strong><button", tv) != ["972901", "TRUTH – YOUR NAME"]: bad.append("truth-tv.html: the giving details are not the supplied Paybill and account number")
+if any("972901" in x.text for m, x in pages.items() if m != "truth-tv.html"): bad.append("the Truth TV Paybill is on another page")
 if len(pages) < 50: bad.append(f"only {len(pages)} pages")
 json.loads((ROOT / "data/content.json").read_text(encoding="utf-8"))
 print(f"{len(pages)} pages checked, {len(bad)} problems"); print("\n".join(bad[:60])); sys.exit(bool(bad))
