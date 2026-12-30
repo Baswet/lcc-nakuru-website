@@ -48,7 +48,16 @@ function mc_db(): PDO {
     if (!empty($n['show']) && !empty($n['text'])) { $db->prepare('INSERT OR IGNORE INTO rec VALUES("notice","top-line","published",0,?,?,?,"The website")')->execute([json_encode(['title' => $n['text'], 'link' => $n['link'] ?? '', 'place' => 'bar'], JSON_UNESCAPED_UNICODE), mc_now(), mc_now()]); }
     $db->exec('PRAGMA user_version=1'); $db->commit(); return $db;
 }
-function mc_q(string $sql, array $a = []): PDOStatement { $sql = strtr($sql, '"', "'"); /* text, never a column name */ $s = mc_db()->prepare($sql); $s->execute($a); return $s; }
+function mc_q(string $sql, array $a = []): PDOStatement { $sql = strtr($sql, '"', "'"); /* text, never a column name */ if (strpos($sql, ' ON CONFLICT(') !== false) { return mc_put_row($sql, $a); } $s = mc_db()->prepare($sql); $s->execute($a); return $s; }
+/** "INSERT … ON CONFLICT(key) DO UPDATE SET …" in two plain steps, because the server's SQLite may be older than that sentence. */
+function mc_put_row(string $sql, array $a): PDOStatement {
+    if (!preg_match("~^INSERT INTO (\\w+)(?:\\(([\\w,]+)\\))? VALUES\\((.+?)\\) ON CONFLICT\\(([\\w,]+)\\) DO UPDATE SET (.+)$~s", $sql, $m)) { throw new RuntimeException('Unreadable: ' . $sql); }
+    $s = mc_db()->prepare('INSERT OR IGNORE INTO ' . $m[1] . ($m[2] !== '' ? "($m[2])" : '') . " VALUES($m[3])"); $s->execute($a); if ($s->rowCount() > 0) { return $s; }
+    $cols = $m[2] !== '' ? explode(',', $m[2]) : array_column(mc_db()->query("PRAGMA table_info($m[1])")->fetchAll(), 'name'); $val = []; $i = 0; foreach (explode(',', $m[3]) as $n => $v) { if (trim($v) === '?') { $val[$cols[$n]] = $a[$i++]; } }
+    $set = []; $in = []; foreach (preg_split('~,\s*~', $m[5]) as $p) { [$c, $v] = explode('=', $p, 2); if (strpos($v, 'excluded.') === 0) { $set[] = "$c=?"; $in[] = $val[substr($v, 9)]; } else { $set[] = "$c=$v"; } }
+    $w = []; foreach (explode(',', $m[4]) as $k) { $w[] = "$k=?"; $in[] = $val[$k]; }
+    $s = mc_db()->prepare("UPDATE $m[1] SET " . implode(', ', $set) . ' WHERE ' . implode(' AND ', $w)); $s->execute($in); return $s;
+}
 function mc_all(string $sql, array $a = []): array { return mc_q($sql, $a)->fetchAll(); }
 function mc_one(string $sql, array $a = []): ?array { return mc_q($sql, $a)->fetch() ?: null; }
 function mc_num(string $sql, array $a = []): int { return (int)mc_q($sql, $a)->fetchColumn(); }

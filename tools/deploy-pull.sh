@@ -7,8 +7,8 @@ SITE="$HOME/lcc.germaineinstitute.ac.ke"; REPO="$HOME/lcc-release"; KEEP="$HOME/
 mkdir -p "$KEEP"; exec 9>"$KEEP/.lock"; flock -n 9 || exit 0
 say(){ echo "$(date '+%F %T') $*" | tee -a "$KEEP/log.txt"; }
 # Whatever happens below, the pages are then brought in line with the Management Centre (announcements on time, church edits kept, a backup a day).
-tick(){ for p in /opt/cpanel/ea-php8{4,3,2,1}/root/usr/bin/php /usr/local/bin/php /usr/bin/php; do
-  if [ -x "$p" ] && "$p" -r 'exit(PHP_VERSION_ID>=80000&&extension_loaded("pdo_sqlite")?0:1);' >/dev/null 2>&1; then "$p" "$SITE/tools/mc-tick.php" >> "$KEEP/management-centre.txt" 2>&1 || true; return 0; fi; done; }
+tick(){ for p in /opt/cpanel/ea-php{84,83,82,81,80,74}/root/usr/bin/php /usr/local/bin/php /usr/bin/php; do
+  if [ -x "$p" ] && "$p" -r 'exit(PHP_VERSION_ID>=70400&&extension_loaded("pdo_sqlite")?0:1);' >/dev/null 2>&1; then "$p" "$SITE/tools/mc-tick.php" >> "$KEEP/management-centre.txt" 2>&1 || true; return 0; fi; done; }
 [ -f "$SITE/tools/mc-tick.php" ] && trap tick EXIT
 cd "$REPO"
 if [ "${1:-}" = undo ]; then
