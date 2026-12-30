@@ -94,7 +94,7 @@ def render(C):
   <section id="office" aria-labelledby="gp-o"><h3 id="gp-o">Through the office</h3><p>Call to confirm giving details or to ask for help. The office can also help with pledges, projects and receipts.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p><button type="button" class="gp-l" data-gcopy="{ph}">Copy number</button></p><p class="gp-said" role="status"></p></section>
  </div>
 </section>
-<section class="gp-for" id="child-of-destiny" aria-labelledby="gp-f"><header><h2 id="gp-f">What will your gift be for?</h2><p>Each part of the church’s work keeps its own giving details, so that a gift reaches what you meant it for.</p></header><ul>{tw}</ul></section>
+<section class="gp-for" id="child-of-destiny" aria-labelledby="gp-f"><header><h2 id="gp-f">What will your gift be for?</h2><p>Each part of the church’s work keeps its own giving details. Please use the ones on the page you mean to give to.</p></header><ul>{tw}</ul></section>
 <section class="gp-out" aria-labelledby="gp-g"><h2 id="gp-g">Love, <em>going out.</em></h2><p>This is some of the work of Life Celebration Centre. Come and see it, and ask us about it.</p><ul>{ou}</ul></section>
 <section class="gp-safe" aria-labelledby="gp-s"><div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p></div><div><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p></div></section>
 <section class="gp-faq" aria-labelledby="gp-q"><h2 id="gp-q">Questions people ask</h2><div>{fq}</div></section>

@@ -26,7 +26,7 @@ HANG = [
     ("f", [(V + "o-bowed-600.webp", 600, V + "o-bowed-1200.webp", 1200, 1279, "55% 30%", "Praying side by side", "A man and a woman stand with heads bowed in prayer")]),
     ("g", [(J + "circle-700.webp", 700, J + "circle-1500.webp", 1500, 920, "50% 60%", "A circle on the grass", "Teenagers sit in a circle on the grass around their leader")]),
     ("h", [(J + "notes-700.webp", 700, J + "notes-1300.webp", 1300, 739, "35% 50%", "Opening the Word", "Members read their Bibles and take notes"),
-           (T + "food-table-520.webp", 520, T + "food-table-l.webp", 1200, 783, "50% 40%", "Serving one another", "Members serve food to one another")]),
+           (T + "youth-lunch-520.webp", 520, T + "youth-lunch-l.webp", 1200, 800, "50% 50%", "Lunch on the grass", "Young people sit together on the grass and share lunch")]),
     ("i", [(V + "w-women-800.webp", 800, V + "w-women-1800.webp", 1800, 1337, "50% 30%", "A conversation that matters", "Two women in white hold hands and talk")]),
 ]
 
