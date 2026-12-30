@@ -9,6 +9,8 @@ function lcc_store_file(string $name): string { return LCC_PRIVATE . '/store-' .
 
 function lcc_store_seed(string $name): array {
     if ($name === 'banners') { $j = json_decode((string)@file_get_contents(LCC_ROOT . '/data/banners.json'), true); return is_array($j) ? $j : []; }
+    if ($name === 'devotions') { $j = json_decode((string)@file_get_contents(LCC_ROOT . '/data/devotions.json'), true); return is_array($j) ? array_map(function ($d) { unset($d['_sizes'], $d['theme']); return $d; }, $j) : []; }
+    if ($name === 'homes') { $j = json_decode((string)@file_get_contents(LCC_ROOT . '/data/home-churches.json'), true); return is_array($j) ? $j : []; }
     return array_map(function ($v) { return $v + ['description' => '', 'thumb' => '', 'featured' => false, 'status' => 'published', 'created' => '', 'updated' => '']; }, lcc_read_content()['videos'] ?? []);
 }
 

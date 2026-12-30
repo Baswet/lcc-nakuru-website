@@ -10,22 +10,29 @@ define('MC_BASE', LCC_PRIVATE . '/base');
 const MC_PERMS = [
     'pages' => 'Edit every page', 'publish' => 'Publish and unpublish', 'media' => 'Use the media library', 'forms' => 'Change the forms',
     'submissions' => 'Read all form submissions', 'enquiries' => 'Read contact enquiries', 'prayer_all' => 'Read every prayer request and assign it', 'prayer' => 'Read prayer requests shared with the prayer team',
-    'testimonies' => 'Review and publish testimonies', 'sermons' => 'Manage sermons', 'ministries' => 'Manage all ministries and departments', 'own' => 'Look after the ministries assigned to them',
+    'testimonies' => 'Review and publish testimonies', 'sermons' => 'Manage sermons', 'devotions' => 'Write and publish the Daily Devotion', 'homes' => 'Look after Home Church zones and requests to join', 'ministries' => 'Manage all ministries and departments', 'own' => 'Look after the ministries assigned to them',
     'events' => 'Manage events and announcements', 'giving' => 'Change giving information', 'contacts' => 'Change contact details and service times', 'users' => 'Manage people and roles', 'settings' => 'Settings, backups and the activity record',
 ];
 const MC_ROLES = [
     'super' => ['Super Administrator', ['*']],
-    'editor' => ['Website Editor', ['pages', 'publish', 'media', 'ministries', 'events', 'sermons', 'contacts']],
+    'editor' => ['Website Editor', ['pages', 'publish', 'media', 'ministries', 'events', 'sermons', 'devotions', 'homes', 'contacts']],
     'ministry' => ['Ministry Editor', ['own', 'publish', 'media']],
     'prayer' => ['Prayer Team', ['prayer']],
     'forms' => ['Forms Administrator', ['forms', 'submissions', 'enquiries']],
-    'sermons' => ['Sermon Editor', ['sermons', 'media']],
+    'sermons' => ['Sermon Editor', ['sermons', 'devotions', 'media']],
 ];
 
+function mc_grant(PDO $db, array $roles, string $perm): void { foreach ($roles as $k) { $q = $db->prepare('SELECT perms FROM roles WHERE id=?'); $q->execute([$k]); $p = json_decode((string)$q->fetchColumn(), true); if (is_array($p) && !in_array($perm, $p, true)) { $p[] = $perm; $db->prepare('UPDATE roles SET perms=? WHERE id=?')->execute([json_encode($p), $k]); } } }
 function mc_db(): PDO {
     static $db = null; if ($db) { return $db; }
     $db = new PDO('sqlite:' . MC_DB, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_TIMEOUT => 8]);
-    $db->exec('PRAGMA foreign_keys=ON'); $v = (int)$db->query('PRAGMA user_version')->fetchColumn(); if ($v >= 1) { return $db; }
+    $db->exec('PRAGMA foreign_keys=ON'); $v = (int)$db->query('PRAGMA user_version')->fetchColumn(); if ($v >= 3) { return $db; }
+    if ($v === 2) { // 31 December 2026: website editors may also look after the Home Church zones
+        $db->exec('BEGIN IMMEDIATE'); if ((int)$db->query('PRAGMA user_version')->fetchColumn() === 2) { mc_grant($db, ['editor'], 'homes'); $db->exec('PRAGMA user_version=3'); } $db->exec('COMMIT'); return $db;
+    }
+    if ($v === 1) { // 30 December 2026: editors who look after sermons may also write the Daily Devotion
+        $db->exec('BEGIN IMMEDIATE'); if ((int)$db->query('PRAGMA user_version')->fetchColumn() === 1) { mc_grant($db, ['editor', 'sermons'], 'devotions'); mc_grant($db, ['editor'], 'homes'); $db->exec('PRAGMA user_version=3'); } $db->exec('COMMIT'); return $db;
+    }
     @chmod(MC_DB, 0600); $db->exec('PRAGMA journal_mode=DELETE'); $db->beginTransaction();
     foreach ([
         'CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, user TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, email TEXT NOT NULL DEFAULT "", hash TEXT NOT NULL DEFAULT "", role TEXT NOT NULL, assigned TEXT NOT NULL DEFAULT "[]", active INTEGER NOT NULL DEFAULT 1, seen TEXT, created TEXT)',
@@ -46,7 +53,7 @@ function mc_db(): PDO {
     $in = $db->prepare('INSERT OR IGNORE INTO roles VALUES(?,?,?)'); foreach (MC_ROLES as $k => $r) { $in->execute([$k, $r[0], json_encode($r[1])]); }
     $n = json_decode((string)@file_get_contents(MC_BASE . '/content.json'), true)['notice'] ?? null;
     if (!empty($n['show']) && !empty($n['text'])) { $db->prepare('INSERT OR IGNORE INTO rec VALUES("notice","top-line","published",0,?,?,?,"The website")')->execute([json_encode(['title' => $n['text'], 'link' => $n['link'] ?? '', 'place' => 'bar'], JSON_UNESCAPED_UNICODE), mc_now(), mc_now()]); }
-    $db->exec('PRAGMA user_version=1'); $db->commit(); return $db;
+    $db->exec('PRAGMA user_version=3'); $db->commit(); return $db;
 }
 function mc_q(string $sql, array $a = []): PDOStatement { $sql = strtr($sql, '"', "'"); /* text, never a column name */ if (strpos($sql, ' ON CONFLICT(') !== false) { return mc_put_row($sql, $a); } $s = mc_db()->prepare($sql); $s->execute($a); return $s; }
 /** "INSERT … ON CONFLICT(key) DO UPDATE SET …" in two plain steps, because the server's SQLite may be older than that sentence. */
@@ -123,6 +130,8 @@ function mc_areas(): array {
         'forms' => ['Forms & Submissions', ['forms', 'submissions', 'own'], 'M4 13V5h16v8M4 13h5l1.500 3h3L15 13h5v6H4z'],
         'prayer' => ['Prayer & Testimonies', ['prayer', 'prayer_all', 'testimonies'], 'M12 20s-7-4.300-7-9.500A3.800 3.800 0 0112 8a3.800 3.800 0 017 2.500C19 15.700 12 20 12 20zM12 3v2'],
         'sermons' => ['Sermons & Videos', ['sermons'], 'M3 5h18v14H3zM10 9l5 3-5 3z'],
+        'devotions' => ['Daily Devotion', ['devotions'], 'M12 6.500C10 5 6.500 4.500 3.500 5v13.500c3-.5 6.500 0 8.500 1.500 2-1.500 5.500-2 8.500-1.500V5c-3-.5-6.500 0-8.500 1.500zM12 6.500V20'],
+        'homes' => ['Home Churches', ['homes'], 'M4 11l8-7 8 7M6 10v10h12V10M12 17.500s-2.800-2-2.800-4a1.500 1.500 0 012.800-.8 1.500 1.500 0 012.800.8c0 2-2.800 4-2.800 4z'],
         'ministries' => ['Ministries & Departments', ['ministries', 'own'], 'M12 11a3 3 0 100-6 3 3 0 000 6zM5 13a2.300 2.300 0 100-4.600M19 13a2.300 2.300 0 110-4.600M6.500 19c0-3.500 2.500-5.500 5.500-5.500s5.500 2 5.500 5.500M2.500 18c0-2 .8-3.300 2.200-3.800M21.500 18c0-2-.8-3.300-2.200-3.800'],
         'events' => ['Events & Announcements', ['events'], 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3v3H8z'],
         'giving' => ['Giving Information', ['giving'], 'M3 7h18v11H3zM3 11h18M6 15h4'],

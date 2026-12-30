@@ -1,0 +1,627 @@
+[
+ {
+  "id": "freehold",
+  "name": "Freehold",
+  "at": [
+   -0.2997,
+   36.0715
+  ],
+  "areas": [
+   {
+    "name": "Stadium flats",
+    "at": [
+     -0.2941,
+     36.0751
+    ]
+   },
+   {
+    "name": "Jarika"
+   },
+   {
+    "name": "Ngeera Estate",
+    "at": [
+     -0.3029,
+     36.0679
+    ]
+   },
+   {
+    "name": "Pinewood Apartment"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/w-women-800.webp",
+  "alt": "Two women from the church greet each other with a handshake and smiles",
+  "pos": "50% 30%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "racecourse",
+  "name": "Racecourse",
+  "at": [
+   -0.3112,
+   36.0699
+  ],
+  "areas": [
+   {
+    "name": "Racetrack",
+    "at": [
+     -0.3015,
+     36.074
+    ]
+   },
+   {
+    "name": "Zakayos",
+    "at": [
+     -0.3068,
+     36.0725
+    ]
+   },
+   {
+    "name": "Top Ten"
+   },
+   {
+    "name": "St Joseph"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/o-friends-780.webp",
+  "alt": "Two friends laugh together at a table, thumbs up",
+  "pos": "50% 30%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "langa-langa-mwisho",
+  "name": "Langa Langa mwisho",
+  "at": [
+   -0.3053,
+   36.069
+  ],
+  "areas": [
+   {
+    "name": "Satellite"
+   },
+   {
+    "name": "Langa Langa Primary",
+    "at": [
+     -0.3053,
+     36.0697
+    ]
+   },
+   {
+    "name": "Langalanga hospital",
+    "at": [
+     -0.3022,
+     36.0726
+    ]
+   },
+   {
+    "name": "Phladelphia"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/w-table-800.webp",
+  "alt": "Women and children gather around a table of food outdoors",
+  "pos": "50% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "pangani",
+  "name": "Pangani",
+  "at": [
+   -0.3052,
+   36.0758
+  ],
+  "areas": [
+   {
+    "name": "Lakeview",
+    "at": [
+     -0.3085,
+     36.078
+    ]
+   },
+   {
+    "name": "Kimathi",
+    "at": [
+     -0.3039,
+     36.0791
+    ]
+   },
+   {
+    "name": "Flamingo",
+    "at": [
+     -0.3004,
+     36.0787
+    ]
+   },
+   {
+    "name": "Phase two",
+    "at": [
+     -0.3031,
+     36.0813
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/o-embrace-800.webp",
+  "alt": "Two women greet each other with a wide smile and a hug",
+  "pos": "26% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "centre",
+  "name": "Centre",
+  "at": [
+   -0.2982,
+   36.0836
+  ],
+  "areas": [
+   {
+    "name": "Kaloleni 1",
+    "at": [
+     -0.3016,
+     36.0852
+    ]
+   },
+   {
+    "name": "Kaloleni 2",
+    "at": [
+     -0.3016,
+     36.0833
+    ]
+   },
+   {
+    "name": "Kaloleni 3",
+    "at": [
+     -0.3032,
+     36.0845
+    ]
+   },
+   {
+    "name": "Kivumbini",
+    "at": [
+     -0.3004,
+     36.0847
+    ]
+   },
+   {
+    "name": "Bondeni",
+    "at": [
+     -0.2938,
+     36.083
+    ]
+   },
+   {
+    "name": "Lumumba",
+    "at": [
+     -0.2955,
+     36.0821
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/loop-journey/sisters-1200.webp",
+  "alt": "Five women stand close together, smiling, outside the church",
+  "pos": "50% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "naka",
+  "name": "Naka",
+  "at": [
+   -0.2905,
+   36.1085
+  ],
+  "areas": [
+   {
+    "name": "Section 58",
+    "at": [
+     -0.2861,
+     36.0933
+    ]
+   },
+   {
+    "name": "Free area",
+    "at": [
+     -0.2959,
+     36.1229
+    ]
+   },
+   {
+    "name": "Ymca",
+    "at": [
+     -0.2894,
+     36.0923
+    ]
+   },
+   {
+    "name": "Kabachia",
+    "at": [
+     -0.2881,
+     36.0855
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/loop-journey/friends-1200.webp",
+  "alt": "Two women talk and laugh as they walk with their Bibles",
+  "pos": "50% 30%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "pipe-line",
+  "name": "Pipe Line",
+  "at": [
+   -0.3228,
+   36.1461
+  ],
+  "areas": [
+   {
+    "name": "Barnabas",
+    "at": [
+     -0.3205,
+     36.1508
+    ]
+   },
+   {
+    "name": "Mwariki B"
+   },
+   {
+    "name": "Mzee Wanyama"
+   },
+   {
+    "name": "Pema Estate"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/d-welcome-800.webp",
+  "alt": "Two women shake hands at the church door",
+  "pos": "50% 35%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "heshima",
+  "name": "Heshima",
+  "at": [
+   -0.28,
+   36.127
+  ],
+  "areas": [
+   {
+    "name": "White House",
+    "at": [
+     -0.2756,
+     36.1028
+    ]
+   },
+   {
+    "name": "Keratina",
+    "at": [
+     -0.2847,
+     36.1268
+    ]
+   },
+   {
+    "name": "Munyeki",
+    "at": [
+     -0.2794,
+     36.1305
+    ]
+   },
+   {
+    "name": "Lanet",
+    "at": [
+     -0.3042,
+     36.138
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/o-pray-800.webp",
+  "alt": "Friends stand in a close circle with their arms around each other, praying",
+  "pos": "50% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "milimani",
+  "name": "Milimani",
+  "at": [
+   -0.2752,
+   36.066
+  ],
+  "areas": [
+   {
+    "name": "Golf Course",
+    "at": [
+     -0.2705,
+     36.0589
+    ]
+   },
+   {
+    "name": "London",
+    "at": [
+     -0.2745,
+     36.054
+    ]
+   },
+   {
+    "name": "Bangladesh",
+    "at": [
+     -0.2865,
+     36.0514
+    ]
+   },
+   {
+    "name": "Showground",
+    "at": [
+     -0.2771,
+     36.063
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/six/eagles-talk-960.webp",
+  "alt": "Two men in suits talk after a service",
+  "pos": "50% 30%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "town",
+  "name": "Town (CBD)",
+  "at": [
+   -0.2885,
+   36.0715
+  ],
+  "areas": [
+   {
+    "name": "Ngala",
+    "at": [
+     -0.2904,
+     36.0752
+    ]
+   },
+   {
+    "name": "M Kahero"
+   },
+   {
+    "name": "Moi Fats"
+   },
+   {
+    "name": "Police Line"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/momentum/greeting-900.webp",
+  "alt": "People greet one another with handshakes in church",
+  "pos": "50% 35%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "mwariki",
+  "name": "Mwariki",
+  "at": [
+   -0.319,
+   36.0628
+  ],
+  "areas": [
+   {
+    "name": "Pembe Mbili",
+    "at": [
+     -0.3116,
+     36.065
+    ]
+   },
+   {
+    "name": "Eldoret"
+   },
+   {
+    "name": "Kaja Square"
+   },
+   {
+    "name": "Sewage",
+    "at": [
+     -0.3227,
+     36.0623
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/momentum/p-gather-800.webp",
+  "alt": "Friends talk around a dinner table",
+  "pos": "50% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "ponda-mali",
+  "name": "Ponda Mali",
+  "at": [
+   -0.3073,
+   36.0595
+  ],
+  "areas": [
+   {
+    "name": "Kipanga Way",
+    "at": [
+     -0.304,
+     36.0646
+    ]
+   },
+   {
+    "name": "Stima Line",
+    "at": [
+     -0.3058,
+     36.0645
+    ]
+   },
+   {
+    "name": "Rhonda",
+    "at": [
+     -0.3136,
+     36.0644
+    ]
+   },
+   {
+    "name": "Soko"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/d-tablecups-700.webp",
+  "alt": "Women share food and conversation at a long table",
+  "pos": "50% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "kenlands",
+  "name": "Kenlands",
+  "at": [
+   -0.2955,
+   36.06
+  ],
+  "areas": [
+   {
+    "name": "Shabab",
+    "at": [
+     -0.2963,
+     36.0588
+    ]
+   },
+   {
+    "name": "Nakuru West",
+    "at": [
+     -0.3015,
+     36.044
+    ]
+   },
+   {
+    "name": "Koinange",
+    "at": [
+     -0.2954,
+     36.0555
+    ]
+   },
+   {
+    "name": "Ngei Estate",
+    "at": [
+     -0.2918,
+     36.0614
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/serve/w-arms-700.webp",
+  "alt": "Two men greet each other with a warm embrace",
+  "pos": "50% 30%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "kaptembwo",
+  "name": "Kaptembwo",
+  "at": [
+   -0.2935,
+   36.047
+  ],
+  "areas": [
+   {
+    "name": "Holy Cross",
+    "at": [
+     -0.2953,
+     36.0535
+    ]
+   },
+   {
+    "name": "Weavers",
+    "at": [
+     -0.299,
+     36.0546
+    ]
+   },
+   {
+    "name": "Girhima",
+    "at": [
+     -0.2899,
+     36.0447
+    ]
+   },
+   {
+    "name": "Ngambo"
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/six/youth-circle-960.webp",
+  "alt": "People sit in a circle on the grass under the trees",
+  "pos": "50% 55%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ },
+ {
+  "id": "ngata",
+  "name": "Ngata",
+  "at": [
+   -0.266,
+   36.0215
+  ],
+  "areas": [
+   {
+    "name": "Olive Inn",
+    "at": [
+     -0.2724,
+     36.0364
+    ]
+   },
+   {
+    "name": "Zaburi",
+    "at": [
+     -0.2669,
+     36.025
+    ]
+   },
+   {
+    "name": "Baraka",
+    "at": [
+     -0.2723,
+     36.015
+    ]
+   },
+   {
+    "name": "Mercy Njeri",
+    "at": [
+     -0.2426,
+     36.0081
+    ]
+   }
+  ],
+  "line": "",
+  "photo": "assets/img/momentum/p-friends-800.webp",
+  "alt": "Three people share a meal and a conversation",
+  "pos": "40% 40%",
+  "place": "",
+  "when": "",
+  "status": "published"
+ }
+]

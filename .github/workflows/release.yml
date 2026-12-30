@@ -6,7 +6,18 @@ on:
 permissions: {contents: write}
 concurrency: {group: release, cancel-in-progress: false}
 jobs:
+  old-server:
+    # the web server runs PHP 7.4: the code must run there without a single warning
+    runs-on: ubuntu-latest
+    container: almalinux:8
+    steps:
+      - run: dnf -qy module enable php:7.4 && dnf -qy install php-cli php-json php-mbstring php-pdo php-xml php-gd git findutils
+      - uses: actions/checkout@v4
+      - run: |
+          for f in $(find . -name '*.php' -not -path './.git/*'); do php -l "$f" | grep -v '^No syntax' && exit 1; done
+          php .github/oldserver/check.php
   release:
+    needs: old-server
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

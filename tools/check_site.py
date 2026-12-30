@@ -7,6 +7,7 @@ ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__)
 SHELL = {"404.html", "gallery.html", "thursday-class.html"}  # the error page and two forwarding pages
 SUPPORT = ["we-care.html", "care-ministry.html", "tabitha-cornelius-store.html", "rehabilitation-programme.html"]
 bad = []
+DEVOTIONS = {d["id"] for d in json.loads((ROOT / "data/devotions.json").read_text(encoding="utf-8"))}
 
 
 class Page(html.parser.HTMLParser):
@@ -37,6 +38,9 @@ for n, p in pages.items():
         path, _, frag = u.partition("#"); path = urllib.parse.unquote(path.split("?")[0]) or n
         if path in ("./", "/"): path = "index.html"
         if path.startswith(("online-church", "admin", "api")): continue
+        if re.fullmatch(r"devotion-[a-z0-9-]+\.html", path):  # served by devotion.php from the store
+            if path[9:-5] not in DEVOTIONS: bad.append(f"{n}: no such devotion {u}")
+            continue
         if not (ROOT / path.lstrip("/")).exists(): bad.append(f"{n}: dead link {u}")
         elif frag and path in pages and path not in SHELL and frag not in pages[path].ids and "=" not in frag: bad.append(f"{n}: no such place {u}")
     if n in SHELL: continue

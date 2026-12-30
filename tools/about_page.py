@@ -99,6 +99,14 @@ def life():
     return f"""<p class="fd al-more"><a class="fd-link" href="departments.html">Serve in a department{GO}</a><a class="fd-link" href="home-churches.html">Find a home church{GO}</a><a class="fd-link" href="community-outreach.html">Our community outreach{GO}</a></p>"""
 
 
+# ------------------------------------------------------------------ the Daily Devotion
+def moment():
+    return f"""<section class="fd am" aria-labelledby="am-h"><a href="daily-devotion.html">
+ <figure><img src="{P}worship-open-hands-938.webp" srcset="{P}worship-open-hands-640.webp 640w, {P}worship-open-hands-938.webp 938w" sizes="(max-width:760px) 86vw, 420px" width="938" height="1173" alt="A worshipper stands with open hands during a service at LCC" loading="lazy" decoding="async"></figure>
+ <div><h2 id="am-h">A Moment <em>in the Word</em></h2><p>Take a moment to pause, reflect on Scripture and grow in your walk with God.</p><blockquote>Thy word is a lamp unto my feet, and a light unto my path. <cite>Psalm 119:105</cite></blockquote><span class="btn ah-go">Read Daily Devotion</span></div></a>
+</section>"""
+
+
 # ------------------------------------------------------------------ join the family
 def join(C):
     sun = "".join(f'<div><dt>{e(i["name"])}</dt><dd>{e(i["time"].split(" ")[0])}<small> to {e(i["time"].split(" – ")[-1])}</small></dd></div>' for i in C["services"]["items"] if i["day"] == "Sunday")

@@ -63,3 +63,14 @@
   function fit() { all('.fr').forEach(function (f) { var w = +f.getAttribute('data-w'), k = Math.min(1, f.clientWidth / w); f.firstElementChild.style.transform = 'scale(' + k + ')'; f.style.height = f.getAttribute('data-h') * k + 'px'; }); }
   if (d.querySelector('.fr')) { fit(); addEventListener('resize', fit); }
 })();
+
+/* Home Churches: press the map to place a zone; see the photograph as the circle it will be */
+(function () {
+  var W = 35.985, E = 36.185, S = -.36, N = -.235, m = document.querySelector('[data-place]'), f = document.querySelector('[data-focus]');
+  if (m) {
+    var la = document.querySelector('[name=lat]'), ln = document.querySelector('[name=lng]'), i = m.querySelector('i');
+    var put = function () { var a = parseFloat(la.value), o = parseFloat(ln.value), ok = a <= N && a >= S && o >= W && o <= E; i.hidden = !ok; if (ok) { i.style.left = (o - W) / (E - W) * 100 + '%'; i.style.top = (N - a) / (N - S) * 100 + '%'; } };
+    m.addEventListener('click', function (e) { var r = m.getBoundingClientRect(); ln.value = (W + (e.clientX - r.left) / r.width * (E - W)).toFixed(5); la.value = (N - (e.clientY - r.top) / r.height * (N - S)).toFixed(5); put(); }); la.addEventListener('input', put); ln.addEventListener('input', put); put();
+  }
+  if (f) { var go = function () { var g = f.querySelector('.ph-s img'); if (g) g.style.objectPosition = f.querySelector('[name=px]').value + '% ' + f.querySelector('[name=py]').value + '%'; }; f.addEventListener('input', go); new MutationObserver(go).observe(f.querySelector('.ph-s'), { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] }); go(); }
+})();

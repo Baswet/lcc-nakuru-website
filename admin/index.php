@@ -56,14 +56,14 @@ if (!mc_me()) {
             $good = password_verify((string)($_POST['pass'] ?? ''), $r['hash'] ?? '$2y$10$abcdefghijklmnopqrstuuW0R0ZK5yq0d8yq0d8yq0d8yq0d8yq0d'); // the same work whether or not the name exists
             if ($r && $good) {
                 session_regenerate_id(true); $go = (string)($_SESSION['want'] ?? ''); $_SESSION = ['uid' => (int)$r['id'], 'seen' => time(), 'mark' => substr(hash('sha256', $r['hash']), 0, 16)];
-                mc_me(mc_load_user((int)$r['id'])); $_SESSION['admin'] = mc_can('events', 'sermons'); $_SESSION['user'] = mc_me()['name']; mc_q('UPDATE users SET seen=? WHERE id=?', [mc_now(), $r['id']]); mc_q('DELETE FROM tries WHERE who=?', [$un]); mc_log('Access', 'Signed in'); mc_to($go);
+                mc_me(mc_load_user((int)$r['id'])); $_SESSION['admin'] = mc_can('events', 'sermons'); $_SESSION['devotions'] = mc_can('devotions'); $_SESSION['user'] = mc_me()['name']; mc_q('UPDATE users SET seen=? WHERE id=?', [mc_now(), $r['id']]); mc_q('DELETE FROM tries WHERE who=?', [$un]); mc_log('Access', 'Signed in'); mc_to($go);
             }
             mc_tries($ip, true); mc_tries($un, true); $say = 'That name and password do not match.'; http_response_code(401);
         }
     } elseif (($_SERVER['QUERY_STRING'] ?? '') !== '' && preg_match('~^(go|manage)=[\w&=%.+-]*$~', (string)$_SERVER['QUERY_STRING'])) { $_SESSION['want'] = (string)$_SERVER['QUERY_STRING']; }
     mc_door('LCC Management Centre', mc_form('login', mc_in('user', 'Username or email', mc_s('user', 120), 'text', 'autocomplete="username" autocapitalize="none" required autofocus') . mc_in('pass', 'Password', '', 'password', 'autocomplete="current-password" required') . '<button>Sign in</button>') . '<details><summary>I have forgotten my password</summary><p>Ask a Super Administrator. They can send you a link to choose a new one.</p></details>', $say, $ok);
 }
-$_SESSION['admin'] = mc_can('events', 'sermons'); // lets the public pages show this person their own unpublished events and sermons
+$_SESSION['admin'] = mc_can('events', 'sermons'); $_SESSION['devotions'] = mc_can('devotions'); // lets the public pages show this person their own unpublished events and sermons
 
 // ---------- requests from the editor and the library
 if ($api !== '') { mc_api($api); }
@@ -71,7 +71,7 @@ if (mc_g('view') === 'preview') { mc_preview(mc_g('p', 80)); }
 
 // ---------- events and sermons keep their own managers
 $m = mc_g('manage', 10);
-if (in_array($m, ['banners', 'sermons'], true)) { mc_need($m === 'banners' ? 'events' : 'sermons'); manage($m, $act); }
+if (in_array($m, ['banners', 'sermons', 'devotions', 'homes'], true)) { mc_need($m === 'banners' ? 'events' : $m); manage($m, $act); }
 
 // ---------- changes
 if ($post) {
@@ -101,6 +101,8 @@ switch (mc_g('go', 20)) {
     case 'forms': mc_forms_screen(); break;
     case 'prayer': mc_prayer_screen(); break;
     case 'sermons': mc_to('manage=sermons');
+    case 'devotions': mc_to('manage=devotions');
+    case 'homes': mc_homes_requests(); break;
     case 'ministries': mc_ministries_screen(); break;
     case 'events': mc_need('events'); if (mc_g('tab') === 'notices') { mc_notices_screen(); } if (mc_g('tab') === 'prayer') { mc_prayer_services(); } mc_to('manage=banners');
     case 'giving': mc_giving_screen(); break;

@@ -4,7 +4,7 @@
 Usage:  python3 tools/build.py            (writes *.html, sitemap.xml, robots.txt in the site root)
 Only facts in content.json are published. Unverified items carry "verified": false and render as "to be confirmed".
 """
-import hashlib, itertools, json, html, datetime, pathlib, re, sys, urllib.parse
+import hashlib, itertools, json, html, datetime, pathlib, re, shutil, subprocess, sys, urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import contact_page  # contact.html
@@ -19,6 +19,7 @@ import watch_live  # the WATCH LIVE invitation to the online church
 import found_pages  # values, history, four components, milestones, emblem verse, leadership
 import studio_pages  # emblem-led sections: home, about, ministries, visit
 import departments_page  # departments.html and the nine department pages
+import homes_page
 import outreach_pages  # community outreach, care, store, child of destiny, thursday class, home churches
 import momentum_page, youth_film
 import conference_page, destiny_page, truth_page, support, wecare_page  # we-care.html
@@ -189,6 +190,8 @@ def pre_footer():
             f'<a class="btn btn-ghost-light" href="{watch_live.URL}">Watch live</a></p></div></section>')
 
 
+DEVOTION_CSS = '\n<link rel="stylesheet" href="assets/css/devotion.css">'
+DEVOTION_JS = '\n<script src="assets/js/devotion.js" defer></script>'
 ABOUT_CSS = '\n<link rel="stylesheet" href="assets/css/about.css">'
 ABOUT_JS = '\n<script src="assets/js/about.js" defer></script>'
 STAGE_CSS = '\n<link rel="stylesheet" href="assets/css/stage.css">'
@@ -234,9 +237,9 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="apple-touch-icon" href="assets/img/brand/lcc-icon-192.png">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}{departments_landing.CSS if 'class="sv sv-dep dn"' in body else ""}
+<link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}{homes_page.CSS if 'class="hm"' in body else ""}{departments_landing.CSS if 'class="sv sv-dep dn"' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
-<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{SERMON_CSS if slug == "sermons.html" else ""}{STAGE_CSS if 'class="es"' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{momentum_page.CSS if 'class="sv sv-mo mt"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}
+<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{SERMON_CSS if slug == "sermons.html" else ""}{STAGE_CSS if 'class="es"' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{momentum_page.CSS if 'class="sv sv-mo mt"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}{DEVOTION_CSS if 'class="dv' in body else ""}
 <script>document.documentElement.classList.add('js')</script>
 {ld}
 </head>
@@ -255,10 +258,10 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <main id="main" tabindex="-1">
 {body}
 </main>
-{"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or 'class="sv ' in body or 'class="st jr ' in body else pre_footer()}
+{"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or slug in ("daily-devotion.html", "home-churches.html") or 'class="sv ' in body or 'class="st jr ' in body else pre_footer()}
 {site_footer()}
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{SERMON_JS if 'data-sermons' in body else ""}{STAGE_JS if 'class="es"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{homes_page.JS if 'class="hm"' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{SERMON_JS if 'data-sermons' in body else ""}{STAGE_JS if 'class="es"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}{DEVOTION_JS if 'class="dv' in body else ""}
 </body>
 </html>
 """
@@ -278,7 +281,7 @@ def welcome_hero():
  <img class="wc-pic" src="{d}-1400.webp" srcset="{d}-800.webp 800w, {d}-1400.webp 1400w, {d}-2000.webp 2000w" sizes="(max-width:760px) 740px, 100vw" width="2000" height="1333" fetchpriority="high" alt="A Sunday service at LCC, seen from the back of the hall: the congregation stands facing the choir and a white cross">
  {studio_pages.welcome_ring()}
  <div class="wc-in">
-  <h1 id="welcome-h">Welcome to church<span class="sr-only"> at Life Celebration Centre, Nakuru</span></h1>
+  <h1 id="welcome-h" class="wc-h"><span class="wc-w">Welcome</span> <span class="wc-o">Home</span><span class="sr-only"> to Life Celebration Centre, Nakuru</span></h1>
   <p>There is room for you at Life Celebration Centre, on General Kariba Street in Nakuru.</p>
   <div class="wc-act"><a class="btn btn-clay" href="visit.html">Plan your visit</a><a class="wc-link" href="sermons.html">Watch a message</a></div>
  </div>
@@ -442,6 +445,8 @@ f"""
 
 {story_pages.family(C['about']['family'], photo_url, photo_alt)}
 
+{about_page.moment()}
+
 {about_page.join(C)}
 </div>
 """, current="about.html")
@@ -600,14 +605,26 @@ for _slug, _title, _desc, _body in departments_page.pages(C):
     P[_slug] = page(_slug, _title, _desc, _body, current="departments.html")
 for _slug, _title, _desc, _body in outreach_pages.pages(C):
     P[_slug] = page(_slug, _title, _desc, _body, current="home-churches.html" if _slug == "home-churches.html" else "community-outreach.html")
+P["home-churches.html"] = page("home-churches.html", "Home Churches", homes_page.DESC, homes_page.body(C, prayer_page.when(C, "home-churches")), current="home-churches.html")
 P["we-care.html"] = page("we-care.html", "We-Care Welfare Ministry", wecare_page.DESC, wecare_page.render(C), current="we-care.html")
+
+# ---- Daily Devotion: written by private/devotions.php, which also serves it live (devotion.php). This copy is what rests in the folder.
+def devotion_body():
+    php = shutil.which("php") or "D:/xampp/php/php.exe"
+    code = "require 'private/devotions.php'; $c = lcc_read_content(); $n = lcc_now(); $l = dv_live($n); echo dv_main($l, $l[0] ?? null, false, dv_ask([]), $n, $c['site']['url']);"
+    return subprocess.run([php, "-r", "require 'private/bootstrap.php'; " + code], cwd=ROOT, check=True, capture_output=True).stdout.decode("utf-8")
+
+
+DEVOTIONS = [d for d in json.loads((ROOT / "data/devotions.json").read_text(encoding="utf-8")) if d["date"] <= TODAY]
+P["daily-devotion.html"] = page("daily-devotion.html", "Daily Devotion", "Begin your day with God. A Scripture, a short reflection and a prayer for every day from Life Celebration Centre (LCC) Nakuru.", devotion_body(), current=None)
 
 P["privacy.html"] = page("privacy.html", "Privacy notice", "How the LCC Nakuru website handles your information, prayer requests, cookies and YouTube embeds.",
 f"""
 <div class="wrap"><header class="page-hero"><span class="eyebrow">Privacy</span><h1>Your privacy.</h1></header></div>
 <section class="sec"><div class="wrap prose">
 <h2>What we collect</h2><p>We collect only what you send through our contact, visit and prayer forms: your name (optional for prayer), how to reach you, and your message. Messages are stored privately on this website’s server and read by the church office. Prayer requests are never published and are read only by the LCC pastors or, if you choose so on the form, by the prayer team as well.</p>
-<h2>Offering to serve, gifts for the Store, and home churches</h2><p>When you register for a department, offer to help with outreach, tell us about a gift, ask about a home church near you, ask a question about a ministry, or ask for a call about the rehabilitation programme, we keep the details on that form: your name, phone number, email if you give it, the area you live in if you ask about a home church, and your answers. They are stored in a private part of this website’s server, read only by the church office and the team concerned, and never shown publicly. We ask nothing about health or money, so please leave those out. Ask us at any time and we will delete them.</p>
+<h2>Offering to serve, gifts for the Store, and home churches</h2><p>When you register for a department, offer to help with outreach, tell us about a gift, ask to join a home church, ask a question about a ministry, or ask for a call about the rehabilitation programme, we keep the details on that form: your name, phone number, email if you give it, the area you live in if you ask about a home church, and your answers. They are stored in a private part of this website’s server, read only by the church office and the team concerned, and never shown publicly. We ask nothing about health or money, so please leave those out. Ask us at any time and we will delete them.</p>
+<h2>Your location</h2><p>The Home Churches map asks for your location only when you press “Find a Home Church Near Me”. Your device compares it with our zones and the website does not send or keep it.</p>
 <h2>Cookies and embeds</h2><p>This site sets no tracking cookies. Videos use YouTube's privacy-enhanced mode (youtube-nocookie.com) and only load after you press play. When you play a video, YouTube's own privacy policy applies. Video thumbnails are loaded from YouTube's image servers.</p>
 <h2>Photographs</h2><p>Photographs of church life are published with the church's approval. If you appear in one and would like it removed, please contact the church office.</p>
 <h2>Fonts</h2><p>Fonts are served from this website, not from a third party.</p>
@@ -625,7 +642,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/sermons.css", "assets/js/sermons.js", "assets/css/stage.css", "assets/js/stage.js", "assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/css/momentum.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/devotion.css", "assets/js/devotion.js", "assets/css/homes.css", "assets/js/homes.js", "assets/css/sermons.css", "assets/js/sermons.js", "assets/css/stage.css", "assets/js/stage.js", "assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/css/momentum.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():
@@ -634,7 +651,7 @@ def main():
             src = re.sub(r'\b(href|src|data-pic)="(?!https?:|#|/|tel:|mailto:)(?:\./)?', lambda m: f'{m[1]}="{ROOT_PATH}', src)
         (ROOT / name).write_text(src, encoding="utf-8", newline="\n")
     urls = [n for n in P if n != "404.html"]
-    sm = "".join(f"<url><loc>{BASE if u == 'index.html' else BASE + u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls)
+    sm = "".join(f"<url><loc>{BASE if u == 'index.html' else BASE + u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls + [f"devotion-{d['id']}.html" for d in DEVOTIONS])
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n', encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /private/\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8", newline="\n")
     # old v2.2 address: the gallery now lives on the News & gallery page

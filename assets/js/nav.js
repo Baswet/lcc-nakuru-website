@@ -3,7 +3,7 @@
   'use strict';
   var d = document, nv = d.getElementById('site-nav'), btn = d.querySelector('.menu-toggle'), head = d.querySelector('.site-header');
   if (!nv || !btn) return;
-  var win = nv.querySelector('.nv-win'), whole = nv.querySelector('.nv-pic'), size = (d.getElementById('nv-more') || nv).querySelector('.nv-l'), has = [].slice.call(nv.querySelectorAll('.nv-has')), base = nv.getAttribute('data-pic');
+  var win = nv.querySelector('.nv-win'), size = (d.getElementById('nv-more') || nv).querySelector('.nv-l'), has = [].slice.call(nv.querySelectorAll('.nv-has')), base = nv.getAttribute('data-pic');
   var wide = window.matchMedia('(min-width:1100px)'), fine = window.matchMedia('(hover:hover) and (pointer:fine)');
   var now = null, timer = 0, shown = '';
   [].forEach.call(nv.querySelectorAll('.nv-t,.nv-l'), function (u) { [].forEach.call(u.children, function (li, i) { li.style.setProperty('--n', i); }); });
@@ -14,8 +14,7 @@
     if (!src || src === shown) return;
     shown = src;
     var im = new Image(); im.alt = ''; im.decoding = 'async'; im.style.objectPosition = pos || '50% 50%';
-    im.onload = function () { if (shown !== src) return; win.appendChild(im); while (win.children.length > 2) win.removeChild(win.firstChild);
-      var c = im.cloneNode(); c.style.objectPosition = ''; whole.appendChild(c); while (whole.children.length > 1) whole.removeChild(whole.firstChild); };
+    im.onload = function () { if (shown !== src) return; win.appendChild(im); while (win.children.length > 2) win.removeChild(win.firstChild); };
     im.src = src;
   };
   var at = function (a) {
@@ -26,7 +25,7 @@
   };
   /* every panel has the size of the one that holds Departments, measured from its list, and hangs from the middle of its item, never past the edge of the window */
   var fit = function (li) {
-    var l = size, i = li.getBoundingClientRect(), h = head.getBoundingClientRect(), pic = parseFloat(getComputedStyle(nv).getPropertyValue('--pic')) || 148;
+    var l = size, i = li.getBoundingClientRect(), h = head.getBoundingClientRect(), pic = parseFloat(getComputedStyle(nv).getPropertyValue('--pic')) || 180;
     var w = Math.max(l.offsetWidth + pic + 52, 330), t = Math.max(l.offsetHeight + 36, 156), max = d.documentElement.clientWidth - w - 16;
     nv.style.setProperty('--sw', w + 'px'); nv.style.setProperty('--sh', t + 'px');
     nv.style.setProperty('--sx', Math.max(16, Math.min(i.left + i.width / 2 - w / 2, max)) - h.left + 'px');
@@ -46,7 +45,7 @@
     clearTimeout(timer);
     if (now === li) return;
     if (now) { now.classList.remove('open'); key(now).setAttribute('aria-expanded', 'false'); }
-    now = li; nv.setAttribute('data-shape', li.getAttribute('data-shape'));
+    now = li;
     li.classList.add('open'); key(li).setAttribute('aria-expanded', 'true');
     at(li.querySelector('.nv-l a[aria-current][data-pic]') || li.querySelector('.nv-l a[data-pic]'));
     if (wide.matches) { fit(li); nv.classList.add('on'); scrim.classList.add('on'); d.body.classList.add('nv-open'); }

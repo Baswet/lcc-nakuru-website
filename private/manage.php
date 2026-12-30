@@ -1,14 +1,15 @@
 <?php
 declare(strict_types=1);
-// The Event Banner Manager and the Sermon Manager. Loaded by admin/index.php after sign-in; every POST has passed the csrf check there.
+// The Event Banner Manager, the Sermon Manager and the Daily Devotion. Loaded by admin/index.php after sign-in; every POST has passed the csrf check there.
 require_once __DIR__ . '/stores.php';
+require_once __DIR__ . '/homes.php';
 
 const SERMON_CATS = ['sermon' => 'Messages', 'service' => 'Sunday services', 'praise' => 'Praise Express', 'special' => 'Special services', 'worship' => 'Worship', 'conference' => 'Conference', 'story' => 'Stories'];
 const BANNER_CATS = ['Conference', 'Sunday service', 'Prayer', 'Youth', 'Men', 'Women', 'Children', 'Outreach', 'Leadership', 'Celebration', 'Other'];
 const BANNER_TONES = ['navy' => 'Deep navy', 'royal' => 'Royal blue', 'red' => 'Dark red', 'ember' => 'Dark ember', 'night' => 'Near black', 'ivory' => 'Ivory'];
 const BANNER_MOVES = ['reveal' => 'Diagonal reveal', 'slide' => 'Slide across', 'rise' => 'Rise from below', 'zoom' => 'Slow zoom', 'fade' => 'Fade'];
 
-function mg_tell(string $m, bool $ok = true): void { $_SESSION['flash'] = [$m, $ok]; if ($ok) { $t = mc_s('title', 90); if ($t === '') { foreach (lcc_store(mc_g('manage', 10) === 'sermons' ? 'sermons' : 'banners')['items'] as $x) { if ($x['id'] === mc_s('id', 80)) { $t = $x['title']; } } } mc_log(mc_g('manage', 10) === 'sermons' ? 'Sermons' : 'Events', strtok($m, '.') . ($t !== '' ? ': “' . $t . '”' : '')); } }
+function mg_tell(string $m, bool $ok = true): void { $_SESSION['flash'] = [$m, $ok]; if ($ok) { $t = mc_s('title', 90); if ($t === '') { foreach (lcc_store(in_array(mc_g('manage', 10), ['sermons', 'devotions', 'homes'], true) ? mc_g('manage', 10) : 'banners')['items'] as $x) { if ($x['id'] === mc_s('id', 80)) { $t = $x['title'] ?? $x['name']; } } } mc_log(['sermons' => 'Sermons', 'devotions' => 'Devotions', 'homes' => 'Home Churches'][mc_g('manage', 10)] ?? 'Events', strtok($m, '.') . ($t !== '' ? ': “' . $t . '”' : '')); } }
 function mg_go(string $q): void { if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_SESSION['flash'][1])) { try { mc_publish(); } catch (Throwable $e) { error_log('LCC publish: ' . $e->getMessage()); } } header('Location: ./?' . $q, true, 303); exit; }
 function mg_who(): string { return (string)(mc_me()['name'] ?? 'The website'); }
 function mg_hid(string $a, string $id = ''): string { return '<input type="hidden" name="csrf" value="' . lcc_e(lcc_csrf_token()) . '"><input type="hidden" name="action" value="' . $a . '">' . ($id !== '' ? '<input type="hidden" name="id" value="' . lcc_e($id) . '">' : ''); }
@@ -26,7 +27,7 @@ function mg_del(string $act, string $id, string $title): string { return '<detai
 
 function manage(string $view, string $act): void {
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$_POST) { mg_tell('Not saved. The pictures together were too large for the server. Use smaller ones.', false); mg_go('manage=' . $view); }
-    if ($view === 'banners') { banners_page($act); } else { sermons_page($act); }
+    if ($view === 'banners') { banners_page($act); } elseif ($view === 'devotions') { devotions_page($act); } elseif ($view === 'homes') { homes_page($act); } else { sermons_page($act); }
 }
 
 // ---------------------------------------------------------------- Event Banner Manager
@@ -207,10 +208,135 @@ function sermon_form(array $v, string $err, array $speakers): string {
 <?php return (string)ob_get_clean();
 }
 
+// ---------------------------------------------------------------- Daily Devotion
+/** What still has to be written before visitors may read it; '' when it is complete. */
+function devotion_gap(array $d): string {
+    foreach (['category' => 'Choose a category.', 'ref' => 'Give the Scripture reference, such as Psalm 23:1.', 'verse' => 'Type the Scripture passage.', 'intro' => 'Write the short introduction for the list.', 'body' => 'Write the message.', 'life' => 'Write how it touches everyday life.', 'practice' => 'Give one thing to do today.', 'prayer' => 'Write the prayer.', 'photo' => 'Choose a photograph.', 'alt' => 'Say what the photograph shows, for people who cannot see it.'] as $k => $m) { if (trim((string)($d[$k] ?? '')) === '') { return $m; } }
+    if (empty($d['questions'])) { return 'Write at least one question to reflect on.'; }
+    if (($d['kind'] ?? 'new') !== 'new' && trim((string)($d['source'] ?? '')) === '') { return 'Say whose teaching this is and where it was published.'; }
+    return '';
+}
+function devotions_page(string $act): void {
+    $s = function (string $k, int $max = 300): string { return lcc_clean(is_string($_POST[$k] ?? null) ? $_POST[$k] : '', $max); };
+    $items = lcc_store('devotions')['items']; $id = $s('id', 80); $err = ''; $form = null; $live = ['draft' => 'Draft', 'scheduled' => 'Scheduled', 'published' => 'Published'];
+    if ($act === 'devotion_do') {
+        $do = $s('do', 12); $x = mg_find($items, $id); $gap = $x && $do === 'publish' ? devotion_gap($x) : ''; if ($x && $do === 'publish' && $gap === '') { foreach ($items as $y) { if ($y['id'] !== $id && $y['date'] === $x['date'] && ($y['status'] ?? '') === 'published') { $gap = '“' . $y['title'] . '” is already set for ' . mg_day($x['date']) . '. Choose another day.'; } } } if (!$x || !in_array($do, ['publish', 'unpublish', 'delete'], true)) { mg_go('manage=devotions'); }
+        if ($gap !== '') { mg_tell('Not published. ' . $gap, false); mg_go('manage=devotions&edit=' . rawurlencode($id)); }
+        $ok = lcc_store_change('devotions', function ($a) use ($do, $id) { $o = []; foreach ($a as $v) { if ($v['id'] === $id) { if ($do === 'delete') { continue; } $v['status'] = $do === 'publish' ? 'published' : 'draft'; $v['updated'] = lcc_now()->format('c'); $v['updated_by'] = mg_who(); } $o[] = $v; } return $o; });
+        $wait = $x['date'] > lcc_now()->format('Y-m-d'); mg_tell($ok ? ['publish' => $wait ? 'Ready. It will appear on ' . mg_day($x['date']) . '.' : 'Published. It is on the website now.', 'unpublish' => 'Taken off the website and kept as a draft.', 'delete' => 'Deleted.'][$do] : 'Could not save.', $ok); mg_go('manage=devotions');
+    }
+    if ($act === 'devotion_save') {
+        $was = $s('was', 80); $old = $was !== '' ? mg_find($items, $was) : null; $do = $s('do', 12); $v = $old ?? [];
+        foreach (['title' => 90, 'date' => 10, 'category' => 40, 'ref' => 60, 'verse' => 900, 'intro' => 200, 'body' => 9000, 'life' => 2500, 'practice' => 500, 'prayer' => 1500, 'photo' => 200, 'alt' => 200, 'pos' => 9, 'kind' => 10, 'source' => 300, 'source_url' => 400] as $k => $m) { $v[$k] = $s($k, $m); }
+        if (!in_array($v['category'], DV_CATS, true)) { $v['category'] = ''; } if (!isset(DV_KINDS[$v['kind']])) { $v['kind'] = 'new'; } if (!in_array($v['pos'], ['50% 20%', '50% 50%', '50% 80%'], true)) { $v['pos'] = $old['pos'] ?? '50% 35%'; }
+        $v['questions'] = array_values(array_filter([$s('q1', 240), $s('q2', 240)], 'strlen')); $known = devotion_videos($items); $v['videos'] = []; foreach (['v1', 'v2', 'v3'] as $k) { $y = $s($k, 11); if (isset($known[$y])) { $v['videos'][$y] = $known[$y]; } } $v['videos'] = array_values($v['videos']);
+        if ($v['title'] === '') { $err = 'Give it a title.'; } elseif (!lcc_is_date($v['date'])) { $err = 'Choose the day it is for.'; } elseif ($v['photo'] !== '' && dv_pic($v['photo'], '', '') === '') { $err = 'That photograph is no longer in the library. Choose another.'; } elseif ($v['source_url'] !== '' && !preg_match('~^https://[^\s"<>]+$~', $v['source_url'])) { $err = 'The link to the original must begin with https://'; }
+        $go = $do === 'publish' || ($old && ($old['status'] ?? '') === 'published' && $do !== 'draft'); if ($err === '' && $go) { $err = devotion_gap($v); }
+        if ($err === '' && $go) { foreach ($items as $x) { if ($x['id'] !== $was && $x['date'] === $v['date'] && ($x['status'] ?? '') === 'published') { $err = '“' . $x['title'] . '” is already set for ' . mg_day($v['date']) . '. Choose another day, or save this one as a draft.'; } } }
+        if ($err === '') {
+            $now = lcc_now()->format('c'); if (!$old) { $b = trim((string)preg_replace('~[^a-z0-9]+~', '-', strtolower(str_replace(['’', "'"], '', function_exists('iconv') ? (string)@iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $v['title']) : $v['title']))), '-') ?: 'devotion'; $b = substr($b, 0, 60); $n = $b; $i = 1; while (mg_find($items, $n)) { $n = $b . '-' . (++$i); } $v['id'] = $n; $v['created'] = $now; $v['created_by'] = mg_who(); }
+            $v['status'] = $go ? 'published' : 'draft'; $v['updated'] = $now; $v['updated_by'] = mg_who(); $ok = lcc_store_change('devotions', function ($a) use ($v) { $a = array_filter($a, function ($x) use ($v) { return $x['id'] !== $v['id']; }); $a[] = $v; return dv_sort($a); }); $st = dv_state($v);
+            mg_tell(!$ok ? 'Could not save. Check that the private folder can be written to.' : ['draft' => 'Saved as a draft. It is not on the website.', 'scheduled' => 'Ready. It will appear on ' . mg_day($v['date']) . ' by itself.', 'published' => 'Published. It is on the website now.'][$st], $ok); mg_go('manage=devotions' . ($do === 'preview' ? '&preview=' : '&saved=') . rawurlencode($v['id']));
+        }
+        $v['status'] = $old['status'] ?? 'draft'; $v['was'] = $was; $form = $v;
+    }
+    if (isset($_GET['preview'])) { $x = mg_find($items, mc_g('preview', 80)); if ($x) { mg_page('Preview: ' . $x['title'], 'devotions', preview_frames('../devotion.php?preview=' . rawurlencode($x['id']), 'manage=devotions&edit=' . rawurlencode($x['id']), mg_hid('devotion_do', $x['id']), ($x['status'] ?? '') === 'published')); } }
+    if ($form === null && isset($_GET['edit'])) { $form = mg_find($items, mc_g('edit', 80)); if ($form) { $form['was'] = $form['id']; } }
+    if ($form === null && isset($_GET['new'])) { $day = lcc_now()->format('Y-m-d'); foreach ($items as $x) { if (($x['status'] ?? '') === 'published' && $x['date'] >= $day) { $day = lcc_when($x['date'])->modify('+1 day')->format('Y-m-d'); } } $form = ['date' => $day, 'was' => '', 'kind' => 'new']; }
+    if ($form !== null) { mg_page($form['was'] === '' ? 'Write a devotion' : 'Edit: ' . $form['title'], 'devotions', devotion_form($form, $err, devotion_videos($items))); }
+    $L = dv_sort($items); $n = ['published' => 0, 'scheduled' => 0, 'draft' => 0]; foreach ($L as $v) { $n[dv_state($v)]++; } $pick = mc_g('show', 12); $top = dv_live()[0] ?? null; ob_start(); ?>
+<div class="top"><p class="lead"><?= $top ? 'On the website now: <b>' . lcc_e($top['title']) . '</b>, ' . lcc_e(mg_day($top['date'])) . ($top['date'] === lcc_now()->format('Y-m-d') ? '.' : '. There is none for today, so the page shows the latest one and says its date.') : 'Nothing is published yet.' ?> A devotion set for a later day appears by itself.</p><a class="btn" href="?manage=devotions&amp;new=1">Write a devotion</a></div>
+<?= mg_tiles('devotions', ['' => ['Total', count($L)], 'published' => ['Published', $n['published']], 'scheduled' => ['Scheduled', $n['scheduled']], 'draft' => ['Drafts', $n['draft']]], $pick) ?>
+<label class="find">Find a devotion<input type="search" data-find autocomplete="off"></label>
+<table class="list"><caption class="sr">Devotions, newest first</caption><thead><tr><th>Picture</th><th>Title</th><th>Category</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<?php foreach ($L as $v): $st = dv_state($v); if ($pick !== '' && $pick !== $st) { continue; } $e = rawurlencode($v['id']); ?>
+<tr data-find-in="<?= lcc_e(dv_low($v['title'] . ' ' . ($v['ref'] ?? '') . ' ' . ($v['category'] ?? ''))) ?>"><td data-l="Picture"><?= !empty($v['photo']) ? '<img src="../' . lcc_e($v['photo']) . '" alt="" width="112" height="63" loading="lazy">' : '' ?></td><td data-l="Title"><a href="?manage=devotions&amp;edit=<?= $e ?>"><b><?= lcc_e($v['title']) ?></b></a><small><?= lcc_e($v['ref'] ?? '') ?></small></td><td data-l="Category"><?= lcc_e($v['category'] ?? '') ?></td><td data-l="Date"><?= lcc_e(mg_day($v['date'])) ?></td><td data-l="Status"><span class="st s-<?= $st ?>"><?= $live[$st] ?></span></td>
+<td data-l="Actions"><div class="acts"><a href="?manage=devotions&amp;edit=<?= $e ?>">Edit</a><a href="?manage=devotions&amp;preview=<?= $e ?>">Preview</a><form method="post"><?= mg_hid('devotion_do', $v['id']) ?><button class="link" name="do" value="<?= $st === 'draft' ? 'publish">Publish' : 'unpublish">Unpublish' ?></button></form><?= mg_del('devotion_do', $v['id'], $v['title']) ?></div></td></tr>
+<?php endforeach; ?></tbody></table><p class="none" data-empty hidden>Nothing here.</p>
+<?php mg_page('Daily Devotion', 'devotions', (string)ob_get_clean());
+}
+/** Every message a devotion may point to: the sermon library, and those other devotions already use. */
+function devotion_videos(array $items): array {
+    $o = []; foreach ($items as $d) { foreach ($d['videos'] ?? [] as $v) { $o[$v['id']] = $v; } }
+    foreach (lcc_sermon_sort(lcc_store('sermons')['items']) as $v) { if (($v['status'] ?? '') === 'published' && !isset($o[$v['id']])) { $o[$v['id']] = ['id' => $v['id'], 'title' => $v['title'], 'speaker' => $v['speaker'] ?? '', 'line' => $v['description'] ?? '']; } } return $o;
+}
+function devotion_form(array $v, string $err, array $videos): string {
+    $e = function (string $k) use ($v): string { return lcc_e((string)($v[$k] ?? '')); }; $live = ($v['status'] ?? '') === 'published' && $v['was'] !== ''; $q = array_pad($v['questions'] ?? [], 2, ''); $has = array_pad(array_column($v['videos'] ?? [], 'id'), 3, ''); $op = ['' => 'None']; foreach ($videos as $k => $x) { $op[$k] = $x['title'] . (($x['speaker'] ?? '') !== '' ? ', ' . $x['speaker'] : ''); } $pos = $v['pos'] ?? ''; $po = ['50% 20%' => 'The top of the photograph', '50% 50%' => 'The middle', '50% 80%' => 'The bottom']; if ($pos !== '' && !isset($po[$pos])) { $po = [$pos => 'As it is now'] + $po; }
+    ob_start(); ?>
+<?= $err !== '' ? '<p class="say bad" role="alert">Not saved. ' . lcc_e($err) . '</p>' : '' ?>
+<form method="post" class="edit"><?= mg_hid('devotion_save') ?><input type="hidden" name="was" value="<?= $e('was') ?>"><div class="cols"><div>
+<fieldset><legend>The message</legend><label>Title<input name="title" maxlength="90" required value="<?= $e('title') ?>"></label>
+<div class="two"><label>The day it is for<input name="date" type="date" required value="<?= $e('date') ?>"></label><label>Category<select name="category"><?= mg_opts(['' => 'Choose one'] + array_combine(DV_CATS, DV_CATS), (string)($v['category'] ?? '')) ?></select></label></div>
+<label>Scripture reference<input name="ref" maxlength="60" placeholder="Psalm 23:1" value="<?= $e('ref') ?>"></label><label>Scripture passage<textarea name="verse" maxlength="900" rows="3"><?= $e('verse') ?></textarea><small>One main passage. The page says it is from the King James Version, so copy it from there.</small></label>
+<label>Short introduction for the list<textarea name="intro" maxlength="200" rows="2"><?= $e('intro') ?></textarea></label>
+<label>The message<textarea name="body" maxlength="9000" rows="18"><?= $e('body') ?></textarea><small>Leave an empty line between paragraphs. Begin a line with &gt; to make one sentence stand out.</small></label>
+<label>In everyday life<textarea name="life" maxlength="2500" rows="5"><?= $e('life') ?></textarea></label></fieldset>
+<fieldset><legend>Reflect and pray</legend><label>First question<input name="q1" maxlength="240" value="<?= lcc_e($q[0]) ?>"></label><label>Second question, if there is one<input name="q2" maxlength="240" value="<?= lcc_e($q[1]) ?>"></label><label>Put it into practice: one thing to do today<textarea name="practice" maxlength="500" rows="2"><?= $e('practice') ?></textarea></label><label>The prayer<textarea name="prayer" maxlength="1500" rows="5"><?= $e('prayer') ?></textarea></label></fieldset>
+<fieldset><legend>Whose words are these?</legend><label>Where it comes from<select name="kind"><?= mg_opts(DV_KINDS, (string)($v['kind'] ?? 'new')) ?></select></label><label>The line readers see under the message<input name="source" maxlength="300" placeholder="Adapted from … by Rev. …, 12 August 2026." value="<?= $e('source') ?>"><small>Name a pastor only for teaching that pastor has given or written.</small></label><label>Link to the original, if there is one<input name="source_url" type="url" maxlength="400" value="<?= $e('source_url') ?>"></label></fieldset>
+<fieldset><legend>Messages to watch next</legend><?php foreach ([0, 1, 2] as $i): ?><label><?= ['First', 'Second', 'Third'][$i] ?> message<select name="v<?= $i + 1 ?>"><?= mg_opts($op, $has[$i]) ?></select></label><?php endforeach; ?><p class="hint">To use another video, add it in Sermons &amp; Videos first.</p></fieldset>
+</div><div class="side"><fieldset><legend>Photograph</legend><?= mc_photo('photo', 'The photograph beside the message', (string)($v['photo'] ?? ''), 'An upright photograph works best.') ?><label>What the photograph shows<input name="alt" maxlength="200" value="<?= $e('alt') ?>"></label><label>Keep in view<select name="pos"><?= mg_opts($po, $pos ?: '50% 50%') ?></select></label></fieldset>
+<fieldset><legend>Publishing</legend><?php if ($live): ?><button name="do" value="save">Save changes</button><button class="alt" name="do" value="preview">Save and preview</button><button class="alt" name="do" value="draft">Take off the website</button><?php else: ?><button name="do" value="publish">Publish on that day</button><button class="alt" name="do" value="draft">Save as draft</button><button class="alt" name="do" value="preview">Save draft and preview</button><?php endif; ?><p class="hint">For today or an earlier day it appears at once. For a later day it waits.</p></fieldset>
+<?php if ($v['was'] !== '' && !empty($v['updated'])): ?><p class="hint">Changed <?= lcc_e(mg_time((string)$v['updated'])) ?><?= !empty($v['updated_by']) ? ' by ' . $e('updated_by') : '' ?>.</p><?php endif; ?></div></div></form>
+<?php return (string)ob_get_clean();
+}
+
+// ---------------------------------------------------------------- Home Churches
+/** One neighbourhood on each line; a place on the map may follow after a bar. Places already known are kept. */
+function homes_areas(string $t, array $old): array {
+    $had = []; foreach ($old as $a) { $had[$a['name']] = $a['at'] ?? null; } $o = [];
+    foreach (preg_split('~\R~', $t) ?: [] as $l) { $p = explode('|', $l, 2); $n = lcc_clean($p[0], 80); if ($n === '' || count($o) >= 30) { continue; } $at = isset($p[1]) ? hm_at(array_map('trim', explode(',', $p[1]))) : hm_at($had[$n] ?? null); $o[] = ['name' => $n] + ($at ? ['at' => $at] : []); } return $o;
+}
+function homes_page(string $act): void {
+    $s = function (string $k, int $max = 300): string { return lcc_clean(is_string($_POST[$k] ?? null) ? $_POST[$k] : '', $max); }; $items = lcc_store('homes')['items']; $id = $s('id', 60); $err = ''; $form = null;
+    if ($act === 'home_do') {
+        $do = $s('do', 12); $x = mg_find($items, $id); if (!$x || !in_array($do, ['publish', 'unpublish', 'delete', 'up', 'down'], true)) { mg_go('manage=homes'); }
+        $ok = lcc_store_change('homes', function ($a) use ($do, $id) {
+            $a = array_values($a); $i = array_search($id, array_column($a, 'id'), true); if ($i === false) { return null; }
+            if ($do === 'delete') { array_splice($a, $i, 1); } elseif ($do === 'up' || $do === 'down') { $j = $i + ($do === 'up' ? -1 : 1); if (!isset($a[$j])) { return null; } $t = $a[$i]; $a[$i] = $a[$j]; $a[$j] = $t; } else { $a[$i]['status'] = $do === 'publish' ? 'published' : 'draft'; $a[$i]['updated'] = lcc_now()->format('c'); $a[$i]['updated_by'] = mg_who(); } return $a; });
+        mg_tell($ok ? ['publish' => 'Published. It is on the map now.', 'unpublish' => 'Taken off the website and kept here.', 'delete' => 'Deleted.', 'up' => 'Moved. The zone numbers follow the order.', 'down' => 'Moved. The zone numbers follow the order.'][$do] : (in_array($do, ['up', 'down'], true) ? 'It is already at the end of the list.' : 'Could not save.'), $ok); mg_go('manage=homes');
+    }
+    if ($act === 'home_save') {
+        $was = $s('was', 60); $old = $was !== '' ? mg_find($items, $was) : null; $v = $old ?? []; foreach (['name' => 60, 'line' => 220, 'photo' => 200, 'alt' => 200, 'place' => 160, 'when' => 100] as $k => $m) { $v[$k] = $s($k, $m); }
+        $raw = is_string($_POST['areas'] ?? null) ? mb_substr($_POST['areas'], 0, 4000) : ''; $v['areas'] = homes_areas($raw, $old['areas'] ?? []); $la = $s('lat', 14); $ln = $s('lng', 14); $v['at'] = hm_at([$la, $ln]); $v['pos'] = max(0, min(100, (int)$s('px', 3))) . '% ' . max(0, min(100, (int)$s('py', 3))) . '%';
+        if ($v['name'] === '') { $err = 'Give the zone a name.'; } elseif (!$v['areas']) { $err = 'Write at least one neighbourhood.'; } elseif (($la !== '' || $ln !== '') && !$v['at']) { $err = 'That place is not near Nakuru. Press the map to choose it.'; } elseif ($v['photo'] !== '' && dv_pic($v['photo'], '', '') === '') { $err = 'That photograph is no longer in the library. Choose another.'; }
+        foreach ($items as $x) { if ($err === '' && $x['id'] !== $was && mb_strtolower($x['name']) === mb_strtolower($v['name'])) { $err = 'There is already a zone called “' . $x['name'] . '”.'; } }
+        if ($err === '') {
+            if (!$old) { $b = substr(hm_id($v['name']), 0, 50) ?: 'zone'; if ($b === 'any') { $b = 'zone-any'; } $n = $b; $i = 1; while (mg_find($items, $n)) { $n = $b . '-' . (++$i); } $v['id'] = $n; }
+            $do = $s('do', 12); $v['status'] = $do === 'draft' ? 'draft' : ($do === 'publish' ? 'published' : ($old['status'] ?? 'draft')); $v['updated'] = lcc_now()->format('c'); $v['updated_by'] = mg_who();
+            $ok = lcc_store_change('homes', function ($a) use ($v) { foreach ($a as $i => $x) { if ($x['id'] === $v['id']) { $a[$i] = $v; return $a; } } $a[] = $v; return $a; }); $_POST['title'] = $v['name'];
+            mg_tell(!$ok ? 'Could not save. Check that the private folder can be written to.' : ($v['status'] === 'published' ? 'Saved. The website shows it now.' : 'Saved. It is not on the website.'), $ok); mg_go('manage=homes&saved=' . rawurlencode($v['id']));
+        }
+        $v['was'] = $was; $v['lat'] = $la; $v['lng'] = $ln; $form = $v;
+    }
+    if ($form === null && isset($_GET['edit'])) { $form = mg_find($items, mc_g('edit', 60)); if ($form) { $form['was'] = $form['id']; } } if ($form === null && isset($_GET['new'])) { $form = ['was' => '', 'areas' => [], 'pos' => '50% 50%']; }
+    if ($form !== null) { mg_page($form['was'] === '' ? 'Add a zone' : 'Edit: ' . $form['name'], 'homes', homes_form($form, $err)); }
+    $c = []; $k = 0; foreach (mc_subs() as $x) { if ($x['type'] === 'home') { $c[$x['topic']] = ($c[$x['topic']] ?? 0) + 1; } } $live = 0; foreach ($items as $z) { $live += ($z['status'] ?? '') === 'published' ? 1 : 0; $k += count($z['areas']); } ob_start(); ?>
+<div class="top"><p class="lead"><?= $live ?> zones on the map, <?= $k ?> neighbourhoods.<?= mc_can('pages') ? ' <a href="?go=edit&amp;p=home-churches">Change the words and photographs on the page</a>' : '' ?></p><a class="btn" href="?manage=homes&amp;new=1">Add a zone</a></div>
+<label class="find">Find a zone or neighbourhood<input type="search" data-find autocomplete="off"></label>
+<table class="list"><caption class="sr">Home Church zones in order</caption><thead><tr><th>Zone</th><th>Neighbourhoods</th><th>Requests</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<?php foreach (array_values($items) as $i => $z): $on = ($z['status'] ?? '') === 'published'; $e = rawurlencode($z['id']); $ar = implode(', ', array_column($z['areas'], 'name')); ?>
+<tr data-find-in="<?= lcc_e(dv_low($z['name'] . ' ' . $ar)) ?>"><td data-l="Zone"><a href="?manage=homes&amp;edit=<?= $e ?>"><b><?= $i + 1 ?>. <?= lcc_e($z['name']) ?></b></a><?= hm_at($z['at'] ?? null) ? '' : '<small class="warn">No place on the map yet</small>' ?></td><td data-l="Neighbourhoods"><?= lcc_e($ar) ?></td><td data-l="Requests"><?= !empty($c[$z['id']]) ? '<a href="?go=homes&amp;zone=' . $e . '">' . $c[$z['id']] . '</a>' : 'None yet' ?></td><td data-l="Status"><span class="st s-<?= $on ? 'published' : 'draft' ?>"><?= $on ? 'Published' : 'Hidden' ?></span></td>
+<td data-l="Actions"><div class="acts"><a href="?manage=homes&amp;edit=<?= $e ?>">Edit</a><form method="post"><?= mg_hid('home_do', $z['id']) ?><button class="link" name="do" value="up" aria-label="Move <?= lcc_e($z['name']) ?> up"<?= $i ? '' : ' disabled' ?>>Up</button><button class="link" name="do" value="down" aria-label="Move <?= lcc_e($z['name']) ?> down"<?= $i < count($items) - 1 ? '' : ' disabled' ?>>Down</button><button class="link" name="do" value="<?= $on ? 'unpublish">Hide' : 'publish">Publish' ?></button></form><?= mg_del('home_do', $z['id'], $z['name']) ?></div></td></tr>
+<?php endforeach; ?></tbody></table><p class="none" data-empty hidden>Nothing here.</p>
+<?php mg_page('Home Churches', 'homes', (string)ob_get_clean());
+}
+function homes_form(array $v, string $err): string {
+    $e = function (string $k) use ($v): string { return lcc_e((string)($v[$k] ?? '')); }; $at = hm_at($v['at'] ?? null); $la = (string)($v['lat'] ?? ($at[0] ?? '')); $ln = (string)($v['lng'] ?? ($at[1] ?? '')); $p = array_map('intval', explode(' ', str_replace('%', '', ($v['pos'] ?? '') ?: '50 50'))) + [50, 50]; $on = ($v['status'] ?? '') === 'published'; $new = $v['was'] === '';
+    $ar = implode("\n", array_map(function ($a) { return $a['name'] . (!empty($a['at']) ? ' | ' . $a['at'][0] . ', ' . $a['at'][1] : ''); }, $v['areas'])); ob_start(); ?>
+<?= $err !== '' ? '<p class="say bad" role="alert">Not saved. ' . lcc_e($err) . '</p>' : '' ?>
+<form method="post" class="edit"><?= mg_hid('home_save') ?><input type="hidden" name="was" value="<?= $e('was') ?>"><div class="cols"><div>
+<fieldset><legend>The zone</legend><label>Name<input name="name" maxlength="60" required value="<?= $e('name') ?>"></label><label>Neighbourhoods, one on each line<textarea name="areas" rows="7" maxlength="4000" required><?= lcc_e($ar) ?></textarea><small>The numbers after the bar are its place on the map. You can leave them out.</small></label><label>Welcoming line<textarea name="line" rows="2" maxlength="220"><?= $e('line') ?></textarea><small>Leave it empty and the page names the neighbourhoods instead.</small></label></fieldset>
+<fieldset><legend>Place on the map</legend><p class="hint">Press the middle of the neighbourhoods. This is an area, never somebody’s address.</p><div class="hm-pick" data-place><img src="../assets/map/nakuru.webp" width="2000" height="1249" alt="Map of Nakuru"><i<?= $la !== '' ? '' : ' hidden' ?>></i></div><div class="two"><label>Latitude<input name="lat" inputmode="decimal" maxlength="14" value="<?= lcc_e($la) ?>"></label><label>Longitude<input name="lng" inputmode="decimal" maxlength="14" value="<?= lcc_e($ln) ?>"></label></div></fieldset>
+<fieldset><legend>Meeting details, once they are confirmed</legend><div class="two"><label>When it meets<input name="when" maxlength="100" value="<?= $e('when') ?>"></label><label>Where it meets<input name="place" maxlength="160" value="<?= $e('place') ?>"></label></div><p class="hint">Everybody can read these. Leave out private home addresses and phone numbers.</p></fieldset>
+</div><div class="side"><fieldset><legend>Photograph</legend><div data-focus><?= mc_photo('photo', 'Shown as a circle', (string)($v['photo'] ?? '')) ?><label>What the photograph shows<input name="alt" maxlength="200" value="<?= $e('alt') ?>"></label><label>Left to right<input type="range" name="px" min="0" max="100" value="<?= $p[0] ?>"></label><label>Top to bottom<input type="range" name="py" min="0" max="100" value="<?= $p[1] ?>"></label></div></fieldset>
+<fieldset><legend>Publishing</legend><?php if ($on && !$new): ?><button name="do" value="save">Save changes</button><button class="alt" name="do" value="draft">Hide from the website</button><?php else: ?><button name="do" value="publish">Save and publish</button><button class="alt" name="do" value="draft">Save without publishing</button><?php endif; ?></fieldset><?php if (!empty($v['updated'])): ?><p class="hint">Changed <?= lcc_e(mg_time((string)$v['updated'])) ?><?= !empty($v['updated_by']) ? ' by ' . $e('updated_by') : '' ?>.</p><?php endif; ?></div></div></form>
+<?php return (string)ob_get_clean();
+}
+
 // ---------------------------------------------------------------- shared page
 function mg_tiles(string $view, array $t, string $pick): string { $h = '<nav class="tiles" aria-label="Show">'; foreach ($t as $k => $x) { $h .= '<a href="?manage=' . $view . ($k !== '' ? '&amp;show=' . $k : '') . '"' . ((string)$k === $pick ? ' aria-current="true"' : '') . '><b>' . (int)$x[1] . '</b>' . $x[0] . '</a>'; } return $h . '</nav>'; }
 
 function mg_page(string $title, string $view, string $body): void {
-    $list = $title === 'Event Banner Manager' || $title === 'Sermon Manager'; if ($list) { $title = $view === 'banners' ? 'Events & Announcements' : 'Sermons & Videos'; }
-    mc_page($title, $view === 'banners' ? 'events' : 'sermons', ($view === 'banners' && $list ? mc_events_tabs('events') : '') . '<div class="mg">' . $body . '</div>', ['js' => ['assets/js/manage.js']] + ($list ? [] : ['up' => ['manage=' . $view, $view === 'banners' ? 'All events' : 'All sermons']]));
+    $list = $title === 'Event Banner Manager' || $title === 'Sermon Manager' || $title === 'Daily Devotion' || $title === 'Home Churches'; $n = ['banners' => ['events', 'Events & Announcements', 'All events'], 'sermons' => ['sermons', 'Sermons & Videos', 'All sermons'], 'devotions' => ['devotions', 'Daily Devotion', 'All devotions'], 'homes' => ['homes', 'Home Churches', 'All zones']][$view]; if ($list) { $title = $n[1]; }
+    mc_page($title, $n[0], ($view === 'banners' && $list ? mc_events_tabs('events') : ($view === 'homes' && $list ? mc_homes_tabs('zones') : '')) . '<div class="mg">' . $body . '</div>', ['js' => ['assets/js/manage.js']] + ($list ? [] : ['up' => ['manage=' . $view, $n[2]]]));
 }

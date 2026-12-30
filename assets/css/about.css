@@ -194,3 +194,11 @@ html:not(.js) .ah-names{display:none}
 .mm-e{font-size:14px;top:calc(100% + 3*var(--u))}
 .mm-t{display:block}.mm p.mm-who{font-size:26px;margin-bottom:12px}.mm-t div p{font-size:17px}
 }
+
+/* ================ A MOMENT IN THE WORD: the door to the Daily Devotion ================ */
+.am{background:var(--ink-1)}.am>a{display:grid;grid-template-columns:calc(380*var(--u)) minmax(0,1fr);column-gap:calc(96*var(--u));align-items:center;color:inherit;text-decoration:none;padding:0 var(--x)}
+.am figure{align-self:end;height:calc(430*var(--u));margin-top:calc(56*var(--u));overflow:hidden;border-radius:calc(190*var(--u)) calc(190*var(--u)) 0 0}.am img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}.am>a:hover img{scale:1.04}
+.am>a>div{padding:calc(56*var(--u)) 0}.fd.am h2{font-size:max(46px,calc(86*var(--u)));line-height:.95;font-weight:310;letter-spacing:-.045em;margin:0}.am p{font-size:max(18px,calc(21*var(--u)));line-height:1.5;color:#d6d2e2;max-width:30em;margin:calc(18*var(--u)) 0 calc(22*var(--u));text-wrap:balance}
+.am blockquote{margin:0 0 calc(30*var(--u));padding-left:calc(22*var(--u));border-left:2px solid var(--brass);font:italic 340 max(21px,calc(26*var(--u)))/1.35 var(--serif);max-width:24em;text-wrap:balance}.am cite{display:block;font:500 16px/1.4 var(--sans);color:var(--brass);margin-top:6px}
+.am>a:hover .ah-go{background:var(--brass);border-color:var(--brass)}
+@media(max-width:760px){.am>a{display:block;padding:44px 20px 48px}.am figure{float:right;width:38vw;height:47vw;margin:0 -20px 14px 16px;border-radius:19vw 0 0 19vw}.am>a>div{padding:0}.fd.am h2{font-size:43px}.am p{margin:14px 0 20px;font-size:18px}.am blockquote{clear:both;font-size:21px;padding-left:16px;margin-bottom:24px}}

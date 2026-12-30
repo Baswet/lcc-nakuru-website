@@ -157,59 +157,10 @@ def destiny(C):
 </div>"""
 
 
-def hut(x, y, w, fill, roof, door="#F5F7FA", cls=""):
-    """One small house for the illustrated neighbourhood. x, y: middle of the base."""
-    h = w * .62
-    return (f'<g{f" class={cls}" if cls else ""}><path d="M{x - w / 2:.0f} {y}V{y - h:.0f}H{x + w / 2:.0f}V{y}Z" fill="{fill}"/><path d="M{x - w * .62:.0f} {y - h:.0f}L{x} {y - h - w * .5:.0f}L{x + w * .62:.0f} {y - h:.0f}Z" fill="{roof}"/>'
-            f'<path d="M{x - w * .11:.0f} {y}V{y - h * .56:.0f}H{x + w * .11:.0f}V{y}Z" fill="{door}"/></g>')
-
-
-def neighbourhood():
-    """An imagined neighbourhood. No house here stands for a real address or a real group."""
-    plain = [(96, 150, 58), (196, 116, 50), (330, 104, 54), (610, 120, 58), (704, 196, 48), (84, 300, 50), (640, 300, 54), (700, 440, 50), (214, 640, 52), (354, 700, 54), (560, 676, 58), (690, 610, 50), (80, 640, 46)]
-    lit = [(236, 260, 70), (556, 214, 66), (590, 520, 72), (396, 590, 64)]
-    ways = "".join(f'<path d="M{x} {y - 10}Q{(x + 390) / 2 + dx} {(y + 400) / 2} 390 400"/>' for (x, y, w), dx in zip(lit, (30, -34, 26, -30)))
-    return f"""<svg viewBox="0 0 780 760" role="img" aria-label="Illustration of a neighbourhood: small houses along winding streets, some with lit doors, joined by paths to a church in the middle">
- <rect width="780" height="760" fill="#E6EBF2"/><g fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="34" d="M-20 360C160 330 250 430 390 410S640 360 800 400"/><path stroke-width="26" d="M430 -20C400 140 470 260 390 410S450 640 420 780M-20 200C120 190 220 210 420 170S680 210 800 250M-20 560C140 530 260 560 410 540S650 570 800 530"/></g>
- <g class="hc-ways">{ways}<path class="hc-mine" d="M160 396Q270 360 390 400"/></g>
- {"".join(hut(x, y, w, "#CDD7E1", "#AEBBD2") for x, y, w in plain)}{"".join(hut(x, y, w, "#24338A", "#060555", "#FFD98A") for x, y, w in lit)}
- <g><path d="M340 430V350H440V430Z" fill="#fff" stroke="#060555" stroke-width="5"/><path d="M326 352 390 296l64 56Z" fill="#060555"/><path d="M390 296V252M374 268h32" stroke="#CC1B2D" stroke-width="7"/><path d="M376 430v-38q14-18 28 0v38Z" fill="#CC1B2D"/><text x="390" y="462" text-anchor="middle">LCC</text></g>
- {hut(160, 416, 92, "#CC1B2D", "#8E1020", "#FFD98A", "hc-hut")}<text x="160" y="450" text-anchor="middle" class="hc-you" id="hc-you">Your home</text></svg>"""
-
-
-def homes(C):
-    CT = C["contact"]
-    rooms = [("Come in", "Shoes at the door, tea on the way, and somebody who already knows your name.", '<path d="M14 26h34v14a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12ZM48 29h5a6 6 0 0 1 0 12h-5M24 18q-4-5 0-10M36 18q-4-5 0-10"/>'),
-             ("Open the Bible", "One passage, read aloud, then the honest question: what does this look like on Tuesday?", '<path d="M32 18C24 11 14 11 8 13v36c6-2 16-2 24 5 8-7 18-7 24-5V13c-6-2-16-2-24 5ZM32 18v36"/>'),
-             ("Pray", "For the exam, the rent, the new baby, the neighbour. Small enough that everyone gets a turn.", '<path d="M32 56V14M32 14c-3-7-9-6-9 1v18L12 44v12M32 14c3-7 9-6 9 1v18l11 11v12"/>'),
-             ("Stay a while", "The talking after the last amen is often where people are really looked after.", '<path d="M10 44h44M16 44V28M48 44V28M24 44v12M40 44v12M22 34h20M26 24a6 6 0 0 1 12 0"/>')]
-    r = "".join(f'<li><svg viewBox="0 0 64 64" aria-hidden="true">{ic}</svg><h3>{a}</h3><p>{b}</p></li>' for a, b, ic in rooms)
-    return f"""<div class="sv sv-home">
-<section class="hc" aria-labelledby="h"><div><p class="dq-k">Home Churches</p><h1 id="h">Church, closer <em>to home</em></h1><p class="dq-lead">A Sunday crowd can lift your heart. A living room can learn your name. Home churches bring worship, prayer and friendship to the streets where we live.</p><p class="sv-act"><a class="btn btn-clay" href="#near">Find people near you</a><a class="sv-go" href="#evening">See what an evening is like</a></p></div>
- <figure>{img("o-embrace", "Two women greet each other with a wide smile and a hug", "(max-width:760px) 90vw, 44vw", eager=True, pos="26% 40%")}</figure></section>
-<section class="hc-wed" aria-label="When home churches meet"><p>Wednesdays, 5:30 pm</p><div><p class="dq-lead">Home church Bible study cells meet midweek, {prayer_page.when(C, "home-churches")}.</p><p>Small groups are led by Rev. Gabriel Ngugi, Associate Pastor. To find one, call <a href="tel:+254721723924">0721 723 924</a> or use the form below.</p></div></section>
-<section class="hc-old" data-in><p>“Breaking bread from house to house.”</p><div><cite>Acts 2:46, KJV</cite><p>The first believers had no building of their own. They met in the temple courts, then went home and carried on: same faith, smaller table. The church has been gathering in houses ever since.</p></div></section>
-<section class="hc-eve" id="evening" aria-labelledby="ev" data-in><h2 id="ev">One house, one evening</h2><div class="hc-house"><i aria-hidden="true"></i><ol>{r}</ol></div><p class="dq-small">Every home has its own way of doing things. These four are the heart of it.</p></section>
-<section class="hc-why"><figure>{img("d-hands", "A woman stands with her eyes closed and her hands clasped in prayer", "(max-width:760px) 80vw, 34vw", pos="50% 30%")}</figure><div><h2>What a small room can do</h2><dl><div><dt>You are known</dt><dd>Not a face in a row. Someone remembers what you asked them to pray for.</dd></div><div><dt>You can ask</dt><dd>The question you would never put to a preacher is easy to ask across a table.</dd></div><div><dt>You are missed</dt><dd>When you do not come, somebody notices, and calls.</dd></div><div><dt>You grow</dt><dd>You read, you pray aloud, you welcome the next new person. Faith gets used.</dd></div></dl></div></section>
-<section class="hc-near" id="near" aria-labelledby="n"><figure>{neighbourhood()}<figcaption>An illustrated neighbourhood, not a map of real meeting places.</figcaption></figure>
- <div><h2 id="n">Who is near you?</h2><p>Tell us which part of town you call home. Someone from the church will talk with you about fellowship close by.</p>
- <div><form class="sv-form" action="api/submit.php" method="post" data-serve novalidate aria-labelledby="n"><input type="hidden" name="type" value="home"><div class="sv-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-  {field("h-area", "place", "Your estate or area", req=1, mx=80, hint="The name of the neighbourhood is enough. Please leave out your house number.")}
-  <div class="sv-two">{field("h-name", "name", "Full name", req=1, auto="name", mx=100)}{field("h-phone", "phone", "Phone number", req=1, auto="tel", typ="tel", mx=20)}
-  <div class="sv-f"><label for="h-wish">I would like to <b class="rq">*</b></label><select id="h-wish" name="wish" required aria-describedby="h-wish-e"><option value="">Choose one</option><option value="join">Join a home church</option><option value="host">Talk about opening my home</option><option value="ask">Ask a question first</option></select><p class="sv-e" id="h-wish-e"></p></div>
-  {field("h-when", "availability", "Days that suit you", mx=200)}</div>
-  {field("h-msg", "message", "Anything you would like to add", mx=800, area=2)}
-  <p class="sv-priv">Kept privately for the church office. <a href="privacy.html">Privacy</a></p><p class="sv-status" role="status" aria-live="polite"></p><button class="btn btn-clay" type="submit"><span>Introduce me</span></button></form>
-  <div class="sv-done" hidden><h2 tabindex="-1">Thank you<span data-who></span>.</h2><p data-msg></p></div></div></div></section>
-<section class="dq-join" aria-labelledby="j"><h2 id="j">Have you got a kettle and a few chairs?</h2><div><p>A home does not need to be large or tidy to become a place of prayer. If you have wondered about opening yours, let us talk.</p><p class="sv-act"><a class="btn btn-clay" href="#near" data-wish="host">Talk about hosting</a><a class="sv-go" href="tel:{e(CT['phone_intl'])}">Call {e(CT['phone'])}</a></p></div></section>
-</div>"""
-
-
 def pages(C):
     return [
         ("community-outreach.html", "Community Outreach", "Love God. Love People. Care Ministry, the Tabitha and Cornelius Store, Child of Destiny and the rehabilitation programme at LCC Nakuru.", upgrade_pages.outreach(C, house, offer, offer_dialog)),
         ("care-ministry.html", "Care Ministry", "Care Ministry at LCC Nakuru: compassion, presence and practical support for people in a difficult season.", care(C)),
         ("tabitha-cornelius-store.html", "The Tabitha and Cornelius Store", "Generosity has a home at LCC Nakuru. The story behind the names, what you could give, and how to offer a gift.", store(C)),
         ("child-of-destiny.html", "Child of Destiny", "Child of Destiny at LCC Nakuru, since December 2003: faith, education, health and talent for children, and how to support them.", upgrade_pages.destiny(C, back)),
-        ("home-churches.html", "Home Churches", "Home churches at Life Celebration Centre (LCC) Nakuru: worship, prayer and friendship close to where you live. Tell us your neighbourhood.", homes(C)),
     ]

@@ -17,19 +17,20 @@ PANELS = {
         ("youth-ablaze.html", "Youth Ablaze", "Every Sunday, 1:00 pm to 2:30 pm, for young people.", "six/youth-dance-760", "50% 40%"),
         ("kingdom-kids.html", "Kingdom Kids", "Where our youngest meet Jesus through story and song.", "six/kids-stage-760", "50% 40%"),
         ("ministries.html#evangelism", "Evangelism &amp; Mission", "Taking the good news out, then staying to teach.", "six/edm-truck-800", "40% 50%"),
-        ("momentum.html", "Momentum", "Friendship, Scripture and prayer for unmarried adults aged 31 and above.", "momentum/friends-900", "50% 40%"),
+        ("momentum.html", "Momentum", "Friendship, Scripture and prayer for unmarried adults aged 31 and above.", "momentum/friends-900", "35% 40%"),
     ]),
     "events": ("events.html", "Events", "sail", "Coming up", [
         ("conference.html", "Cutting Edge 2027", "30 March to 4 April, here in Nakuru.", "events/conference-hall-900", "50% 50%"),
         ("events.html#calendar", "The year ahead", "National gatherings and LCC’s own dates for 2027.", "serve/d-hall-700", "50% 50%"),
         ("services.html", "Service times", "Sundays, and a place to pray most days of the week.", "serve/d-ushers-700", "50% 30%"),
-        ("events.html#archive", "Past events", "Conferences, services and nights of prayer to look back on.", "serve/d-night-800", "50% 50%"),
+        ("events.html#archive", "Past events", "Conferences, services and nights of prayer to look back on.", "serve/d-night-800", "15% 50%"),
     ]),
     "more": (None, "More", "circle", None, [
         ("departments.html", "Departments", "The teams that make a Sunday possible, with room for you.", "serve/d-choir-700", "58% 50%"),
         ("testimonies.html", "Prayers &amp; Testimonies", "Ask for prayer, join us in prayer, or share what God has done.", "pray/bowed-800", "70% 40%"),
+        ("daily-devotion.html", "Daily Devotion", "A passage, a reflection and a prayer to begin your day.", "loop-journey/notes-700", "35% 50%"),
         ("home-churches.html", "Home Churches", "A few people, one living room, an open Bible.", "serve/o-embrace-800", "50% 40%"),
-        ("community-outreach.html", "Community Outreach", "Four ways the church leaves the building.", "serve/d-welcome-800", "40% 40%"),
+        ("community-outreach.html", "Community Outreach", "Four ways the church leaves the building.", "serve/d-welcome-800", "90% 40%"),
         ("we-care.html", "We-Care", "Church members standing with each other in hard seasons.", "serve/w-table-800", "50% 50%"),
         ("kings-crest-academy.html", "King’s Crest Academy", "Our school, part of the ministry God has entrusted to us.", "kings/bus-855", "40% 50%"),
         ("truth-tv.html", "Truth TV", "Gospel programmes made in Nakuru, to watch any time.", "serve/g-crew-600", "50% 25%"),
@@ -38,6 +39,7 @@ PANELS = {
     ]),
 }
 ORDER = [("./", "Home"), "about", "ministries", ("sermons.html", "Sermons"), "events", ("give.html", "Give"), ("contact.html", "Contact"), "more"]
+BOOK = '<svg class="nv-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 6.500 4.500 3.500 5v13.500c3-.5 6.500 0 8.500 1.500 2-1.500 5.500-2 8.500-1.500V5c-3-.5-6.500 0-8.500 1.500zM12 6.500V20"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 
 
@@ -56,10 +58,10 @@ def build(slug, current, watch, phone_intl, phone, email):
         top = (f'<a class="nv-a" href="{href}"{on}>{name}</a><button class="nv-b" type="button" aria-expanded="false" aria-controls="nv-{item}"><span class="sr-only">{name} menu</span></button>' if href else
                f'<button class="nv-a nv-b" type="button" aria-expanded="false" aria-controls="nv-{item}">{name}</button>')
         lis = f'<li class="nv-first"><a href="{href}"{on}>{first}</a></li>' if first else ""
-        lis += "".join(f'<li><a href="{h}"{here(h)} data-pic="{G}{p}.webp" data-pos="{pos}">{t}<small>{d}</small></a></li>' for h, t, d, p, pos in links)
-        out += (f'<li class="nv-i nv-has{" is-in" if inside else ""}" data-shape="{shape}">{top}<div class="nv-p" id="nv-{item}"><button class="nv-back" type="button">{ARROW}Menu</button>'
+        lis += "".join(f'<li><a href="{h}"{here(h)} data-pic="{G}{p}.webp" data-pos="{pos}">{BOOK if h == "daily-devotion.html" else ""}{t}<small>{d}</small></a></li>' for h, t, d, p, pos in links)
+        out += (f'<li class="nv-i nv-has{" is-in" if inside else ""}">{top}<div class="nv-p" id="nv-{item}"><button class="nv-back" type="button">{ARROW}Menu</button>'
                 f'<p class="nv-h" aria-hidden="true">{name}</p><ul class="nv-l n{len(links)}">{lis}</ul></div></li>')
-    return (f'<div class="nv-stage" aria-hidden="true"><i class="nv-ring"></i><div class="nv-win"></div><div class="nv-pic"></div></div>'
+    return (f'<div class="nv-stage" aria-hidden="true"><i class="nv-ring"></i><div class="nv-win"></div></div>'
             f'<ul class="nv-t">{out}</ul>'
             f'<p class="nv-dock"><a class="nv-watch" href="{watch}">Watch Live</a><a class="nv-visit" href="visit.html"{here("visit.html")}>Plan your visit</a></p>'
             f'<p class="nv-foot"><a href="tel:{phone_intl}">{phone}</a><a href="mailto:{email}">{email}</a></p>')

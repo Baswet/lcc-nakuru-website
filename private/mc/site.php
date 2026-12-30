@@ -13,7 +13,7 @@ function mc_page_exists(string $slug): bool { return in_array($slug, mc_base_slu
 /** Every page, with the name staff know it by. */
 function mc_pages(): array {
     $rows = []; foreach (mc_all('SELECT slug,own,kind,title,status,draft IS NOT NULL d,updated,by,published FROM pages') as $r) { $rows[$r['slug']] = $r; } $out = [];
-    foreach (array_unique(array_merge(mc_base_slugs(), array_keys(array_filter($rows, function ($r) { return (int)$r['own'] === 1; })))) as $s) {
+    foreach (array_unique(array_merge(array_diff(mc_base_slugs(), ['daily-devotion']), array_keys(array_filter($rows, function ($r) { return (int)$r['own'] === 1; })))) as $s) {
         $r = $rows[$s] ?? ['own' => 0, 'kind' => '', 'title' => '', 'status' => 'published', 'd' => 0, 'updated' => null, 'by' => null, 'published' => null];
         $out[$s] = ['slug' => $s, 'title' => $r['title'] !== '' ? $r['title'] : mc_page_name($s), 'own' => (int)$r['own'], 'kind' => $r['kind'] ?: mc_page_kind($s), 'status' => $r['status'], 'changed' => (int)$r['d'], 'updated' => $r['updated'], 'by' => $r['by']];
     }
@@ -135,7 +135,7 @@ function mc_form_fields(string $x): array {
         }
     }; $go($root); return $out;
 }
-const MC_FIXED_FIELDS = ['name', 'phone', 'reply', 'message', 'consent', 'department', 'area', 'wish', 'who', 'book', 'support', 'interest', 'kind', 'about', 'share']; // the office cannot work without these: they can be reworded, not removed
+const MC_FIXED_FIELDS = ['name', 'phone', 'reply', 'message', 'consent', 'department', 'area', 'wish', 'zone', 'contact_by', 'who', 'book', 'support', 'interest', 'kind', 'about', 'share']; // the office cannot work without these: they can be reworded, not removed
 function mc_form_apply(string $x, string $id, array $set): string {
     $root = mc_parse($x); $F = mc_form_fields($x); $rq = strpos($x, 'class="sv-f') !== false; $form = $root->kids[0]; $edits = [];
     if (!empty($set['off'])) { return '<div class="mcf-off" role="note"><p><b>This form is closed for now.</b></p><p>Please call <a href="tel:+' . mc_intl(mc_fact_list()['phone'][1]) . '">' . lcc_e(mc_fact_list()['phone'][1]) . '</a>.</p></div>'; }

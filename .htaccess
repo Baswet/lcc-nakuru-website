@@ -15,6 +15,11 @@ RewriteRule (^|/)\. - [F,L]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# Daily Devotion: always the latest one, and a page for each
+RewriteRule ^daily-devotion\.html$ devotion.php [QSA,L]
+# Home Churches: the zones as the office has them now
+RewriteRule ^home-churches\.html$ home-churches.php [QSA,L]
+RewriteRule ^devotion-([a-z0-9-]+)\.html$ devotion.php?d=$1 [QSA,L]
 </IfModule>
 
 <IfModule mod_headers.c>

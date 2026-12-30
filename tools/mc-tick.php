@@ -5,6 +5,15 @@ if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require dirname(__DIR__) . '/private/bootstrap.php';
 foreach (['core', 'site', 'media', 'inbox', 'screens'] as $f) { require LCC_PRIVATE . "/mc/$f.php"; }
 require LCC_PRIVATE . '/manage.php';
+// Releases never overwrite the server's own .htaccess, because the host writes in it too. The two pages made by PHP need their addresses there: added once, at the end, after a copy is kept.
+(function (): void {
+    $f = LCC_ROOT . '/.htaccess'; $t = is_file($f) ? (string)file_get_contents($f) : ''; $r = '';
+    foreach (['daily-devotion\\.html$ devotion.php', 'home-churches\\.html$ home-churches.php', 'devotion-([a-z0-9-]+)\\.html$ devotion.php?d=$1'] as $x) { if (strpos($t, "RewriteRule ^$x") === false) { $r .= "RewriteRule ^$x [QSA,L]\n"; } }
+    if ($t === '' || $r === '' || !is_file(LCC_ROOT . '/devotion.php') || !is_file(LCC_ROOT . '/home-churches.php')) { return; }
+    $d = LCC_PRIVATE . '/backups'; if (!is_dir($d)) { @mkdir($d, 0700, true); } if (!@copy($f, "$d/htaccess-" . date('Ymd-His') . '.txt')) { return; }
+    $n = rtrim($t) . "\n\n# LCC: pages made by PHP\n<IfModule mod_rewrite.c>\nRewriteEngine On\n$r</IfModule>\n";
+    if (@file_put_contents("$f.new", $n) === strlen($n)) { @chmod("$f.new", 0644); rename("$f.new", $f); echo date('Y-m-d H:i:s') . " addresses added to .htaccess\n"; }
+})();
 try {
     if (!is_file(MC_DB) && !is_file(LCC_PRIVATE . '/config.php')) { exit(0); } // nobody has used it yet
     mc_guard_uploads(); $done = mc_publish(); $lost = [];

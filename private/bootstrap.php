@@ -93,6 +93,11 @@ function lcc_notify(array $cfg, string $type): void {
     }
 }
 
+/** The Home Church zones a person may ask to join: id => name. */
+function lcc_zones(): array {
+    static $o = null; if ($o !== null) { return $o; } require_once __DIR__ . '/stores.php'; $o = [];
+    foreach (lcc_store('homes')['items'] as $z) { if (($z['status'] ?? '') === 'published' || defined('MC_DB')) { $o[$z['id']] = $z['name']; } } return $o += ['any' => 'Not sure yet'];
+}
 /** The structured forms. Each field: [label, longest length, required, list of allowed values or a check]. */
 function lcc_forms(): array {
     $name = ['Name', 100, true, null];
@@ -120,13 +125,16 @@ function lcc_forms(): array {
             ],
         ],
         'home' => [
-            'title' => 'Home churches', 'group' => 'wish',
-            'thanks' => 'We have your details. Someone from the church will talk with you about fellowship near you.',
+            'title' => 'Home churches', 'group' => 'zone',
+            'thanks' => 'Thank you for reaching out. We are glad you would like to connect with a Home Church. The LCC team will be in touch.',
             'fields' => [
-                'name' => $name, 'phone' => $phone,
-                'place' => ['Estate or area', 80, true, null],
-                'wish' => ['Would like to', 10, true, ['join' => 'Join a home church', 'host' => 'Talk about hosting', 'ask' => 'Ask a question']],
-                'availability' => ['Days that suit them', 200, false, null], 'message' => ['Message', 800, false, null],
+                'zone' => ['Zone', 60, true, lcc_zones()],
+                'name' => $name, 'phone' => $phone, 'email' => $email,
+                'place' => ['Neighbourhood', 80, false, null],
+                'contact_by' => ['Best way to reach them', 10, true, ['call' => 'Phone call', 'sms' => 'Text message', 'whatsapp' => 'WhatsApp', 'email' => 'Email']],
+                'message' => ['Message', 800, false, null],
+                'wish' => ['Would like to', 10, false, ['join' => 'Join a home church', 'host' => 'Talk about hosting', 'ask' => 'Ask a question']],
+                'availability' => ['Days that suit them', 200, false, null],
             ],
         ],
         'ask' => [
