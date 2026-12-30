@@ -177,6 +177,9 @@
     P.forEach(function (z) { var b = pins[z.id]; if (!b) return; b.classList.toggle('is-on', z.id === sel); b.classList.toggle('is-near', near.indexOf(z.id) >= 0); if (z.id === sel) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     all('.hm-z', list).forEach(function (l) { l.classList.toggle('is-near', near.indexOf(l.id.slice(5)) >= 0); });
   }
+  /* the marker and its neighbourhoods, held in the room the panel leaves */
+  function hold(z, ms) { var p = [z.at].concat(z.areas.filter(function (a) { return a.at && Math.hypot(a.at[0] - z.at[0], a.at[1] - z.at[1]) < .03; }).map(function (a) { return a.at; }));
+      if (mode === 'gl') { var b = [[Infinity, Infinity], [-Infinity, -Infinity]]; p.forEach(function (a) { b = [[Math.min(b[0][0], a[1]), Math.min(b[0][1], a[0])], [Math.max(b[1][0], a[1]), Math.max(b[1][1], a[0])]]; }); frame(b, small.matches ? 44 : 120, 14.2, ms); } else flatTo(z.at, 2.2); }
   function open(id, quiet) {
     var z = by[id]; if (!z) return; if (!arrived) { pend = id; if (ready || mode === 'flat') arrive(true); else started = true; return; } sel = id; if (S.getAttribute('data-view') === 'list') view('map');
     var i = Z.indexOf(z), pr = Z[(i + Z.length - 1) % Z.length], nx = Z[(i + 1) % Z.length], km = here && here.good && z.at ? dist(here, z) : null;
@@ -187,8 +190,7 @@
       '<button type="button" class="btn hm-red" data-join="' + z.id + '">Join This Home Church</button><p class="hm-sm">' + (z.at ? 'The marker shows the area. ' : '') + 'The LCC team will tell you where and when to meet.</p></div>';
     find.hidden = true; card.hidden = false; card.scrollTop = 0; S.classList.add('has-zone'); panel.classList.remove('is-low'); mark(); hoods();
     if (!quiet) $('#hm-zn').focus({ preventScroll: true }); try { history.replaceState(null, '', '#zone-' + id); } catch (e) { /* fine */ }
-    if (z.at) setTimeout(function () { if (sel !== id) return; var p = [z.at].concat(z.areas.filter(function (a) { return a.at && Math.hypot(a.at[0] - z.at[0], a.at[1] - z.at[1]) < .03; }).map(function (a) { return a.at; }));
-      if (mode === 'gl') { var b = [[Infinity, Infinity], [-Infinity, -Infinity]]; p.forEach(function (a) { b = [[Math.min(b[0][0], a[1]), Math.min(b[0][1], a[0])], [Math.max(b[1][0], a[1]), Math.max(b[1][1], a[0])]]; }); frame(b, small.matches ? 44 : 120, 14.2, still ? 0 : 1100); } else flatTo(z.at, 2.2); }, 30);
+    if (z.at) setTimeout(function () { if (sel === id) hold(z, still ? 0 : 1100); }, 30);
   }
   function close(quiet) { if (!sel) return; var was = sel; sel = ''; card.hidden = true; find.hidden = false; S.classList.remove('has-zone'); if (small.matches) low(true); mark(); hoods(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* fine */ } if (!quiet) { whole(); var a = $('#zone-' + was + ' a', list); if (a) a.focus({ preventScroll: !0 }); } }
 
@@ -263,7 +265,7 @@
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel && !dlg.open) close(); });
   q.addEventListener('input', search); q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var o = search(); if (o) open(o); } }); q.addEventListener('focus', function () { if (small.matches) low(false); });
   var y0 = null; grip.addEventListener('pointerdown', function (e) { y0 = e.clientY; }); addEventListener('pointerup', function (e) { if (y0 !== null && Math.abs(e.clientY - y0) > 24) { var down = e.clientY > y0; if (sel && down) close(); else low(down); } y0 = null; });
-  var rs = 0; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { top(); if (mode === 'gl' && map) { map.resize(); if (!arrived && !run) { map.setPadding(pad()); map.jumpTo({ zoom: earthZoom() }); } else if (arrived && !sel) whole(0); } else if (mode === 'flat') sel && by[sel].at ? flatTo(by[sel].at, 2.2) : flatAll(); ring(); }, 180); });
+  var rs = 0, wide = innerWidth; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { top(); if (mode === 'gl' && map) { map.resize(); if (!arrived && !run) { map.setPadding(pad()); map.jumpTo({ zoom: earthZoom() }); } else if (arrived && !sel) whole(0); else if (arrived && wide !== innerWidth && by[sel].at) hold(by[sel], 0); wide = innerWidth; } else if (mode === 'flat') sel && by[sel].at ? flatTo(by[sel].at, 2.2) : flatAll(); ring(); }, 180); });
 
   /* ---------- the ring of people settles into the globe's place as the page moves */
   var R = $('[data-ring]'), rt = 0;
