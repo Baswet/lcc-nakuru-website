@@ -33,13 +33,14 @@ function mc_page_name(string $s): string {
 // ---------------------------------------------------------------- facts: one value, every place it appears
 /** key => [label, value on the built pages, only these pages (or all), kind of check, group] */
 function mc_fact_list(): array {
-    $c = mc_base_content(); $g = $c['giving'] ?? []; $d = $c['giving_child_of_destiny'] ?? []; $t = $c['contact'] ?? []; $s = $c['social'] ?? [];
+    $c = mc_base_content(); $g = $c['giving'] ?? []; $d = $c['giving_child_of_destiny'] ?? []; $p = $c['giving_partner'] ?? []; $t = $c['contact'] ?? []; $s = $c['social'] ?? [];
     return [
         'phone' => ['Church phone number', $t['phone'] ?? '', [], 'phone', 'contact'], 'email' => ['Church email', $t['email'] ?? '', [], 'email', 'contact'], 'street' => ['Street and area', $t['street'] ?? '', [], 'text', 'contact'], 'postal' => ['Postal address', $t['postal'] ?? '', [], 'text', 'contact'],
         'youtube' => ['YouTube channel', $s['youtube'] ?? '', [], 'url', 'contact'], 'facebook' => ['Facebook page', $s['facebook'] ?? '', [], 'url', 'contact'], 'instagram' => ['Instagram page', $s['instagram'] ?? '', [], 'url', 'contact'],
         's1a' => ['First Service starts', '7:30 am', [], 'time', 'times'], 's1b' => ['First Service ends', '9:00 am', [], 'time', 'times'], 's2a' => ['Second Service starts', '10:00 am', [], 'time', 'times'], 's2b' => ['Second Service ends', '12:00 noon', [], 'time', 'times'], 's3a' => ['Youth Ablaze starts', '1:00 pm', [], 'time', 'times'], 's3b' => ['Youth Ablaze ends', '2:30 pm', [], 'time', 'times'],
         'g_paybill' => ['M-Pesa PayBill number', $g['mpesa_paybill'] ?? '', ['give'], 'number', 'giving'], 'g_account' => ['Account name', $g['mpesa_account'] ?? '', ['give'], 'text', 'giving'], 'g_paybill2' => ['Second PayBill number', $g['second_paybill'] ?? '', ['give'], 'number', 'giving'], 'g_account2' => ['Second account number', $g['second_account'] ?? '', ['give'], 'text', 'giving'], 'g_cheque' => ['Cheques are written to', $g['cheque'] ?? '', ['give'], 'text', 'giving'],
         'd_paybill' => ['M-Pesa PayBill number', $d['mpesa_paybill'] ?? '', ['child-of-destiny'], 'number', 'destiny'], 'd_account' => ['Account number', $d['mpesa_account'] ?? '', ['child-of-destiny'], 'number', 'destiny'], 'd_kcb' => ['KCB App code', $d['kcb_app'] ?? '', ['child-of-destiny'], 'ussd', 'destiny'], 'd_vooma' => ['VOOMA App code', $d['vooma_app'] ?? '', ['child-of-destiny'], 'ussd', 'destiny'],
+        'p_paybill' => ['Paybill number', $p['mpesa_paybill'] ?? '', ['index'], 'number', 'partner'], 'p_account' => ['Account number', $p['mpesa_account'] ?? '', ['index'], 'text', 'partner'],
     ];
 }
 function mc_fact(string $k): string { $v = mc_kv('facts', []); return (string)($v[$k] ?? (mc_fact_list()[$k][1] ?? '')); }
@@ -233,7 +234,7 @@ function mc_event_html(array $e): string {
 // ---------------------------------------------------------------- publishing
 function mc_content(): array {
     $c = mc_base_content(); foreach (['phone', 'email', 'street', 'postal'] as $k) { $c['contact'][$k] = mc_fact($k); } $c['contact']['phone_intl'] = '+' . mc_intl(mc_fact('phone')); foreach (['youtube', 'facebook', 'instagram'] as $k) { $c['social'][$k] = mc_fact($k); }
-    foreach (['mpesa_paybill' => 'g_paybill', 'mpesa_account' => 'g_account', 'second_paybill' => 'g_paybill2', 'second_account' => 'g_account2', 'cheque' => 'g_cheque'] as $k => $f) { $c['giving'][$k] = mc_fact($f); } foreach (['mpesa_paybill' => 'd_paybill', 'mpesa_account' => 'd_account', 'kcb_app' => 'd_kcb', 'vooma_app' => 'd_vooma'] as $k => $f) { $c['giving_child_of_destiny'][$k] = mc_fact($f); }
+    foreach (['mpesa_paybill' => 'g_paybill', 'mpesa_account' => 'g_account', 'second_paybill' => 'g_paybill2', 'second_account' => 'g_account2', 'cheque' => 'g_cheque'] as $k => $f) { $c['giving'][$k] = mc_fact($f); } foreach (['mpesa_paybill' => 'd_paybill', 'mpesa_account' => 'd_account', 'kcb_app' => 'd_kcb', 'vooma_app' => 'd_vooma'] as $k => $f) { $c['giving_child_of_destiny'][$k] = mc_fact($f); } foreach (['mpesa_paybill' => 'p_paybill', 'mpesa_account' => 'p_account'] as $k => $f) { $c['giving_partner'][$k] = mc_fact($f); }
     foreach ($c['services']['items'] ?? [] as $i => $s) { $n = ['First Service' => 's1', 'Second Service' => 's2', 'Youth Ablaze' => 's3'][$s['name']] ?? ''; if ($n !== '') { $c['services']['items'][$i]['time'] = mc_fact($n . 'a') . ' – ' . mc_fact($n . 'b'); } }
     $b = mc_bar(); $c['notice'] = ['show' => (bool)$b, 'text' => $b['title'] ?? '', 'link' => $b['link'] ?? '']; $c['testimonies']['items'] = array_values(array_map('mc_testimony_public', array_filter(mc_recs('testimony'), function ($t) { return $t['status'] === 'published' && !empty($t['consent']); }))); $p = mc_kv('prayer'); if (is_array($p)) { $c['prayer'] = $p; } return $c;
 }

@@ -103,6 +103,11 @@
     "cheque": "Deliverance Ministry Team",
     "note": ""
   },
+  "giving_partner": {
+    "purpose": "Partner with us, on the homepage only. Supplied by LCC on 30 December 2026.",
+    "mpesa_paybill": "972901",
+    "mpesa_account": "TRUTH – YOUR NAME"
+  },
   "giving_child_of_destiny": {
     "purpose": "The only approved payment channels for Child of Destiny (KCB payment notice, 29 December 2026). Never mix with general giving or We-Care.",
     "mpesa_paybill": "522533",

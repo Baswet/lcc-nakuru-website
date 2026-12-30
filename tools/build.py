@@ -11,6 +11,7 @@ import contact_page  # contact.html
 import ministries_page  # ministries.html
 import loop_page  # loop.html
 import event_stage
+import mission_page  # homepage: our mission, partner with us
 import sermon_page
 import story_pages  # church family, news, sermons
 import give_page
@@ -239,7 +240,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">{STORY_CSS if 'class="st ' in body else ""}{news_page.CSS if 'class="st jr ' in body else ""}{STUDIO_CSS if 'class="sd ' in body else ""}{SERVE_CSS if 'class="sv ' in body else ""}{homes_page.CSS if 'class="hm"' in body else ""}{departments_landing.CSS if 'class="sv sv-dep dn"' in body else ""}
 <link rel="stylesheet" href="assets/css/{"home" if slug == "index.html" else "found"}.css">
-<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{SERMON_CSS if slug == "sermons.html" else ""}{STAGE_CSS if 'class="es"' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{momentum_page.CSS if 'class="sv sv-mo mt"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}{DEVOTION_CSS if 'class="dv' in body else ""}
+<link rel="stylesheet" href="assets/css/nav.css">{ABOUT_CSS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{watch_live.CSS if 'class="wl-now' in body else ""}{SERMON_CSS if slug == "sermons.html" else ""}{STAGE_CSS if 'class="es"' in body else ""}{mission_page.CSS if 'class="mi"' in body else ""}{GIVE_CSS if 'class="gp"' in body else ""}{momentum_page.CSS if 'class="sv sv-mo mt"' in body else ""}{kings_page.CSS if 'class="sv kc"' in body else ""}{rites_page.CSS if 'class="sv rt"' in body else ""}{conference_page.CSS if 'class="sv ce"' in body else ""}{PASTOR_CSS if 'class="lpz"' in body else ""}{support.CSS if 'class="sp ' in body else ""}{upgrade_pages.CSS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.CSS if ' up-cod ' in body else ""}{truth_page.CSS if ' tt">' in body else ""}{COLOUR_CSS if slug != 'index.html' else ""}{DEVOTION_CSS if 'class="dv' in body else ""}
 <script>document.documentElement.classList.add('js')</script>
 {ld}
 </head>
@@ -261,7 +262,7 @@ def page(slug, title, desc, body, current=None, extra_ld=None, hero_img=None):
 {"" if current in ("visit.html", "watch.html", "loop.html", "sermons.html", "leadership.html", "about.html", "give.html") or slug in ("daily-devotion.html", "home-churches.html") or 'class="sv ' in body or 'class="st jr ' in body else pre_footer()}
 {site_footer()}
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{homes_page.JS if 'class="hm"' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{SERMON_JS if 'data-sermons' in body else ""}{STAGE_JS if 'class="es"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}{DEVOTION_JS if 'class="dv' in body else ""}
+<script src="assets/js/nav.js" defer></script>{STORY_JS if 'class="st ' in body else ""}{news_page.JS if 'class="st jr ' in body else ""}{STUDIO_JS if 'class="sd ' in body else ""}{SERVE_JS if 'class="sv ' in body else ""}{homes_page.JS if 'class="hm"' in body else ""}{departments_landing.JS if 'class="sv sv-dep dn"' in body else ""}{FOUND_JS if 'class="fd ' in body else ""}{ABOUT_JS if 'class="fd ah"' in body or 'class="fd rb"' in body else ""}{SERMON_JS if 'data-sermons' in body else ""}{mission_page.JS if 'class="mi"' in body else ""}{STAGE_JS if 'class="es"' in body else ""}{GIVE_JS if 'class="gp"' in body else ""}{kings_page.JS if 'class="sv kc"' in body else ""}{rites_page.JS if 'class="sv rt"' in body else ""}{upgrade_pages.JS if ' up up-' in body or 'class="up ' in body else ""}{destiny_page.JS if ' up-cod ' in body else ""}{truth_page.JS if ' tt">' in body else ""}{DEVOTION_JS if 'class="dv' in body else ""}
 </body>
 </html>
 """
@@ -402,14 +403,7 @@ f"""
 
 {testimonies_page.home(C)}
 
-<section class="statement" aria-labelledby="about-h">
- <div class="wrap">
-  <span class="tag">Our mission</span>
-  <h2 id="about-h" class="sr-only">Who we are</h2>
-  <p class="statement-q">{e(S['mission'])}</p>
-  <p class="statement-a"><a class="btn btn-sun" href="about.html">About LCC</a></p>
- </div>
-</section>
+{mission_page.body(C)}
 
 <section class="lpz" aria-labelledby="pastor-h"><div class="lpz-in"><figure><img src="assets/img/leaders/elijah-mary-portrait-894.webp" srcset="assets/img/leaders/elijah-mary-portrait-480.webp 480w, assets/img/leaders/elijah-mary-portrait-894.webp 894w" sizes="(max-width:760px) 62vw, 450px" width="894" height="1091" alt="Rev. Elijah Mwangi seated, with his wife Mary Mwangi beside him" loading="lazy" decoding="async"></figure>
  <div class="lpz-t"><p class="lpz-r">Lead Pastor, Life Celebration Centre</p><h2 id="pastor-h">Rev. Elijah <em>Mwangi</em></h2><p class="lpz-p">Rev. Elijah Mwangi leads Life Celebration Centre, serving the church through biblical teaching, spiritual leadership and a heart for seeing lives transformed by Christ.</p><p class="lpz-a"><a class="btn btn-sun" href="leadership.html">Meet our leadership</a><a href="sermons.html">Watch his messages</a></p></div></div></section>
@@ -642,7 +636,7 @@ def main():
     about_page.css()
     give_page.css()
     # version the stylesheet and script so visitors get updates at once despite browser caching
-    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/devotion.css", "assets/js/devotion.js", "assets/css/homes.css", "assets/js/homes.js", "assets/css/sermons.css", "assets/js/sermons.js", "assets/css/stage.css", "assets/js/stage.js", "assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/css/momentum.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
+    ver = {a: hashlib.sha256((ROOT / a).read_bytes()).hexdigest()[:8] for a in ("assets/css/mission.css", "assets/js/mission.js", "assets/css/devotion.css", "assets/js/devotion.js", "assets/css/homes.css", "assets/js/homes.js", "assets/css/sermons.css", "assets/js/sermons.js", "assets/css/stage.css", "assets/js/stage.js", "assets/css/colour.css", "assets/css/departments.css", "assets/js/departments.js", "assets/css/news.css", "assets/js/news.js", "assets/css/rites.css", "assets/css/momentum.css", "assets/js/rites.js", "assets/css/truth.css", "assets/js/truth.js", "assets/css/destiny.css", "assets/js/destiny.js", "assets/css/support.css", "assets/css/conference.css", "assets/css/pastor.css", "assets/css/upgrade.css", "assets/css/home.css", "assets/css/nav.css", "assets/js/nav.js", "assets/css/site.css", "assets/js/site.js", "assets/css/story.css", "assets/js/story.js", "assets/css/studio.css", "assets/js/studio.js", "assets/css/serve.css", "assets/js/serve.js", "assets/css/found.css", "assets/js/found.js", "assets/css/watch-live.css", "assets/css/about.css", "assets/js/about.js", "assets/css/give.css", "assets/js/give.js")}
     for name, src in P.items():
         src = re.sub(r'"uploadDate": null, ?', "", src)
         for a, v in ver.items():
