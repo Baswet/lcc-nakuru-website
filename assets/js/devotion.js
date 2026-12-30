@@ -5,8 +5,8 @@
   wake(d);
   d.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-dv-copy]'); if (!b) return;
-    var t = b.getAttribute('data-dv-copy'), was = b.getAttribute('data-was') || b.textContent; b.setAttribute('data-was', was);
-    function say(ok) { b.textContent = ok ? 'Copied' : 'Could not copy'; b.setAttribute('aria-live', 'polite'); clearTimeout(b.t); b.t = setTimeout(function () { b.textContent = was; }, 2200); }
+    var t = b.getAttribute('data-dv-copy'), was = b.getAttribute('data-was') || b.textContent.trim(); b.setAttribute('data-was', was);
+    var w = b.querySelector('span') || b; function say(ok) { w.textContent = ok ? 'Copied' : 'Could not copy'; b.setAttribute('aria-live', 'polite'); clearTimeout(b.t); b.t = setTimeout(function () { w.textContent = was; }, 2200); }
     function old() { var a = d.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; d.body.appendChild(a); a.select(); var ok = false; try { ok = d.execCommand('copy'); } catch (e) {} a.remove(); b.focus(); say(ok); }
     if (navigator.clipboard && isSecureContext) navigator.clipboard.writeText(t).then(function () { say(true); }, old); else old();
   });
@@ -28,4 +28,10 @@
   d.addEventListener('click', function (ev) {
     var a = ev.target.closest('[data-dv-more] :is(.dv-cats,.dv-all,.dv-pg) a'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return; ev.preventDefault(); load(a.getAttribute('href'), 'c');
   });
+  /* the reading line: how far through the message, and which part is on screen */
+  var rail = d.querySelector('.dv-rail'), read = d.querySelector('.dv-read'); if (rail && read) {
+    var bar = rail.querySelector('i'), ls = [].slice.call(rail.querySelectorAll('a')), tick = 0;
+    var step = function () { tick = 0; var r = read.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .55 - r.top) / r.height)); bar.style.setProperty('--p', p.toFixed(3)); var at = 0; ls.forEach(function (a, i) { var x = d.querySelector(a.getAttribute('href')); if (x && x.getBoundingClientRect().top < innerHeight * .5) at = i; }); ls.forEach(function (a, i) { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(step); }, { passive: true }); step();
+  }
 })();

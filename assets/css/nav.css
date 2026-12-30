@@ -59,8 +59,8 @@
 body.nv-open .site-header{z-index:51}
 .site-header .brand{position:relative;z-index:2}
 /* pages with a dark header */
-body:has(.ad,.gp) .nv{color:#f5efe3}body:has(.ad,.gp) .nv-visit{background:#f5efe3;color:#0a0b13}body:has(.ad,.gp) .nv-visit:hover{color:#fff}
-body:has(.ad,.gp) .nv-p{color:#fff}
+body:has(.ad) .nv{color:#f5efe3}body:has(.ad) .nv-visit{background:#f5efe3;color:#0a0b13}body:has(.ad) .nv-visit:hover{color:#fff}
+body:has(.ad) .nv-p{color:#fff}
 html:not(.js) .nv-i:is(:hover,:focus-within)>.nv-p{visibility:visible;background:var(--navy);z-index:1;pointer-events:auto}html:not(.js) .nv-l li{opacity:1;transform:none}
 }
 @media(min-width:1100px) and (max-width:1279px){.nv{font-size:14.5px;gap:0}.nv-home{display:none}.nv-a{padding:0 9px!important}.nv-a::before{left:9px;right:9px}.nv-dock{gap:12px}.nv .nv-visit{padding:0 15px}.site-header .wrap{gap:12px}.site-header .brand b{font-size:18px}}
@@ -109,7 +109,7 @@ html:not(.js) .nv-i:is(:hover,:focus-within)>.nv-p{visibility:visible;background
 .nv.deep .nv-ring{width:calc(118*var(--u));height:calc(118*var(--u));right:calc(17*var(--u));top:var(--top,100px);margin-top:calc(5*var(--u))}
 /* the bar above it */
 body.menu-open{overflow:hidden}
-body.menu-open .site-header,body.menu-open:has(.ad,.gp) .site-header{background:none;box-shadow:none;border:0}
+body.menu-open .site-header,body.menu-open:has(.ad) .site-header{background:none;box-shadow:none;border:0}
 body.menu-open .site-header .brand,body.menu-open .site-header .brand small{color:#fff}
 .site-header .menu-toggle{position:relative;padding-right:42px}
 .menu-toggle::before,.menu-toggle::after{content:"";position:absolute;right:15px;top:50%;width:17px;height:2px;background:currentColor;transition:transform .35s var(--e,ease)}

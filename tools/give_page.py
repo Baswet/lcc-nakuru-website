@@ -1,19 +1,17 @@
-"""The Give page: one table. The courtyard photograph stands on a long line, and the three ways to give are set on it.
-Styles: tools/give.src.css, compiled into assets/css/give.css. Behaviour: assets/js/give.js. Record: research/give-page/RECORD.md.
+"""The Give page, "The Art of Generosity": worship first, then the ways to give, then where love goes out.
+Styles: tools/give.src.css, compiled into assets/css/give.css. Behaviour: assets/js/give.js. Record: research/giving/RECORD.md.
 
 M-Pesa: numbers appear only when giving.verified is true in data/content.json (assets/js/site.js draws the same panel when the office
 confirms them in the admin area; keep numbers() and that function alike). Until then the public page sends people to the office.
 The number, account and cheque name come from page 2 of the church's information brochure; approved for publication on 29 December 2026.
 Never keep a number in this code. The second PayBill, 247247 with account 722722, was added to this section by church instruction on 29 December 2026. With account 868989 the same PayBill is We-Care welfare, on its own pages.
-Child of Destiny carries no payment or cheque details at all (church instruction, 29 December 2026, evening): destiny() is an introduction and a link.
+Child of Destiny carries no payment or cheque details at all (church instruction, 29 December 2026, evening): only a link goes there. The same holds for We-Care, Truth TV and the Store: each keeps its details on its own page.
 222111 belongs to a 2025 event.
-`python tools/give_page.py` writes research/give-page/preview-mpesa.html, a private look at the finished panel with worded placeholders.
+`python tools/give_page.py` writes research/giving/preview-mpesa.html, a private look at the finished panel with worded placeholders.
 """
 import re
 
 from found_pages import GO, ROOT, e
-
-J, V = "assets/img/loop-journey/", "assets/img/serve/"
 
 
 def css():
@@ -23,21 +21,6 @@ def css():
     (ROOT / "assets/css/give.css").write_text(s, encoding="utf-8", newline="\n")
 
 
-# one icon family: 24 grid, one line weight, round ends
-ICON = {
-    "person": "M4 20V10l8-6 8 6v10M4 20h16M9.5 20v-5a2.5 2.5 0 0 1 5 0v5",
-    "phone": "M8 2.8h8a1.4 1.4 0 0 1 1.4 1.4v15.6a1.4 1.4 0 0 1-1.4 1.4H8a1.4 1.4 0 0 1-1.4-1.4V4.2A1.4 1.4 0 0 1 8 2.8ZM10.4 18.4h3.2M9.6 7h4.8M9.6 10h4.8",
-    "call": "M6.2 3.6 9 4.4l1.2 3.8-2 1.7a11.5 11.5 0 0 0 5.9 5.9l1.7-2 3.8 1.2.8 2.8c.1 1.5-1.2 2.7-2.7 2.6C10.2 19.8 4.2 13.8 3.6 6.3 3.5 4.8 4.7 3.5 6.2 3.600Z",
-    "worship": "M5 3.5c0 5 2.8 7.5 7 7.5s7-2.5 7-7.5M12 11v9.5M12 2.800a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
-    "outreach": "M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6ZM3.2 12h17.6M12 3.2c5 4.8 5 12.8 0 17.6M12 3.2c-5 4.8-5 12.8 0 17.6",
-    "discipleship": "M12 6.500C10 4.8 7 4.3 3.5 4.500v13.800c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.500C17 4.3 14 4.8 12 6.500ZM12 6.500v13.8",
-}
-
-
-def ico(k):
-    return f'<svg class="gp-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{ICON[k]}"/></svg>'
-
-
 def numbers(rows):
     """rows: (kind, number, account)"""
     li = "".join(f'<dl><div class="n"><dt>{e(k)} number</dt><dd>{e(n)}</dd><dd class="b"><button type="button" data-gcopy="{e(n)}">Copy number<span class="sr-only"> {e(n)}</span></button></dd></div>'
@@ -45,12 +28,6 @@ def numbers(rows):
     return (f'<div class="gp-mp is-set" data-cms="giving"><h3>Give your tithes and offerings by M-Pesa.</h3><div class="gp-nos">{li}</div>'
             '<ol><li><span>Open M-Pesa and choose <span class="nw">Lipa na M-Pesa</span>, then Pay Bill.</span></li><li>Enter the PayBill number, then type the account exactly as it is written here.</li><li><span>Enter the amount. Check the name <span class="nw">M-Pesa</span> shows before you confirm.</span></li></ol>'
             '<p class="gp-wel">For welfare giving, please use the <a class="nw" href="we-care.html">We-Care</a> details.</p><p class="gp-said" role="status"></p></div>')
-
-
-def cheque(C):
-    """always in view under the ways to give, whichever one is open"""
-    n = C["giving"].get("cheque")
-    return f'<div class="gp-chq"><h3>Giving by cheque?</h3><p>Make your cheque payable to: <b>{e(n)}</b></p></div>' if n else ""
 
 
 def mpesa(C):
@@ -65,54 +42,65 @@ def mpesa(C):
             f'<p><a class="gp-b" href="tel:{e(CT["phone"].replace(" ", ""))}">Call for the M-Pesa number</a></p></div>')
 
 
-def destiny():
-    return """<section class="gd" id="child-of-destiny" aria-labelledby="gd-h">
- <figure><img src="assets/img/cod/hands-800.webp" alt="A young footballer in a blue shirt, hands clasped, with a white and a yellow wristband" width="800" height="624" loading="lazy" decoding="async"></figure>
- <div class="gd-in"><p class="gd-k">Community Outreach</p><h2 class="gd-t" id="gd-h">Child of Destiny</h2><p>Faith, learning, health and talent for children from low-income homes.</p><p><a href="child-of-destiny.html">Meet the children’s programme</a></p></div>
-</section>"""
+def pic(f, a, b, w, h, alt, pos, sizes, first=False):
+    return (f'<img src="assets/img/{f}-{a}.webp" srcset="assets/img/{f}-{a}.webp {a}w, assets/img/{f}-{b}.webp {b}w" sizes="{sizes}" alt="{e(alt)}" width="{w}" height="{h}" style="object-position:{pos}" '
+            + ('fetchpriority="high">' if first else 'loading="lazy" decoding="async">'))
 
 
 def render(C):
     CT = C["contact"]
     ph, tel = e(CT["phone"]), "tel:" + e(CT["phone"].replace(" ", ""))
-    times = "".join(f'<li><b>{e(s["time"])}</b><span>{e(s["name"])}</span></li>' for s in C["services"]["items"] if s["day"] == "Sunday")
-    ways = [("in-person", "person", "In person", "On a Sunday"), ("mobile", "phone", "M-Pesa", "From your phone"), ("office", "call", "Through the office", "Speak to us")]
-    tabs = "".join(f'<button type="button" role="tab" id="gt-{k}" aria-controls="{k}" aria-selected="{"true" if k == "mobile" else "false"}"{"" if k == "mobile" else " tabindex=-1"}><span class="gp-plate">{ico(c)}</span><b>{t}</b><small>{s}</small></button>'
-                   for i, (k, c, t, s) in enumerate(ways))
-    pic = lambda f, a, b, w, h, alt, pos: f'<img src="{V}{f}-{a}.webp" srcset="{V}{f}-{a}.webp {a}w, {V}{f}-{b}.webp {b}w" sizes="(max-width:760px) 92vw, 28vw" alt="{alt}" width="{w}" height="{h}" style="object-position:{pos}" loading="lazy" decoding="async">'
-    hope = [("Worship", "worship", "Sunday services and worship ministry.", "arms-tall", 520, 900, 1330, "A woman worships with her arms raised", "50% 26%"),
-            ("Outreach", "outreach", "Reaching Nakuru and beyond.", "world-tall", 560, 1105, 1360, "Members gather around the LCC mobile stage during outreach", "50% 58%"),
-            ("Discipleship", "discipleship", "Teaching, equipping and growing in faith.", "notes", 700, 1300, 742, "Members read their Bibles and take notes", "42% 50%")]
-    hp = "".join(f'<li><img src="{J}{f}-{a}.webp" srcset="{J}{f}-{a}.webp {a}w, {J}{f}-{b}.webp {b}w" sizes="(max-width:760px) 100vw, 46vw" alt="{alt}" width="{b}" height="{h}" style="object-position:{pos}" loading="lazy" decoding="async"><div>{ico(c)}<h3>{n}</h3><p>{d}</p></div></li>' for n, c, d, f, a, b, h, alt, pos in hope)
+    times = "".join(f'<li><b>{e(s["time"])}</b> {e(s["name"])}</li>' for s in C["services"]["items"] if s["day"] == "Sunday")
+    ch = C["giving"].get("cheque")
+    # what a gift can be for. The first two are given with the numbers above; the others keep their own details on their own pages.
+    towards = [("Tithes", "Given with the church’s own details, above.", "#mobile", "Give a tithe"), ("Offerings", "The same details, or the offering time on a Sunday.", "#mobile", "Give an offering"),
+               ("We-Care", "Welfare: members standing with one another.", "we-care.html", "Welfare giving details"), ("Child of Destiny", "Faith, learning, health and talent for children from low-income homes.", "child-of-destiny.html", "Child of Destiny details"),
+               ("The Tabitha and Cornelius Store", "Clothes, food and household things for someone who needs them.", "tabitha-cornelius-store.html", "Offer a gift"), ("Truth TV", "Keeping the Truth TV broadcast on air.", "truth-tv.html#keep-on-air", "Truth TV details")]
+    tw = "".join(f'<li><a href="{u}"><h3>{n}</h3><p>{d}</p><span>{g}{GO}</span></a></li>' for n, d, u, g in towards)
+    # where the church is at work: only ministries that already have a page, with what each photograph shows
+    out = [("a", "six/edm-truck", 800, 1900, 1900, 1181, "The LCC mission truck, Missioner One, parked beside roadside shops at dusk", "40% 60%", "Evangelism", "The mission truck, parked by the shops as evening comes.", "department-evangelism.html"),
+           ("b", "six/kids-stage", 760, 1500, 1500, 984, "Children sing with raised hands beside their teacher on the church stage", "52% 40%", "Kingdom Kids", "Children leading the church in song.", "kingdom-kids.html"),
+           ("c", "cod/present", 800, 1500, 1500, 1000, "A football team in yellow receives a trophy in church", "40% 40%", "Child of Destiny", "A team receives its trophy in church.", "child-of-destiny.html"),
+           ("d", "serve/d-serve", 700, 1500, 1500, 980, "Women serve food together at a church meal", "60% 50%", "Care Ministry", "Food on the table, and people around it.", "care-ministry.html")]
+    ou = "".join(f'<li class="gp-o{k}"><a href="{u}"><figure>{pic(f, a, b, w, h, alt, pos, "(max-width:760px) 92vw, 50vw")}</figure><h3>{n}</h3><p>{d}</p></a></li>' for k, f, a, b, w, h, alt, pos, n, d, u in out)
+    qa = [("How do I give by M-Pesa?", 'Open M-Pesa, choose Lipa na M-Pesa, then Pay Bill. Enter the number and the account shown under <a href="#ways">ways to give</a>, exactly as they are written. Check the name M-Pesa shows before you confirm.'),
+          ("Can I give in person?", 'Yes. You can give your tithes and offerings during any of our Sunday services. <a href="visit.html">Plan your visit</a>.')]
+    if ch:
+        qa.append(("Who do I make a cheque out to?", f"Make your cheque payable to {e(ch)}."))
+    qa += [("Can I give to one particular ministry?", 'We-Care, Child of Destiny, the Tabitha and Cornelius Store and Truth TV each have their own giving details on their own page. Please use those, and not the numbers for tithes and offerings. For anything else, ask the church office.'),
+           ("Will this website confirm my gift?", 'No. This website does not take payments, and it cannot see them. M-Pesa sends you its own message. If you need a receipt, or want to ask about a gift, call the office on ' + f'<a class="nw" href="{tel}">{ph}</a>.'),
+           ("Someone sent me a different number. What should I do?", f'Please don’t send money to it. Call the church office on <a class="nw" href="{tel}">{ph}</a> and ask first.'),
+           ("Can I pay by card, or give from outside Kenya?", 'There is no card payment on this website. Please call the church office and ask how best to give from where you are.')]
+    fq = "".join(f'<details><summary>{q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>{a}</p></details>' for q, a in qa)
     return f"""<div class="gp">
 <section class="gp-top" aria-labelledby="gp-h">
- <figure><img src="{J}courtyard-1400.webp" srcset="{J}courtyard-700.webp 700w, {J}courtyard-1400.webp 1400w" sizes="(max-width:760px) 118vw, 62vw" alt="Two women and a young man talk across a serving table in the church courtyard" width="1400" height="933" fetchpriority="high"></figure>
- <svg class="gp-arc" viewBox="0 0 900 640" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 640V250A250 250 0 0 1 250 0H900"/><path pathLength="1" d="M34 640V262A228 228 0 0 1 262 34H900"/></svg>
- <div class="gp-say"><p class="gp-k">Giving and generosity</p><h1 id="gp-h">Generosity is an act of <em>worship.</em></h1><p>Giving is an expression of generosity, worship and participation in the work of the church.</p><p class="gp-two"><a class="gp-b" href="#ways">See how to give</a><a class="gp-l" href="#child-of-destiny">About Child of Destiny</a></p></div>
+ <figure><img src="assets/img/scenes/hands-raised.webp" alt="A woman in a red jacket lifts her hand in worship, with the congregation around her" width="1800" height="1200" fetchpriority="high"></figure>
+ <svg class="gp-ring" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><circle cx="500" cy="500" r="499"/></svg>
+ <div class="gp-say"><h1 id="gp-h"><span>Giving Is an</span> <span>Expression</span> <span>of <em>Worship.</em></span></h1><p>Your generosity helps us share the love of Christ, serve our community and continue the work God has entrusted to us.</p><p class="gp-two"><a class="gp-b" href="#ways">See the ways to give</a></p></div>
+</section>
+<section class="gp-why" aria-labelledby="gp-m">
+ <h2 id="gp-m">He gave first.</h2>
+ <blockquote class="gp-v1"><p>For God so loved the world, that he <em>gave</em> his only begotten Son.</p><cite>John 3:16</cite></blockquote>
+ <div class="gp-m"><p>So we give in answer to Him: with thanks, out of what we have, for the sake of someone else.</p><p>What you give is between you and God. No gift buys His blessing, and an empty hand is as welcome here as a full one.</p></div>
+ <blockquote class="gp-v2"><p>Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.</p><cite>2 Corinthians 9:7</cite></blockquote>
+ <figure>{pic("serve/w-women", 800, 1800, 1800, 1337, "Two women in white hold hands and talk", "50% 30%", "(max-width:760px) 100vw, 40vw")}</figure>
 </section>
 <section class="gp-ways" id="ways" aria-labelledby="gp-w" data-gp>
- <h2 id="gp-w">How would you like to give?</h2>
- <div class="gp-tabs" role="tablist" aria-label="Ways to give">{tabs}</div>
- <div class="gp-how">
-  <div role="tabpanel" id="in-person" aria-labelledby="gt-in-person">{pic("w-one", 800, 1900, 1900, 1267, "The congregation stands together in worship at Life Celebration Centre", "50% 50%")}
-   <div><h3>Give during any of our Sunday services.</h3><ul class="gp-times">{times}</ul><ol><li>Come on a Sunday.</li><li>Join us for worship.</li><li>Give your tithes and offerings during the service.</li></ol><p class="gp-at">{e(CT["street"])}, {e(CT["city"])}</p><p><a class="gp-b" href="visit.html">Plan your visit</a></p></div></div>
-  <div role="tabpanel" id="mobile" aria-labelledby="gt-mobile"><svg class="gp-draw" viewBox="0 0 380 460" aria-hidden="true" focusable="false"><circle cx="190" cy="210" r="150"/><circle cx="190" cy="210" r="104"/><rect x="118" y="70" width="144" height="300" rx="22"/><path d="M168 344h44M118 108h144M118 318h144"/><path class="t" d="m154 212 26 26 48-54"/></svg>
-   {mpesa(C)}</div>
-  <div role="tabpanel" id="office" aria-labelledby="gt-office">{pic("d-ushers", 700, 1400, 1400, 933, "A woman gives her details to two members seated at a church desk", "50% 40%")}
-   <div><h3>Talk to the church office.</h3><p>Call to confirm giving details or to ask for help. The office can also help with pledges, projects and receipts.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p class="gp-two"><a class="gp-b" href="{tel}">Call the church office</a><button type="button" class="gp-l" data-gcopy="{ph}">Copy number</button></p><p class="gp-said" role="status"></p></div></div>
+ <h2 id="gp-w">Ways to give</h2>
+ <div class="gp-main" id="mobile">{mpesa(C)}</div>
+ <div class="gp-else">
+  <section id="in-person" aria-labelledby="gp-p"><figure>{pic("serve/w-one", 800, 1900, 1900, 1177, "The congregation stands together in worship at Life Celebration Centre", "50% 50%", "(max-width:760px) 100vw, 45vw")}</figure><div><h3 id="gp-p">On a Sunday</h3><p>Give your tithes and offerings during any of our Sunday services.</p><ul class="gp-times">{times}</ul><p>{e(CT["street"])}, {e(CT["city"])}</p><p><a class="gp-l" href="visit.html">Plan your visit{GO}</a></p></div></section>
+  {f'<section id="cheque" aria-labelledby="gp-c"><h3 id="gp-c">By cheque</h3><p>Make your cheque payable to</p><p class="gp-pay">{e(ch)}</p></section>' if ch else ""}
+  <section id="office" aria-labelledby="gp-o"><h3 id="gp-o">Through the office</h3><p>Call to confirm giving details or to ask for help. The office can also help with pledges, projects and receipts.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p><button type="button" class="gp-l" data-gcopy="{ph}">Copy number</button></p><p class="gp-said" role="status"></p></section>
  </div>
- {cheque(C)}
 </section>
-{destiny()}
-<section class="gp-safe" aria-labelledby="gp-s">
- <svg viewBox="0 0 420 480" aria-hidden="true" focusable="false"><path pathLength="1" d="M210 14C268 58 330 76 402 78V230C402 340 326 424 210 466C94 424 18 340 18 230V78C90 76 152 58 210 14Z"/><path pathLength="1" d="M210 58C262 94 312 108 362 111V230C362 318 302 386 210 423C118 386 58 318 58 230V111C108 108 158 94 210 58Z"/><path class="t" pathLength="1" d="m136 238 52 52 98-110"/></svg>
- <div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p></div>
- <div class="gp-call"><p>Church office</p><p class="gp-tel"><a href="{tel}">{ph}</a></p><p><a class="gp-b" href="{tel}">Confirm with the office</a></p></div>
-</section>
-<section class="gp-hope" aria-labelledby="gp-f"><h2 id="gp-f">Together, we build <em>hope.</em></h2><ul>{hp}</ul></section>
+<section class="gp-for" id="child-of-destiny" aria-labelledby="gp-f"><header><h2 id="gp-f">What will your gift be for?</h2><p>Each part of the church’s work keeps its own giving details, so that a gift reaches what you meant it for.</p></header><ul>{tw}</ul></section>
+<section class="gp-out" aria-labelledby="gp-g"><h2 id="gp-g">Love, <em>going out.</em></h2><p>This is some of the work of Life Celebration Centre. Come and see it, and ask us about it.</p><ul>{ou}</ul></section>
+<section class="gp-safe" aria-labelledby="gp-s"><div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p></div><div><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p></div></section>
+<section class="gp-faq" aria-labelledby="gp-q"><h2 id="gp-q">Questions people ask</h2><div>{fq}</div></section>
 <section class="gp-end" aria-labelledby="gp-e">
- <div><h2 id="gp-e">Your hands can make a <em>difference.</em></h2><p>Generosity isn’t only money. Serve with us: ask at the welcome desk on Sunday, or tell us where you’d like to serve. Come as you are.</p><p class="gp-two"><a class="gp-b" href="contact.html#message">Send us a message</a><a class="gp-l" href="visit.html">Plan your visit{GO}</a></p></div>
- <figure><img src="{V}d-serve-700.webp" srcset="{V}d-serve-700.webp 700w, {V}d-serve-1500.webp 1500w" sizes="(max-width:760px) 100vw, 56vw" alt="Women serve food together at a church meal" width="1500" height="975" loading="lazy" decoding="async"></figure>
+ <figure>{pic("serve/w-table", 800, 1700, 1700, 1098, "Church members gather around a table of food with a red checked cloth", "50% 40%", "100vw")}</figure>
+ <div><h2 id="gp-e">Together, We Make a <em>Difference.</em></h2><p>Thank you for being part of what God is doing through Life Celebration Centre.</p><p class="gp-two"><a class="gp-b" href="#ways">Back to the ways to give</a><a class="gp-l" href="departments.html">Give your time instead{GO}</a></p></div>
 </section>
 </div>"""
 
@@ -123,6 +111,6 @@ if __name__ == "__main__":
     s, n = re.subn(r'<div class="gp-mp".*?</div>', lambda m: new, s, count=1, flags=re.S)
     assert n == 1, "the M-Pesa panel is already set, or give.html is not built"
     s = s.replace("<head>", '<head><base href="../../"><meta name="robots" content="noindex">', 1).replace("<body>", '<body><p style="margin:0;padding:10px;background:#FFC94D;color:#000;text-align:center;font:600 15px sans-serif">Development preview. These are not payment details.</p>', 1)
-    s = s.replace('data-cms="giving"', "").replace('href="#', 'href="research/give-page/preview-mpesa.html#')
-    (ROOT / "research/give-page/preview-mpesa.html").write_text(s, encoding="utf-8", newline="\n")
+    s = s.replace('data-cms="giving"', "").replace('href="#', 'href="research/giving/preview-mpesa.html#')
+    (ROOT / "research/giving/preview-mpesa.html").write_text(s, encoding="utf-8", newline="\n")
     print("preview written")

@@ -1,0 +1,25 @@
+/* Homepage, "Faith grows together.": a long wall of photographs that keeps moving. Markup: tools/fellowship_page.py */
+.hcx{--h:min(540px,37vw);--g:clamp(16px,1.700vw,26px);--x:max(24px,calc((100vw - 1280px)/2));position:relative;background:var(--gold,#FFC94D);color:var(--navy);padding:64px 0 46px;overflow:clip}
+.hcx p{margin:0}.hcx header{display:grid;grid-template-columns:auto minmax(0,390px);gap:18px 48px;align-items:end;justify-content:space-between;padding:0 var(--x) 32px}
+.hcx h2{color:var(--navy);font-size:clamp(50px,6.200vw,100px);line-height:.95;grid-row:1/3;letter-spacing:-.052em;font-weight:320;margin:0}.hcx h2 em{font-style:italic;color:var(--red-deep,#A31223)}
+.hcx header p{font:380 20px/1.35 var(--serif)}.hcx .btn{background:var(--navy);border-color:var(--navy);color:#fff;white-space:nowrap}.hcx .btn:hover{background:var(--red-ui);border-color:var(--red-ui)}
+.hcx-w{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.hcx-w::-webkit-scrollbar{display:none}
+.hcx-t{list-style:none;margin:0;padding:0 var(--g);display:flex;gap:var(--g);width:max-content}
+.is-run .hcx-w{overflow:hidden;touch-action:pan-y;cursor:grab}.is-run .hcx-w:active{cursor:grabbing}.is-run .hcx-t{padding:0 0 0 var(--g);will-change:transform;user-select:none}
+.hcx-t li{height:calc(var(--h) + 34px);display:flex;flex-direction:column;gap:14px;flex:none}
+.hcx-t figure{margin:0;display:flex;flex-direction:column;flex:1 1 0;min-height:0}.hcx-t a{display:block;flex:1;min-height:0;overflow:hidden;position:relative}.hcx-t img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.7,.2,1)}.hcx-t a:hover img{scale:1.035}.hcx-t a:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hcx-t figcaption{font:500 16px/1.25 var(--sans);padding-top:9px;white-space:nowrap}
+/* each column hangs at its own width and height */
+.hcx-a{width:calc(var(--h)*1.240)}.hcx-b{width:calc(var(--h)*.56);padding-top:34px}.hcx-b figure:first-child{flex:1.150 1 0;width:86%}.hcx-c{width:calc(var(--h)*.74)}.hcx-c a{border-radius:999px 999px 0 0}
+.hcx-t .hcx-d{width:calc(var(--h)*1.320);padding-top:62px}.hcx-e{width:calc(var(--h)*.64);padding-bottom:26px}.hcx-e figure:last-child{width:78%;align-self:flex-end}
+.hcx-t .hcx-f{width:calc(var(--h)*.7);padding:0 0 40px}.hcx-g{width:calc(var(--h)*1.360);padding-top:40px}.hcx-g a{border-radius:0 0 calc(var(--h)*.42) 0}.hcx-h{width:calc(var(--h)*.62)}.hcx-h figure:first-child{width:92%}.hcx-i{width:calc(var(--h)*.98);padding-top:26px}
+.hcx>.hcx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;padding:22px var(--x) 0;font-size:18px}.hcx>.hcx-foot a{color:var(--navy);font-weight:600}
+.hcx [data-hold]{appearance:none;border:0;background:none;color:var(--navy);font:600 16px/1 var(--sans);display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;cursor:pointer;white-space:nowrap;flex:none}.hcx [data-hold][hidden]{display:none}.hcx [data-hold]:hover{color:var(--red-deep,#A31223)}
+.hcx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}.hcx [data-hold] .g{display:none;fill:currentColor}.is-held [data-hold] .g{display:block}.is-held [data-hold] .p{display:none}
+.hcx>dialog{border:0;padding:0;margin:auto;max-width:min(1100px,94vw);max-height:94vh;background:var(--navy);color:#fff;overflow:hidden}.hcx-box::backdrop{background:rgba(6,5,40,.86)}.hcx-box figure{margin:0}.hcx-box img{display:block;max-width:100%;max-height:calc(94vh - 130px);width:auto;height:auto;margin:auto}.hcx-box figcaption{font:380 24px/1.2 var(--serif);padding:16px 22px 0}
+.hcx-box>p{display:flex;align-items:center;gap:8px;padding:8px 14px 12px}.hcx-box>p a{color:var(--gold,#FFC94D);font-weight:600;margin:0 auto 0 12px}.hcx-box button{width:46px;height:46px;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}.hcx-box button:hover{background:rgba(255,255,255,.16)}.hcx-box :focus-visible{outline-color:#fff}
+@media(max-width:1180px){.hcx{--x:32px;--h:min(440px,50vw)}.hcx header{grid-template-columns:minmax(0,1fr) auto}.hcx h2{grid-column:1/-1;grid-row:1}}
+@media(max-width:760px){.hcx{--x:20px;--g:14px;--h:92vw;padding:44px 0 30px}.hcx{display:flex;flex-direction:column}.hcx header{display:contents}.hcx :is(h2,header p){margin-inline:20px}.hcx-w{margin-top:22px;order:1}.hcx .hcx-go{order:2;margin-top:22px}.hcx .hcx-go .btn{display:flex;justify-content:center}.hcx>.hcx-foot{order:3}.hcx h2{font-size:clamp(54px,16.400vw,76px)}.hcx header p{font-size:19px;margin-top:14px}
+.hcx-a{width:86vw}.hcx-b{width:56vw}.hcx-c{width:70vw}.hcx-t .hcx-d{width:88vw}.hcx-e{width:60vw}.hcx-t .hcx-f{width:68vw}.hcx-g{width:88vw}.hcx-h{width:60vw}.hcx-i{width:80vw}
+.hcx>.hcx-foot{display:block;font-size:17px;padding-top:16px}.hcx [data-hold]{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.hcx-t img{transition:none}}
