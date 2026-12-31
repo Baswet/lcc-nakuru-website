@@ -25,29 +25,23 @@ SCENES = [
 
 
 def hero(C):
-    """31 Dec 2026: a complete rebuild. No circle: an editorial split, the photographs held in one tall arched
-    frame with a brass line set behind it, offset and open, in the negative space the old lens used to fill."""
     a, b = C["about"]["intro"].split(" Led by ", 1)
     figs = ""
     for i, (n, stem, ws, (x, y), z, alt) in enumerate(SCENES):
         src = ", ".join(f"{stem}-{w}.webp {w}w" for w in ws)
         # only the first photograph is fetched with the page; the rest follow once it has settled
         img = (f'<img src="{stem}-{ws[-1]}.webp" srcset="{src}" fetchpriority="high"' if not i else f'<img data-src="{stem}-{ws[-1]}.webp" data-srcset="{src}"')
-        figs += f'<figure class="ah-f{" on" if not i else ""}" style="--pos:{x * 100:.0f}% {y * 100:.0f}%">{img} sizes="(max-width:760px) 72vw, 32vw" alt="{e(alt)}" width="1920" height="1280" decoding="async"></figure>'
+        figs += f'<figure class="ah-f{" on" if not i else ""}" style="--fx:{x};--fy:{y}">{img} sizes="(max-width:760px) 190vw, 110vw" alt="{e(alt)}" width="1920" height="1280" decoding="async"></figure>'
     names = "".join(f'<li><button type="button" aria-pressed="{"false" if i else "true"}">{n}</button></li>' for i, (n, *_) in enumerate(SCENES))
     return f"""<section class="fd ah" aria-labelledby="ab-h" data-ah>
- <div class="ah-grid">
-  <div class="ah-copy">
-   <h1 id="ab-h"><span class="a">We’re Life</span> <span class="b">Celebration</span> <span class="c">Centre.</span></h1>
-   <p class="ah-lead">{e(a)}</p>
-   <p class="ah-do"><a class="btn ah-go" href="#story">Discover our story</a><a class="fd-link" href="visit.html">Join us this Sunday</a></p>
-   <p class="ah-v"><span>Church of Choice.</span> <em>Transforming Nations for Christ.</em></p>
-   <p class="ah-w">Led by {e(b)}</p>
-  </div>
-  <div class="ah-art">
-   <div class="ah-lens">{figs}</div>
-   <ul class="ah-names" aria-label="Choose a photograph">{names}</ul>
-  </div>
+ <div class="ah-pin">
+  <div class="ah-lens">{figs}</div>
+  <svg class="ah-ring" viewBox="-600 -600 1200 1200" aria-hidden="true" focusable="false"><g class="ah-r1"><circle r="386"/><circle r="452"/><ellipse rx="590" ry="386" transform="rotate(-24)"/><ellipse rx="590" ry="386" transform="rotate(24)"/></g><g class="ah-hand"><path d="M0-374V-398"/><circle cy="-386" r="7"/></g></svg>
+  <h1 id="ab-h"><span class="a">We’re Life</span> <span class="b">Celebration</span> <span class="c">Centre.</span></h1>
+  <div class="ah-low"><div class="ah-in"><p>{e(a)}</p>
+   <p class="ah-do"><a class="btn ah-go" href="#story">Discover our story</a><a class="fd-link" href="visit.html">Join us this Sunday</a></p></div>
+  <ul class="ah-names" aria-label="Choose a photograph">{names}</ul></div>
+  <div class="ah-id"><p class="ah-v"><span>Church of Choice.</span> <em>Transforming Nations for Christ.</em></p><p class="ah-w">Led by {e(b)}</p></div>
  </div>
 </section>"""
 
