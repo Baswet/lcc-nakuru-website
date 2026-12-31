@@ -49,8 +49,9 @@ for n, p in pages.items():
     dup = {i for i in p.ids if p.ids.count(i) > 1}
     if dup: bad.append(f"{n}: repeated ids {sorted(dup)[:4]}")
 for n in SUPPORT:
-    got = re.findall(r'<dd><b>(\d+)</b>', pages[n].text) if n in pages else []
-    if got != ["247247", "868989"] or pages[n].text.count('data-cp="247247"') != 1 or pages[n].text.count('data-cp="868989"') != 1: bad.append(f"{n}: payment numbers are {got}")
+    want = ["247247", "TABITHA STORE"] if n == "tabitha-cornelius-store.html" else ["247247", "868989"]
+    got = re.findall(r'<dd><b>([^<]+)</b>', pages[n].text) if n in pages else []
+    if got != want or pages[n].text.count(f'data-cp="{want[0]}"') != 1 or pages[n].text.count(f'data-cp="{want[1]}"') != 1: bad.append(f"{n}: payment numbers are {got}")
 cod = pages["child-of-destiny.html"].text
 if re.findall(r"<dd><b>([^<]+)</b>", cod) != ["522533", "8041076", "*522#", "*844#"] or re.search(r"247247|722722|868989|882784|[Cc]heque|Tithes", cod): bad.append("child-of-destiny.html: payment details are not the approved ones")
 tv = pages["truth-tv.html"].text

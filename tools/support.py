@@ -21,12 +21,12 @@ def num(label, value, cls=""):
             f'<button type="button" class="sp-copy" data-cp="{value}" hidden><span>Copy</span><span class="sr-only"> {label.lower()} {value}</span></button></dd></div>')
 
 
-def nums(a="", b=""):
-    return f'<dl class="sp-nums">{num("Business No.", BUSINESS, a)}{num("Account No.", ACCOUNT, b)}</dl>'
+def nums(a="", b="", account=ACCOUNT):
+    return f'<dl class="sp-nums">{num("Business No.", BUSINESS, a)}{num("Account No.", account, b)}</dl>'
 
 
-def steps(cls=""):
-    s = ["Open M-Pesa on your phone.", "Select <b>Lipa na M-Pesa</b>.", "Select <b>Pay Bill</b>.", f"Enter Business Number <b>{BUSINESS}</b>.", f"Enter Account Number <b>{ACCOUNT}</b>.", "Enter the amount you wish to give.", "Check the details, then confirm."]
+def steps(cls="", account=ACCOUNT):
+    s = ["Open M-Pesa on your phone.", "Select <b>Lipa na M-Pesa</b>.", "Select <b>Pay Bill</b>.", f"Enter Business Number <b>{BUSINESS}</b>.", f"Enter Account Number <b>{account}</b>.", "Enter the amount you wish to give.", "Check the details, then confirm."]
     return f'<ol class="sp-steps{" " + cls if cls else ""}">{"".join(f"<li>{x}</li>" for x in s)}</ol>'.replace('M-Pesa', '<span class="sp-nb">M-Pesa</span>')
 
 
@@ -49,12 +49,16 @@ def care():
  <h3 class="sr-only">How to give by M-Pesa</h3>{steps("sp-row")}<p class="sp-note">{SHARED}</p>{SAY}</section>"""
 
 
+STORE_ACCOUNT = "TABITHA STORE"  # church instruction, 2026-12-31: this page's own account name, replacing the shared 868989. Business No. 247247 is still shared.
+STORE_NOTE = "The Store shares LCC’s outreach Paybill, 247247, with its own account name above."
+
+
 def store():
     """The rail in the photograph runs on across the page; two garment labels hang from it."""
     return f"""<section class="sp sp-rail" id="support" aria-labelledby="sp-h">
  <figure>{pic("s-rail", 600, 1169, 1169, 2100, "Clean shirts in green, rose and ochre hang on a rail", "(max-width:760px) 100vw, 39vw")}</figure>
  <div class="sp-t"><h2 id="sp-h">Give what you can. <em>Change what you can.</em></h2><p class="dq-lead">Every act of generosity can help provide practical support and make essential resources available to people who need them.</p></div>
- <div class="sp-hang">{nums()}<div class="sp-how"><h3>Give by <span class="sp-nb">M-Pesa</span> Paybill</h3>{steps()}</div></div><p class="sp-note">{SHARED}</p>{SAY}</section>"""
+ <div class="sp-hang">{nums(account=STORE_ACCOUNT)}<div class="sp-how"><h3>Give by <span class="sp-nb">M-Pesa</span> Paybill</h3>{steps(account=STORE_ACCOUNT)}</div></div><p class="sp-note">{STORE_NOTE}</p>{SAY}</section>"""
 
 
 def recovery():
