@@ -302,7 +302,7 @@
   }
 
   /* Events: an announced night leaves the list by itself once it has ended. */
-  [].forEach.call(d.querySelectorAll('.ex-rows [data-until],.noticebar[data-until]'), function (x) { if (Date.parse(x.getAttribute('data-until')) <= Date.now()) x.hidden = true; });
+  [].forEach.call(d.querySelectorAll('.ex-rows [data-until],.noticebar[data-until],.xk[data-until]'), function (x) { if (Date.parse(x.getAttribute('data-until')) <= Date.now()) x.hidden = true; });
 
   /* CMS hydration: when admin edits data/content.json on PHP hosting, dynamic regions refresh without a rebuild. */
   if (location.protocol !== 'file:' && d.querySelector('[data-cms]')) {

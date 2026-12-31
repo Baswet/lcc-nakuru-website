@@ -136,6 +136,16 @@ def sunday_band():
     return f'<section class="hs" aria-labelledby="hs-h"><h2 id="hs-h">Every <em>Sunday</em></h2><ol>{main}<li class="hs-li">{ya}</li></ol></section>'
 
 
+def crossover_kesha():
+    """One night only, 31 December 2026: the existing approved Crossover Service details (also in the Event Stage carousel), as a compact banner right under the Sunday times. Hides itself the morning after (assets/js/site.js's data-until handling)."""
+    return ('<aside class="xk" aria-label="Cross Over Kesha, tonight" data-until="2027-01-01T06:00:00+03:00">'
+            '<div class="xk-art" style="background-image:url(assets/img/stage/crossover-2026.webp)" aria-hidden="true"></div>'
+            '<div class="xk-t"><p class="xk-k">Cross Over <em>Kesha</em></p>'
+            '<p class="xk-w"><b>Tonight</b><span>31 December, 9:30 pm</span></p>'
+            '<p class="xk-d">Cross over into a new year in God’s presence — worship, prayer and thanksgiving at LCC, General Kariba Street, Freehold, Nakuru.</p></div>'
+            '<p class="xk-go"><a class="btn" href="prayer-kesha.html">Join Us Tonight<span class="sr-only"> — about the Crossover Kesha</span></a></p></aside>')
+
+
 def services_html():
     sv = C["services"]
     items = "".join(f'<div class="card"><span class="kind">{e(i["day"])}</span><h3>{e(i["name"])}</h3><p class="mt0"><b>{e(i["time"])}</b>{" <span class=tbc>To be confirmed</span>" if not sv["verified"] else ""}</p><p class="muted">{e(i["detail"])}</p></div>' for i in sv["items"])
@@ -379,6 +389,7 @@ f"""
  </div>
 </div>
 {sunday_band()}
+{crossover_kesha()}
 
 <section class="begin" aria-labelledby="begin-h">
  <div class="wrap">
