@@ -63,15 +63,6 @@ def render(C):
            ("c", "cod/present", 800, 1500, 1500, 1000, "A football team in yellow receives a trophy in church", "40% 40%", "Child of Destiny", "A team receives its trophy in church.", "child-of-destiny.html"),
            ("d", "serve/d-serve", 700, 1500, 1500, 980, "Women serve food together at a church meal", "60% 50%", "Care Ministry", "Food on the table, and people around it.", "care-ministry.html")]
     ou = "".join(f'<li class="gp-o{k}"><a href="{u}"><figure>{pic(f, a, b, w, h, alt, pos, "(max-width:760px) 92vw, 50vw")}</figure><h3>{n}</h3><p>{d}</p></a></li>' for k, f, a, b, w, h, alt, pos, n, d, u in out)
-    qa = [("How do I give by M-Pesa?", 'Open M-Pesa, choose Lipa na M-Pesa, then Pay Bill. Enter the number and the account shown under <a href="#ways">ways to give</a>, exactly as they are written. Check the name M-Pesa shows before you confirm.'),
-          ("Can I give in person?", 'Yes. You can give your tithes and offerings during any of our Sunday services. <a href="visit.html">Plan your visit</a>.')]
-    if ch:
-        qa.append(("Who do I make a cheque out to?", f"Make your cheque payable to {e(ch)}."))
-    qa += [("Can I give to one particular ministry?", 'We-Care, Child of Destiny, the Tabitha and Cornelius Store and Truth TV each have their own giving details on their own page. Please use those, and not the numbers for tithes and offerings. For anything else, ask the church office.'),
-           ("Will this website confirm my gift?", 'No. This website does not take payments, and it cannot see them. M-Pesa sends you its own message. If you need a receipt, or want to ask about a gift, call the office on ' + f'<a class="nw" href="{tel}">{ph}</a>.'),
-           ("Someone sent me a different number. What should I do?", f'Please don’t send money to it. Call the church office on <a class="nw" href="{tel}">{ph}</a> and ask first.'),
-           ("Can I pay by card, or give from outside Kenya?", 'There is no card payment on this website. Please call the church office and ask how best to give from where you are.')]
-    fq = "".join(f'<details><summary>{q}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></summary><p>{a}</p></details>' for q, a in qa)
     return f"""<div class="gp">
 <section class="gp-top" aria-labelledby="gp-h">
  <figure><img src="assets/img/scenes/hands-raised.webp" alt="A woman in a red jacket lifts her hand in worship, with the congregation around her" width="1800" height="1200" fetchpriority="high"></figure>
@@ -97,11 +88,6 @@ def render(C):
 <section class="gp-for" id="child-of-destiny" aria-labelledby="gp-f"><header><h2 id="gp-f">What will your gift be for?</h2><p>Each part of the church’s work keeps its own giving details. Please use the ones on the page you mean to give to.</p></header><ul>{tw}</ul></section>
 <section class="gp-out" aria-labelledby="gp-g"><h2 id="gp-g">Love, <em>going out.</em></h2><p>This is some of the work of Life Celebration Centre. Come and see it, and ask us about it.</p><ul>{ou}</ul></section>
 <section class="gp-safe" aria-labelledby="gp-s"><div><h2 id="gp-s">Give with confidence.</h2><p class="gp-big">Only give through verified details.</p></div><div><p>LCC publishes its giving numbers on this website, in its own printed brochure and from the church office. If someone sends you a different number claiming to be LCC, please call the office to confirm before sending money.</p><p class="gp-tel"><a href="{tel}">{ph}</a></p></div></section>
-<section class="gp-faq" aria-labelledby="gp-q"><h2 id="gp-q">Questions people ask</h2><div>{fq}</div></section>
-<section class="gp-end" aria-labelledby="gp-e">
- <figure>{pic("serve/w-table", 800, 1700, 1700, 1098, "Church members gather around a table of food with a red checked cloth", "50% 40%", "100vw")}</figure>
- <div><h2 id="gp-e">Together, We Make a <em>Difference.</em></h2><p>Thank you for being part of what God is doing through Life Celebration Centre.</p><p class="gp-two"><a class="gp-b" href="#ways">Back to the ways to give</a><a class="gp-l" href="departments.html">Give your time instead{GO}</a></p></div>
-</section>
 </div>"""
 
 

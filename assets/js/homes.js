@@ -134,6 +134,21 @@
     }).catch(function () { clearTimeout(slow); useFlat(); });
   }
   var held = false, seen = false;
+
+  /* ---------- scroll held while the globe plays, released once the map and the finder are on screen
+     31 Dec 2026 instruction: a visitor must not be able to scroll past the introduction while it runs.
+     Cancelling the scroll gesture itself (not hiding overflow) keeps the page exactly where it was,
+     keeps the map's own touch/drag working, and a hard timeout below means a stall never traps anyone. */
+  var locked = false, lockTimer = 0;
+  function lockScroll() { if (locked || still) return; locked = true; S.classList.add('is-locked'); clearTimeout(lockTimer); lockTimer = setTimeout(unlockScroll, 6000); }
+  function unlockScroll() { if (!locked) return; locked = false; S.classList.remove('is-locked'); clearTimeout(lockTimer); }
+  var scrollKeys = { ArrowDown: 1, ArrowUp: 1, PageDown: 1, PageUp: 1, ' ': 1, Home: 1, End: 1 };
+  addEventListener('wheel', function (e) { if (locked) e.preventDefault(); }, { passive: false });
+  addEventListener('touchmove', function (e) { if (locked) e.preventDefault(); }, { passive: false });
+  addEventListener('keydown', function (e) {
+    if (!locked || !scrollKeys[e.key]) return; var t = e.target, tag = (t && t.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'a' || (t && t.isContentEditable)) return; e.preventDefault();
+  }, { passive: false });
   /* a slow turn, only while the globe is on screen and nobody is holding it */
   function turn() { var last = performance.now(); (function step(t) { if (run || arrived || mode !== 'gl') return; if (seen && !held && !d.hidden && !still) { var c = map.getCenter(); map.jumpTo({ center: [c.lng + Math.min(60, t - last) * .004, c.lat] }); } last = t; requestAnimationFrame(step); })(last); }
 
@@ -151,20 +166,20 @@
   function paint(l, p, v) { if (map && map.getLayer(l)) map.setPaintProperty(l, p, v); }
   function journey() {
     if (mode !== 'gl' || !ready || arrived || run) return; var me = ++run, ok = function () { return me === run && mode === 'gl'; }, r = room(), e = earthZoom(), fit = function (b, x) { return cam(b, x, 9); };
-    S.classList.add('is-going'); var k = fit([[33.9, -4.7], [41.9, 5]], small.matches ? 16 : 60);
-    /* faster throughout, 31 Dec 2026 instruction: reach the map and the location finder sooner without blurring the stops */
-    go({ center: [18, 3], zoom: e + .55 }, 1450).then(function () { if (!ok()) return; at('africa'); paint('af', 'line-opacity', .55); return wait(620); })
-      .then(function () { if (!ok()) return; return go({ center: k.center, zoom: k.zoom }, 1700); })
-      .then(function () { if (!ok()) return; at('kenya'); paint('af', 'line-opacity', .25); paint('ke', 'line-opacity', .95); paint('ke-f', 'fill-opacity', .22); return wait(680); })
-      .then(function () { if (!ok()) return; paint('ke-f', 'fill-opacity', 0); return go({ center: [36.12, -.36], zoom: small.matches ? 8 : 8.7 }, 1800); })
-      .then(function () { if (!ok()) return; at('nakuru'); spot(true); return wait(800); })
+    lockScroll(); S.classList.add('is-going'); var k = fit([[33.9, -4.7], [41.9, 5]], small.matches ? 16 : 60);
+    /* extremely fast, 31 Dec 2026 instruction: the whole reveal in about three seconds, scroll held until the location finder is on screen */
+    go({ center: [18, 3], zoom: e + .55 }, 700).then(function () { if (!ok()) return; at('africa'); paint('af', 'line-opacity', .55); return wait(260); })
+      .then(function () { if (!ok()) return; return go({ center: k.center, zoom: k.zoom }, 850); })
+      .then(function () { if (!ok()) return; at('kenya'); paint('af', 'line-opacity', .25); paint('ke', 'line-opacity', .95); paint('ke-f', 'fill-opacity', .22); return wait(300); })
+      .then(function () { if (!ok()) return; paint('ke-f', 'fill-opacity', 0); return go({ center: [36.12, -.36], zoom: small.matches ? 8 : 8.7 }, 900); })
+      .then(function () { if (!ok()) return; at('nakuru'); spot(true); return wait(350); })
       .then(function () { if (ok()) arrive(false); });
   }
   var town = null; function spot(on) { if (!on) { if (town) town.remove(); return; } if (!town) { var i = d.createElement('i'); i.className = 'hm-spot'; town = new M.Marker({ element: i }); } town.setLngLat([36.07, -.29]).addTo(map); }
-  function whole(ms) { if (mode === 'flat') { flatAll(); return; } if (!map) return; frame(B, small.matches ? 30 : 44, 13.5, still ? 0 : ms == null ? 900 : ms); }
+  function whole(ms) { if (mode === 'flat') { flatAll(); return; } if (!map) return; frame(B, small.matches ? 30 : 44, 13.5, still ? 0 : ms == null ? 650 : ms); }
   function arrive(now) {
-    run++; arrived = true; S.classList.remove('is-going'); at('map'); fly.hidden = true; ctl.hidden = false; $('[data-again]').hidden = mode !== 'gl' || still; panel.classList.toggle('is-low', small.matches);
-    if (mode === 'gl') { spot(false); paint('ke', 'line-opacity', 0); paint('ke-f', 'fill-opacity', 0); paint('af', 'line-opacity', 0); paint('soft', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, .07, 13.2, 0]); map.stop(); map.setMinZoom(.3); if (tight()) frame(town0(), small.matches ? 26 : 34, 13.5, now || still ? 0 : 1100); else whole(now ? 0 : 1100); map.once('moveend', function () { if (arrived) { map.setMaxBounds([[35.6, -.62], [36.5, .02]]); } tidy(); }); }
+    unlockScroll(); run++; arrived = true; S.classList.remove('is-going'); at('map'); fly.hidden = true; ctl.hidden = false; $('[data-again]').hidden = mode !== 'gl' || still; panel.classList.toggle('is-low', small.matches);
+    if (mode === 'gl') { spot(false); paint('ke', 'line-opacity', 0); paint('ke-f', 'fill-opacity', 0); paint('af', 'line-opacity', 0); paint('soft', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, .07, 13.2, 0]); map.stop(); map.setMinZoom(.3); if (tight()) frame(town0(), small.matches ? 26 : 34, 13.5, now || still ? 0 : 650); else whole(now ? 0 : 650); map.once('moveend', function () { if (arrived) { map.setMaxBounds([[35.6, -.62], [36.5, .02]]); } tidy(); }); }
     else requestAnimationFrame(function () { if (tight()) { var b = town0(); flatTo([(b[0][1] + b[1][1]) / 2, (b[0][0] + b[1][0]) / 2], 2.1); } else flatAll(); });
     S.classList.add('is-here'); ring(); hoods(); if (pend) { var p = pend; pend = ''; p === 'near' ? locate() : open(p); }
   }
@@ -211,17 +226,19 @@
   function dist(a, z) { var R = 6371, r = Math.PI / 180, one = function (p) { var x = Math.sin((p[0] - a.lat) * r / 2), y = Math.sin((p[1] - a.lng) * r / 2); return 2 * R * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(p[0] * r) * y * y)); }; return Math.min.apply(null, [z.at].concat(z.areas.filter(function (b) { return b.at; }).map(function (b) { return b.at; })).map(one)); }
   function say(km) { return km < 1 ? 'less than 1 km' : 'about ' + (km < 10 ? Math.round(km * 2) / 2 : Math.round(km)) + ' km'; }
   function noPlace(t) { tell.textContent = t; low(false); if (small.matches) { q.scrollIntoView({ block: 'nearest' }); } q.focus({ preventScroll: true }); }
+  var locating = false;
+  function busy(on) { locating = on; S.classList.toggle('is-locating', on); all('[data-near]').forEach(function (b) { if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy'); }); }
   function locate() {
-    if (!arrived) { pend = 'near'; if (ready || mode === 'flat') arrive(true); else started = true; return; } close(true); view('map');
-    if (!navigator.geolocation) { noPlace('This browser cannot share a location. Search for your neighbourhood instead.'); return; } tell.textContent = 'Finding the zones close to you.';
+    if (!arrived) { pend = 'near'; if (ready || mode === 'flat') arrive(true); else started = true; return; } if (locating) return; close(true); view('map');
+    if (!navigator.geolocation) { noPlace('This browser cannot share a location. Search for your neighbourhood instead.'); return; } busy(true); tell.textContent = 'Finding the zones close to you.';
     navigator.geolocation.getCurrentPosition(function (p) {
-      here = { lat: p.coords.latitude, lng: p.coords.longitude, good: p.coords.accuracy <= 1500 }; q.value = ''; search(); var o = P.map(function (z) { return { z: z, km: dist(here, z) }; }).sort(function (a, b) { return a.km - b.km; });
+      busy(false); here = { lat: p.coords.latitude, lng: p.coords.longitude, good: p.coords.accuracy <= 1500 }; q.value = ''; search(); var o = P.map(function (z) { return { z: z, km: dist(here, z) }; }).sort(function (a, b) { return a.km - b.km; });
       if (!o.length || o[0].km > 30) { here = null; noPlace('You seem to be outside Nakuru just now. Search for a neighbourhood, or choose a zone.'); return; }
       o = o.slice(0, 3); near = o.map(function (x) { return x.z.id; }); var good = here.good;
       all('.hm-z', list).forEach(function (l) { var i = near.indexOf(l.id.slice(5)), e = $('.hm-km', l); if (e) e.remove(); l.style.order = i < 0 ? '' : i - 5; if (i >= 0 && good) { e = d.createElement('i'); e.className = 'hm-km'; e.textContent = say(o[i].km).replace(/^./, function (c) { return c.toUpperCase(); }) + ' away'; $('h3', l).after(e); } });
       tell.textContent = o[0].z.name + ' looks closest to you. ' + (good ? 'Distances are to the neighbourhood, not to a house.' : 'Your device gave only a rough position, so check the neighbourhoods too.'); low(false); $('.hm-scroll').scrollTop = 0; mark();
       if (mode === 'gl') { var b = [[here.lng, here.lat], [here.lng, here.lat]]; o.forEach(function (x) { var a = x.z.at; b = [[Math.min(b[0][0], a[1]), Math.min(b[0][1], a[0])], [Math.max(b[1][0], a[1]), Math.max(b[1][1], a[0])]]; }); if (!you) { var y = d.createElement('i'); y.className = 'hm-you'; y.setAttribute('role', 'img'); y.setAttribute('aria-label', 'You are about here'); you = new M.Marker({ element: y }); } you.setLngLat([here.lng, here.lat]).addTo(map); setTimeout(function () { frame(b, small.matches ? 40 : 120, 14, still ? 0 : 1200); }, 40); } else flatTo(o[0].z.at, 1.8);
-    }, function (e) { noPlace(e.code === 1 ? 'That is fine, we have not used your location. Type your neighbourhood or choose a zone from the list.' : 'Your location could not be found just now. Type your neighbourhood or choose a zone from the list.'); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
+    }, function (e) { busy(false); noPlace(e.code === 1 ? 'That is fine, we have not used your location. Type your neighbourhood or choose a zone from the list.' : 'Your location could not be found just now. Type your neighbourhood or choose a zone from the list.'); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
   }
   var you = null;
 

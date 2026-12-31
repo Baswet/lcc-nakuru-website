@@ -70,6 +70,8 @@ body:has(.hm){background:#F3F1E9}
 .hm-tools{display:grid;gap:10px;margin:20px 32px 0 0}
 .hm-q{position:relative;display:block}.hm-q svg{position:absolute;left:14px;top:14px;width:22px;fill:none;stroke:var(--brand);stroke-width:2}.hm-q input{width:100%;height:50px;padding:0 14px 0 46px;border:1.5px solid #8089A8;border-radius:25px;font:400 17px var(--sans);color:var(--ink);background:#fff}.hm-q input:focus{outline:3px solid var(--tint);border-color:var(--brand)}
 .hm-near{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:25px;border:0;background:var(--tint-soft);color:var(--navy);font:600 16px var(--sans);cursor:pointer}.hm-near:hover{background:#C9D3F8}.hm-near svg{width:21px;fill:none;stroke:var(--red-ui);stroke-width:2}
+.hm-stage.is-locating [data-near]{pointer-events:none;opacity:.65}[data-near][aria-busy]{position:relative}[data-near][aria-busy] svg{animation:hm-spin 1s linear infinite}
+@keyframes hm-spin{to{transform:rotate(360deg)}}
 .hm-tog{display:flex;gap:22px;margin-top:14px;border-bottom:1px solid var(--line);margin-right:32px}.hm-tog button{background:none;border:0;border-bottom:3px solid transparent;min-height:44px;padding:0 2px;font:600 16px var(--sans);color:var(--muted);cursor:pointer}.hm-tog [aria-pressed=true]{color:var(--navy);border-color:var(--red)}
 .hm-tell{font-weight:600;font-size:15.5px;line-height:1.4;color:var(--navy);padding-right:32px}.hm-tell:not(:empty){margin-top:14px}
 .is-js .hm-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-top:6px;padding:0 32px 56px 0;scrollbar-width:thin}
