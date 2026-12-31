@@ -137,6 +137,16 @@ def sunday_band():
     return f'<section class="hs" aria-labelledby="hs-h"><h2 id="hs-h">Every <em>Sunday</em></h2><ol>{main}<li class="hs-li">{ya}</li></ol></section>'
 
 
+def pastoral_welcome():
+    """Directly under the Sunday times: the one existing photograph of both pastors together, an arch-framed
+    portrait against a soft circle, with the welcome the church approved. Not presented as a quotation."""
+    return ('<section class="hw" aria-labelledby="hw-h">'
+            '<div class="hw-in"><figure class="hw-fig"><img src="assets/img/leaders/elijah-mary-portrait-894.webp" srcset="assets/img/leaders/elijah-mary-portrait-480.webp 480w, assets/img/leaders/elijah-mary-portrait-894.webp 894w" sizes="(max-width:760px) 62vw, (max-width:1180px) 30vw, 22vw" width="894" height="1091" alt="Rev. Elijah Mwangi and Rev. Mary Maina, the pastors of Life Celebration Centre" loading="lazy" decoding="async"></figure>'
+            '<div class="hw-t"><h2 id="hw-h">A place for you. <em>A family to belong to.</em></h2>'
+            '<p>Welcome to Life Celebration Centre. Whether you are joining us for the first time or returning home, we are delighted to welcome you into our church family. We look forward to worshipping, growing and walking together in faith.</p>'
+            '<p class="hw-by">Rev. Elijah &amp; Rev. Mary</p></div></div></section>')
+
+
 def services_html():
     sv = C["services"]
     items = "".join(f'<div class="card"><span class="kind">{e(i["day"])}</span><h3>{e(i["name"])}</h3><p class="mt0"><b>{e(i["time"])}</b>{" <span class=tbc>To be confirmed</span>" if not sv["verified"] else ""}</p><p class="muted">{e(i["detail"])}</p></div>' for i in sv["items"])
@@ -380,6 +390,7 @@ f"""
  </div>
 </div>
 {sunday_band()}
+{pastoral_welcome()}
 
 <section class="begin" aria-labelledby="begin-h">
  <div class="wrap">
