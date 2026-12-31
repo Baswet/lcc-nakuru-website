@@ -152,18 +152,19 @@
   function journey() {
     if (mode !== 'gl' || !ready || arrived || run) return; var me = ++run, ok = function () { return me === run && mode === 'gl'; }, r = room(), e = earthZoom(), fit = function (b, x) { return cam(b, x, 9); };
     S.classList.add('is-going'); var k = fit([[33.9, -4.7], [41.9, 5]], small.matches ? 16 : 60);
-    go({ center: [18, 3], zoom: e + .55 }, 2400).then(function () { if (!ok()) return; at('africa'); paint('af', 'line-opacity', .55); return wait(1100); })
-      .then(function () { if (!ok()) return; return go({ center: k.center, zoom: k.zoom }, 2800); })
-      .then(function () { if (!ok()) return; at('kenya'); paint('af', 'line-opacity', .25); paint('ke', 'line-opacity', .95); paint('ke-f', 'fill-opacity', .22); return wait(1200); })
-      .then(function () { if (!ok()) return; paint('ke-f', 'fill-opacity', 0); return go({ center: [36.12, -.36], zoom: small.matches ? 8 : 8.7 }, 3000); })
-      .then(function () { if (!ok()) return; at('nakuru'); spot(true); return wait(1500); })
+    /* faster throughout, 31 Dec 2026 instruction: reach the map and the location finder sooner without blurring the stops */
+    go({ center: [18, 3], zoom: e + .55 }, 1450).then(function () { if (!ok()) return; at('africa'); paint('af', 'line-opacity', .55); return wait(620); })
+      .then(function () { if (!ok()) return; return go({ center: k.center, zoom: k.zoom }, 1700); })
+      .then(function () { if (!ok()) return; at('kenya'); paint('af', 'line-opacity', .25); paint('ke', 'line-opacity', .95); paint('ke-f', 'fill-opacity', .22); return wait(680); })
+      .then(function () { if (!ok()) return; paint('ke-f', 'fill-opacity', 0); return go({ center: [36.12, -.36], zoom: small.matches ? 8 : 8.7 }, 1800); })
+      .then(function () { if (!ok()) return; at('nakuru'); spot(true); return wait(800); })
       .then(function () { if (ok()) arrive(false); });
   }
   var town = null; function spot(on) { if (!on) { if (town) town.remove(); return; } if (!town) { var i = d.createElement('i'); i.className = 'hm-spot'; town = new M.Marker({ element: i }); } town.setLngLat([36.07, -.29]).addTo(map); }
   function whole(ms) { if (mode === 'flat') { flatAll(); return; } if (!map) return; frame(B, small.matches ? 30 : 44, 13.5, still ? 0 : ms == null ? 900 : ms); }
   function arrive(now) {
     run++; arrived = true; S.classList.remove('is-going'); at('map'); fly.hidden = true; ctl.hidden = false; $('[data-again]').hidden = mode !== 'gl' || still; panel.classList.toggle('is-low', small.matches);
-    if (mode === 'gl') { spot(false); paint('ke', 'line-opacity', 0); paint('ke-f', 'fill-opacity', 0); paint('af', 'line-opacity', 0); paint('soft', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, .07, 13.2, 0]); map.stop(); map.setMinZoom(.3); if (tight()) frame(town0(), small.matches ? 26 : 34, 13.5, now || still ? 0 : 2000); else whole(now ? 0 : 2000); map.once('moveend', function () { if (arrived) { map.setMaxBounds([[35.6, -.62], [36.5, .02]]); } tidy(); }); }
+    if (mode === 'gl') { spot(false); paint('ke', 'line-opacity', 0); paint('ke-f', 'fill-opacity', 0); paint('af', 'line-opacity', 0); paint('soft', 'fill-opacity', ['interpolate', ['linear'], ['zoom'], 12, .07, 13.2, 0]); map.stop(); map.setMinZoom(.3); if (tight()) frame(town0(), small.matches ? 26 : 34, 13.5, now || still ? 0 : 1100); else whole(now ? 0 : 1100); map.once('moveend', function () { if (arrived) { map.setMaxBounds([[35.6, -.62], [36.5, .02]]); } tidy(); }); }
     else requestAnimationFrame(function () { if (tight()) { var b = town0(); flatTo([(b[0][1] + b[1][1]) / 2, (b[0][0] + b[1][0]) / 2], 2.1); } else flatAll(); });
     S.classList.add('is-here'); ring(); hoods(); if (pend) { var p = pend; pend = ''; p === 'near' ? locate() : open(p); }
   }
@@ -284,7 +285,7 @@
   if ('IntersectionObserver' in window) {
     var near1 = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { near1.disconnect(); load(); } }, { rootMargin: '900px 0px' }); (d.readyState === 'complete' ? Promise.resolve() : new Promise(function (r) { addEventListener('load', r); })).then(function () { near1.observe(S); });
     /* the journey begins by itself once most of the globe is in view, unless someone has taken hold of it */
-    var t1 = 0; new IntersectionObserver(function (x) { seen = x[0].isIntersecting; clearTimeout(t1); if (x[0].intersectionRatio > .7 && !arrived) t1 = setTimeout(function () { if (!held && !run) start(); }, 1600); }, { threshold: [0, .3, .72] }).observe(S);
+    var t1 = 0; new IntersectionObserver(function (x) { seen = x[0].isIntersecting; clearTimeout(t1); if (x[0].intersectionRatio > .7 && !arrived) t1 = setTimeout(function () { if (!held && !run) start(); }, 900); }, { threshold: [0, .3, .72] }).observe(S);
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .15 }); all('.hm-why,.hm-ways,.hm-end').forEach(function (s) { io.observe(s); });
   } else { all('.hm-why,.hm-ways,.hm-end').forEach(function (s) { s.classList.add('in'); }); load(); }
   /* a shared link to one zone opens on the map, once the browser has finished its own jump */
