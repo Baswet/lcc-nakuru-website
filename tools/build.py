@@ -293,7 +293,7 @@ def welcome_hero():
  <img class="wc-pic" src="{d}-1400.webp" srcset="{d}-800.webp 800w, {d}-1400.webp 1400w, {d}-2000.webp 2000w" sizes="(max-width:760px) 740px, 100vw" width="2000" height="1333" fetchpriority="high" alt="A Sunday service at LCC, seen from the back of the hall: the congregation stands facing the choir and a white cross">
  {studio_pages.welcome_ring()}
  <div class="wc-in">
-  <h1 id="welcome-h" class="wc-h"><span class="wc-w">Welcome</span> <span class="wc-o">Home</span><span class="sr-only"> to Life Celebration Centre, Nakuru</span></h1>
+  <h1 id="welcome-h" class="wc-h"><span class="wc-l1"><span class="wc-w">Welcome</span> <span class="wc-o">Home</span></span><span class="wc-l2">to Life Celebrants<span class="sr-only">, Life Celebration Centre, Nakuru</span></span></h1>
   <p>There is room for you at Life Celebration Centre, on General Kariba Street in Nakuru.</p>
   <div class="wc-act"><a class="btn btn-clay" href="visit.html">Plan your visit</a><a class="wc-link" href="sermons.html">Watch a message</a></div>
  </div>
