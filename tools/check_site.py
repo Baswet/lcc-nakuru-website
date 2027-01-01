@@ -49,7 +49,7 @@ for n, p in pages.items():
     dup = {i for i in p.ids if p.ids.count(i) > 1}
     if dup: bad.append(f"{n}: repeated ids {sorted(dup)[:4]}")
 for n in SUPPORT:
-    want = ["247247", "TABITHA STORE"] if n == "tabitha-cornelius-store.html" else ["247247", "868989"]
+    want = ["882784", "TABITHA STORE"] if n == "tabitha-cornelius-store.html" else ["247247", "868989"]
     got = re.findall(r'<dd><b>([^<]+)</b>', pages[n].text) if n in pages else []
     if got != want or pages[n].text.count(f'data-cp="{want[0]}"') != 1 or pages[n].text.count(f'data-cp="{want[1]}"') != 1: bad.append(f"{n}: payment numbers are {got}")
 cod = pages["child-of-destiny.html"].text

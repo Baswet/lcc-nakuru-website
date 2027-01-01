@@ -138,11 +138,13 @@ def sunday_band():
 
 
 def pastoral_welcome():
-    """Directly under the Sunday times: the one existing photograph of both pastors together, an arch-framed
-    portrait against a soft circle, with the welcome the church approved. Not presented as a quotation."""
+    """Immediately under the homepage hero: the one existing photograph of both pastors together, held as a
+    featured portrait with a gold divider and a small vertical mark, with the welcome the church approved.
+    Not presented as a quotation. Record: research/welcome-to-church/."""
     return ('<section class="hw" aria-labelledby="hw-h">'
             '<div class="hw-in"><figure class="hw-fig"><img src="assets/img/leaders/elijah-mary-portrait-894.webp" srcset="assets/img/leaders/elijah-mary-portrait-480.webp 480w, assets/img/leaders/elijah-mary-portrait-894.webp 894w" sizes="(max-width:760px) 62vw, (max-width:1180px) 30vw, 22vw" width="894" height="1091" alt="Rev. Elijah Mwangi and Rev. Mary Maina, the pastors of Life Celebration Centre" loading="lazy" decoding="async"></figure>'
-            '<div class="hw-t"><h2 id="hw-h">A place for you. <em>A family to belong to.</em></h2>'
+            '<div class="hw-t"><span class="hw-mark" aria-hidden="true">Life Celebration Centre</span><span class="hw-div" aria-hidden="true"></span>'
+            '<h2 id="hw-h">A place for you. <em>A family to belong to.</em></h2>'
             '<p>Welcome to Life Celebration Centre. Whether you are joining us for the first time or returning home, we are delighted to welcome you into our church family. We look forward to worshipping, growing and walking together in faith.</p>'
             '<p class="hw-by">Rev. Elijah &amp; Rev. Mary</p></div></div></section>')
 
@@ -179,20 +181,27 @@ def site_footer():
     pic = "assets/img/footer/circle"
     one, two, rest = S["vision_short"].split(" ", 2)
     street, area = CT["street"].split(", ", 1)
-    follow = "".join(f'<li><a href="{e(u)}" {ext}>{n}{tab}</a></li>' for n, u in (("YouTube", SO["youtube"]), ("Facebook", SO["facebook"]), ("Instagram", SO["instagram"]), ("Cutting Edge Conference", C["conference"]["site"])))
+    ICONS = {
+        "YouTube": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>',
+        "Facebook": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>',
+        "Instagram": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.05 2.2.25 2.7.5 .7.3 1.2.6 1.7 1.1.5.5.9 1 1.1 1.7.2.5.4 1.5.5 2.7.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.05 1.2-.25 2.2-.5 2.7-.3.7-.6 1.2-1.1 1.7-.5.5-1 .9-1.7 1.1-.5.2-1.5.4-2.7.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.05-2.2-.25-2.7-.5-.7-.3-1.2-.6-1.7-1.1-.5-.5-.9-1-1.1-1.7-.2-.5-.4-1.5-.5-2.7C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.05-1.2.25-2.2.5-2.7.3-.7.6-1.2 1.1-1.7.5-.5 1-.9 1.7-1.1.5-.2 1.5-.4 2.7-.5C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .05-1.6.2-2 .35-.5.2-.85.4-1.2.8-.4.35-.6.7-.8 1.2-.15.4-.3 1-.35 2C2.9 9.5 2.9 9.9 2.9 13s0 3.5.1 4.7c.05 1 .2 1.6.35 2 .2.5.4.85.8 1.2.35.4.7.6 1.2.8.4.15 1 .3 2 .35 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.05 1.6-.2 2-.35.5-.2.85-.4 1.2-.8.4-.35.6-.7.8-1.2.15-.4.3-1 .35-2 .1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.05-1-.2-1.6-.35-2-.2-.5-.4-.85-.8-1.2-.35-.4-.7-.6-1.2-.8-.4-.15-1-.3-2-.35C15.5 4 15.1 4 12 4Zm0 3.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2Zm0 1.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm4.8-2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>',
+    }
+    follow = "".join(f'<li><a href="{e(u)}" {ext}>{ICONS.get(n, "")}<span>{n}</span>{tab}</a></li>' for n, u in (("YouTube", SO["youtube"]), ("Facebook", SO["facebook"]), ("Instagram", SO["instagram"]), ("Cutting Edge Conference", C["conference"]["site"])))
+    reach = "".join(f'<a href="{href}">{label}</a>' for label, href in (("Plan your visit", "visit.html"), ("Explore ministries", "ministries.html"), ("Watch live", watch_live.URL), ("Find a Home Church", "home-churches.html")))
     return f"""<footer class="site-footer fz">
  <div class="fz-photo"><div class="fz-plate"><img src="{pic}-1280.webp" srcset="{pic}-800.webp 800w, {pic}-1280.webp 1280w, {pic}-1920.webp 1920w" sizes="(max-width: 760px) 124vw, (max-width: 1080px) 100vw, 75vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Seen from above, LCC members stand hand in hand in one large circle on a green field">
   <h2><span>{e(one)}</span> <span>{e(two)}</span> <em>{e(rest)}</em></h2></div></div>
  <div class="fz-in">
   <div class="fz-id"><a href="./" aria-label="Life Celebration Centre home"><img src="assets/img/brand/lcc-emblem-320.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></a><p>{e(S['org'])}</p></div>
-  <section class="fz-pray" aria-labelledby="fz-p"><h3 id="fz-p">How can we pray with you?</h3><p><a class="btn fz-gold" href="testimonies.html#prayer">Send a prayer request</a><a class="btn btn-ghost-light" href="testimonies.html#share">Share a testimony</a></p></section>
+  <section class="fz-pray" aria-labelledby="fz-p"><h3 id="fz-p">How can we pray with you?</h3><p><a class="btn fz-gold" href="testimonies.html#prayer">Send a prayer request</a><a class="btn btn-ghost-light" href="testimonies.html#share">Share a testimony</a></p>
+   <p class="fz-reach"><span class="sr-only">We&rsquo;d love to connect &mdash; </span>{reach}</p></section>
   <div class="fz-two">
    <section aria-labelledby="fz-v"><h3 id="fz-v">Visit</h3><address>{e(street)}, {e(area)}<br>{e(CT['city'])}, Kenya<br>{e(CT['postal'])}</address><p class="fz-links"><a href="{maps}" {ext}>Open in Google Maps{tab}</a><br><a href="services.html">Service times</a></p></section>
    <section aria-labelledby="fz-c"><h3 id="fz-c">Contact</h3><a class="fz-tel" href="tel:{e(CT['phone_intl'])}">{e(CT['phone'])}</a><br><a href="mailto:{e(CT['email'])}">{e(CT['email'])}</a></section>
   </div>
-  <section class="fz-follow" aria-labelledby="fz-f"><h3 id="fz-f">Follow</h3><ul>{follow}</ul></section>
+  <section class="fz-follow" aria-labelledby="fz-f"><h3 id="fz-f">Follow LCC</h3><p class="fz-fp">Stay connected with our church family: messages, worship and what's coming up.</p><ul>{follow}</ul></section>
  </div>
- <div class="fz-end"><p>© {datetime.date.today().year} {e(S['org'])}</p><nav aria-label="More pages"><a href="privacy.html">Privacy</a><a href="news.html">News &amp; gallery</a><a href="testimonies.html">Testimonies</a><a href="leadership.html">Leadership</a></nav></div>
+ <div class="fz-end"><p>© {datetime.date.today().year} {e(S['org'])}. All rights reserved.</p><nav aria-label="More pages"><a href="privacy.html">Privacy</a><a href="news.html">News &amp; gallery</a><a href="testimonies.html">Testimonies</a><a href="leadership.html">Leadership</a></nav></div>
 </footer>"""
 
 
@@ -380,6 +389,7 @@ P["index.html"] = page("index.html", f"{S['name']} (LCC) Nakuru — Deliverance 
     "Deliverance Church International – Life Celebration Centre (LCC) on General Kariba Street, Nakuru. Transforming Nations for Christ. Plan your visit, watch sermons and join the Cutting Edge Conference.",
 f"""
 {welcome_hero()}
+{pastoral_welcome()}
 <div class="wrap">
  <div class="statbar" aria-label="LCC at a glance">
   <div><b>Sundays</b><small>{e(SUN_LINE)}</small><a href="services.html">Service times →</a></div>
@@ -390,7 +400,6 @@ f"""
  </div>
 </div>
 {sunday_band()}
-{pastoral_welcome()}
 
 <section class="begin" aria-labelledby="begin-h">
  <div class="wrap">
