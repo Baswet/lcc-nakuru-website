@@ -1,4 +1,4 @@
-"""About: one dark journey. Hero and identity ("The Gathering"), leadership, church life, the invitation; and the family ribbon,
+"""About: one dark journey. Hero ("The Family Album"), leadership, church life, the invitation; and the family ribbon,
 which also opens the Ministries page. Styles: tools/about.src.css, compiled into assets/css/about.css. Behaviour: assets/js/about.js.
 Everything reads in full without JavaScript and stands still for visitors who ask for less motion. Record: research/about-dark/."""
 import re
@@ -15,34 +15,32 @@ def css():
     (ROOT / "assets/css/about.css").write_text(s, encoding="utf-8", newline="\n")
 
 
-# name, stem, widths, where the subject stands in the photograph (0 to 1), extra scale inside the circle, alt
-SCENES = [
-    ("Worship", P + "worship-team-cross", (640, 1280, 1920), (.25, .47), 1, "The LCC worship team sings and dances on the stage beneath the cross"),
-    ("Welcome", J + "hands", (900, 2048), (.46, .46), 1, "Two women greet each other with a handshake and a smile after church"),
-    ("Praise", J + "arms", (1000, 2048), (.52, .50), 1, "A woman in a blue dress lifts both arms in worship"),
-    ("Family", J + "crowd", (800, 1600), (.50, .52), 1, "The congregation stands together with hands raised"),
-]
+# ------------------------------------------------------------------ the hero: "The Family Album" (2 Jan 2027)
+# An editorial split. Words on the left; on the right three LCC photographs laid like prints on a table: the congregation
+# at worship leads, the Lead Pastor and two friends after service support it. Record: design-references/about-hero/.
+H = "assets/img/about-hero/"
+HERO_SAY = "We are a family of faith, a place of growth, care and transformation. Rooted in Nakuru and committed to sharing the love of Christ with our community and the nations."
 
 
 def hero(C):
-    a, b = C["about"]["intro"].split(" Led by ", 1)
-    figs = ""
-    for i, (n, stem, ws, (x, y), z, alt) in enumerate(SCENES):
-        src = ", ".join(f"{stem}-{w}.webp {w}w" for w in ws)
-        # only the first photograph is fetched with the page; the rest follow once it has settled
-        img = (f'<img src="{stem}-{ws[-1]}.webp" srcset="{src}" fetchpriority="high"' if not i else f'<img data-src="{stem}-{ws[-1]}.webp" data-srcset="{src}"')
-        figs += f'<figure class="ah-f{" on" if not i else ""}" style="--fx:{x};--fy:{y}">{img} sizes="(max-width:760px) 190vw, 110vw" alt="{e(alt)}" width="1920" height="1280" decoding="async"></figure>'
-    names = "".join(f'<li><button type="button" aria-pressed="{"false" if i else "true"}">{n}</button></li>' for i, (n, *_) in enumerate(SCENES))
-    return f"""<section class="fd ah" aria-labelledby="ab-h" data-ah>
- <div class="ah-pin">
-  <div class="ah-lens">{figs}</div>
-  <svg class="ah-ring" viewBox="-600 -600 1200 1200" aria-hidden="true" focusable="false"><g class="ah-r1"><circle r="386"/><circle r="452"/><ellipse rx="590" ry="386" transform="rotate(-24)"/><ellipse rx="590" ry="386" transform="rotate(24)"/></g><g class="ah-hand"><path d="M0-374V-398"/><circle cy="-386" r="7"/></g></svg>
-  <h1 id="ab-h"><span class="a">We’re Life</span> <span class="b">Celebration</span> <span class="c">Centre.</span></h1>
-  <div class="ah-low"><div class="ah-in"><p>{e(a)}</p>
-   <p class="ah-do"><a class="btn ah-go" href="#story">Discover our story</a><a class="fd-link" href="visit.html">Join us this Sunday</a></p></div>
-  <ul class="ah-names" aria-label="Choose a photograph">{names}</ul></div>
-  <div class="ah-id"><p class="ah-v"><span>Church of Choice.</span> <em>Transforming Nations for Christ.</em></p><p class="ah-w">Led by {e(b)}</p></div>
+    def shot(cls, stem, ws, w, h, sizes, alt, no, word, first=False):
+        src = ", ".join(f"{H}{stem}-{x}.webp {x}w" for x in ws)
+        how = 'fetchpriority="high"' if first else 'loading="lazy"'
+        return (f'<figure class="ae-p {cls}"><span class="ae-cut"><img src="{H}{stem}-{ws[-1]}.webp" srcset="{src}" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}" {how} decoding="async"></span>'
+                f'<figcaption><b>{no}</b> {word}</figcaption></figure>')
+    art = (shot("ae-1", "worship", (480, 760, 1220), 1220, 1066, "(max-width:760px) 110vw, (max-width:999px) 90vw, 56vw", "The LCC congregation stands in worship, hands lifted and faces full of joy", "01", "Worship", True)
+           + shot("ae-2", "word", (300, 560), 560, 840, "(max-width:760px) 34vw, (max-width:999px) 30vw, 16vw", "Rev. Elijah Mwangi, Lead Pastor of LCC, preaching with a microphone in his hand", "02", "The Word")
+           + shot("ae-3", "fellowship", (280, 520), 520, 657, "(max-width:760px) 28vw, (max-width:999px) 22vw, 12vw", "Two women from LCC walk out of the service together, laughing", "03", "Family"))
+    return f"""<section class="fd ae" aria-labelledby="ab-h">
+ <div class="ae-say">
+  <p class="ae-tag">Life Celebration Centre <i>·</i> Nakuru, Kenya</p>
+  <h1 id="ab-h"><span><span>We are the</span></span> <span><span>Life Celebration</span></span> <span><span><em>family.</em></span></span></h1>
+  <p class="ae-lead">{e(HERO_SAY)}</p>
+  <p class="ae-do"><a class="btn ah-go" href="#story">Discover our story{GO}</a><a class="btn ae-ghost" href="visit.html">Join us this Sunday</a></p>
+  <dl class="ae-facts"><div><dt>Founded</dt><dd>1983</dd></div><div><dt>Our home</dt><dd>General Kariba Street, Freehold, Nakuru</dd></div><div><dt>Lead Pastor</dt><dd>Rev. Elijah Mwangi</dd></div></dl>
  </div>
+ <div class="ae-art">{art}</div>
+ <p class="ae-sign"><span>Transforming Nations for Christ</span></p>
 </section>"""
 
 
