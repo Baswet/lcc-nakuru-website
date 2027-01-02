@@ -1,0 +1,88 @@
+/* LCC readability layer (2 Jan 2027). Loaded last on every page.
+   It changes no layout, picture or colour scheme: it only lifts text that measured too small or too faint
+   to the site's own standard, and styles the "Our network" line in the footer.
+   Standard: LCC_TYPOGRAPHY_STANDARD.md. Each rule below is listed in LCC_READABILITY_AUDIT.md. */
+:root{--rd-read:16px;--rd-support:15px;--rd-label:13.5px;--rd-gold-ink:#8F6510}
+
+/* 1. Announcement bar: was 14px (12px on phones) */
+.noticebar,.noticebar a{font-size:15px!important;letter-spacing:0!important;line-height:1.35}
+
+/* 2. Footer */
+.fz-fp{font-size:var(--rd-read)!important}
+.fz-net{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;padding:18px var(--x,clamp(20px,4vw,48px));border-top:1px solid rgba(174,187,242,.3);color:var(--tint-soft);font-size:var(--rd-read);line-height:1.5}
+.fz-net h3{margin:0;font:600 var(--rd-label)/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold,#FFC94D)}
+.fz-net p{margin:0}
+.fz-net p:not(.fz-net-l){flex:1 1 300px;color:var(--tint-soft)}
+.fz-net-l{display:flex;flex-wrap:wrap;gap:8px 14px}
+.fz-net-l a{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding:0 20px;border:1px solid rgba(255,255,255,.55);border-radius:99px;color:#fff;font-weight:600;font-size:var(--rd-read);text-decoration:none;transition:background-color .2s,color .2s}
+.fz-net-l a:hover,.fz-net-l a:focus-visible{background:#fff;color:var(--navy)}
+
+/* 3. Small print under forms: was 13.5 to 15px */
+.sv-form .sv-h{font-size:var(--rd-support)}
+.sv-form .sv-note,.sv-form .sv-priv{font-size:var(--rd-support)}
+.sv-form .sv-f.sv-ok label{font-size:var(--rd-read)}
+
+/* 4. Homepage labels and notes: were 11 to 14px beside 18px text */
+.home-news ol small{font-size:var(--rd-label)}
+.statbar small{font-size:var(--rd-support)}
+.begin-foot p,.begin-foot p a{font-size:var(--rd-read)!important}
+.hw-mark{font-size:var(--rd-label)}
+body:has(.wc) .eyebrow,.home-news-in h2 span{font-size:var(--rd-label)}   /* homepage labels were 12px; 15 to 16px on other pages */
+.wc-l2{color:var(--rd-gold-ink)}               /* gold on white was 3.3:1, now 5.3:1 */
+
+/* 5. Notes and captions that sat below the standard */
+.tq-tile small{font-size:max(14.5px,15*var(--u,1px))}
+.hv-note,.sd .hv-note{font-size:var(--rd-support)}
+.rhg-k{font-size:13px}
+.video.reveal figcaption small{font-size:var(--rd-support)}
+.ae-facts dt{font-size:13px}
+@media (min-width:701px){.ae-sign span{font-size:13px}}
+
+/* 6. Contrast */
+.pre-foot .eyebrow{color:var(--tint-soft)}                              /* 4.2:1 -> 7:1 */
+.pre-foot p{color:rgba(240,243,248,.9)}
+.sv.ce .ce-all p{color:#D9E2EE}                                         /* grey on navy was 2.2:1 */
+.jr-i>span:not(.sr-only){background:linear-gradient(transparent,rgba(6,5,45,.62) 38%,rgba(6,5,45,.92));text-shadow:0 1px 2px rgba(6,5,45,.7)}
+.dn-m .dn-w{text-shadow:0 1px 2px rgba(6,5,45,.85),0 0 18px rgba(6,5,45,.75)}
+.dn-offering .dn-w,.dn-m:not(.dn-intercession):not(.dn-one-accord) .dn-w{text-shadow:none}
+.ms-sky h2{text-shadow:0 2px 3px rgba(16,40,4,.55),0 2px 30px rgba(16,40,4,.85)}
+.pw-say p,.pw-say figcaption small{color:#fff}
+.hl-b details p{color:#EEF1FC}
+
+@media (max-width:700px){
+  .noticebar,.noticebar a{font-size:13.5px!important}
+  .noticebar{text-wrap:balance;padding-left:6px;padding-right:6px}
+  .fz-net{grid-column:1;display:block;padding:18px 20px}
+  .fz-net p:not(.fz-net-l){margin:6px 0 12px}
+  .pre-foot p{font-size:var(--rd-support)!important;line-height:1.5}
+  .cq-write .check label,.tq-form .check label{font-size:var(--rd-support)}
+  .hm-ways ol li p,.hm-why .hm-wed{font-size:var(--rd-support);line-height:1.5}
+  .sd-first ol li p{font-size:var(--rd-support)}
+  .services-note,.sec .wrap>p.muted.mt4{font-size:var(--rd-support)}
+  .ms-youth dl dt,.ms-t blockquote cite{font-size:var(--rd-label)}
+  .tq-hero-b p{font-size:var(--rd-support)}
+  .tq-say p,.tq-top p{font-size:var(--rd-support)}
+  .tq-tile small{font-size:14px}
+  .ex-rows small,.ex-tba small,.ex-tba i{font-size:13px!important}
+  .ex-prog li{font-size:12.5px}
+  .ex-prog li small{font-size:12.5px}
+  .rp-foot,.ps-foot p,.wx-t small{font-size:var(--rd-support)}
+  .ex-frow p{font-size:var(--rd-support)}
+  .ae-tag,.sd-an h2{font-size:13px}
+  .hw-mark{font-size:12.5px}
+  .begin-foot p,.begin-foot p a{font-size:var(--rd-support)!important}
+  body:has(.wc) .eyebrow,.home-news-in h2 span{font-size:13px}
+  .lp-intro p{font-size:var(--rd-support)}
+  .lp-copy p:not(.lp-t):not(.lp-ref){font-size:13.5px}
+  .lp-copy .lp-ref{font-size:13px}
+  .lp-btn{font-size:13px}
+}
+@media (max-width:430px){
+  /* the phone bar stays on one line: 12.5px is the largest size that fits a 390px screen */
+  .noticebar,.noticebar a{font-size:12.5px!important;letter-spacing:-.015em!important}
+}
+
+/* 7. Words over bright parts of hero photographs: a soft shadow, picture untouched */
+.py-hero .dq-k{text-shadow:0 1px 3px rgba(6,5,60,.9),0 0 16px rgba(6,5,60,.75)}
+.py-hero h1{text-shadow:0 2px 26px rgba(6,5,60,.5)}
+.cd-name p{text-shadow:0 1px 3px rgba(96,10,22,.9),0 0 18px rgba(96,10,22,.7)}
